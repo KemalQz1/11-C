@@ -33,10 +33,25 @@ const cizim = tuval.getContext("2d");
 const sehirSecimi = document.getElementById("haritaSehir");
 const saatSecimi = document.getElementById("haritaSaat");
 const cizgiSecimi = document.getElementById("haritaCizgi");
+const oynatDugmesi = document.getElementById("geceOynat");
 const geceBasi = geceBaslangici();
+const SON_ADIM = 48; // 18.00'den 06.00'ya, 15 dakikalık adımlarla
+let oynatmaAdimi = null; // oynatılırken kesirli ilerler, dururken null'dır
+
+// Samanyolu lekesi bir kez çizilir, sonra her noktaya kopyalanır; böylece harita akıcı döner.
+const SAMANYOLU_LEKESI = document.createElement("canvas");
+SAMANYOLU_LEKESI.width = SAMANYOLU_LEKESI.height = 128;
+{
+  const leke = SAMANYOLU_LEKESI.getContext("2d");
+  const gecis = leke.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gecis.addColorStop(0, "rgb(150, 185, 240)");
+  gecis.addColorStop(1, "rgba(150, 185, 240, 0)");
+  leke.fillStyle = gecis;
+  leke.fillRect(0, 0, 128, 128);
+}
 
 function seciliAn() {
-  return new Date(geceBasi.getTime() + saatSecimi.valueAsNumber * 15 * DAKIKA);
+  return new Date(geceBasi.getTime() + (oynatmaAdimi ?? saatSecimi.valueAsNumber) * 15 * DAKIKA);
 }
 
 function yildizRengi(renkIndeksi) {
@@ -69,13 +84,18 @@ function adliCisimler(tarih, sehir) {
 function haritayiCiz(tarih, sehir, cisimler) {
   const genislik = tuval.clientWidth;
   const oran = window.devicePixelRatio || 1;
-  tuval.width = genislik * oran;
-  tuval.height = genislik * oran;
+  const piksel = Math.round(genislik * oran);
+  if (tuval.width !== piksel) {
+    tuval.width = piksel;
+    tuval.height = piksel;
+  }
   cizim.setTransform(oran, 0, 0, oran, 0, 0);
+
+  cizim.clearRect(0, 0, genislik, genislik);
 
   const merkez = genislik / 2;
   const yaricap = merkez - 30;
-  const yaziRengi = getComputedStyle(document.body).color;
+  const yaziRengi = getComputedStyle(tuval).color;
 
   // Yön ve yüksekliği tuval üzerindeki noktaya çevirir (stereografik izdüşüm).
   const nokta = ({ azimut, yukseklik }) => {
@@ -110,8 +130,11 @@ function haritayiCiz(tarih, sehir, cisimler) {
 
   cizim.save();
   daire(merkez, merkez, yaricap);
-  cizim.fillStyle = "#0b1529";
+  cizim.fillStyle = "#070e1d";
   cizim.fill();
+  cizim.strokeStyle = "#f5b82e";
+  cizim.lineWidth = 3;
+  cizim.stroke();
   cizim.clip();
 
   // Samanyolu: üst üste binen soluk lekeler
@@ -119,13 +142,11 @@ function haritayiCiz(tarih, sehir, cisimler) {
     const konum = yildizKonumu(sagAciklik, dikAciklik, tarih, sehir);
     if (konum.yukseklik < -4) return;
     const [x, y] = nokta(konum);
-    const r = genislik * 0.045;
-    const leke = cizim.createRadialGradient(x, y, 0, x, y, r);
-    leke.addColorStop(0, `rgba(150, 185, 240, ${0.03 + yogunluk * 0.016})`);
-    leke.addColorStop(1, "rgba(150, 185, 240, 0)");
-    cizim.fillStyle = leke;
-    cizim.fillRect(x - r, y - r, r * 2, r * 2);
+    const r = genislik * 0.055;
+    cizim.globalAlpha = 0.02 + yogunluk * 0.012;
+    cizim.drawImage(SAMANYOLU_LEKESI, x - r, y - r, r * 2, r * 2);
   });
+  cizim.globalAlpha = 1;
 
   if (cizgiSecimi.checked) {
     cizim.strokeStyle = "rgba(245, 184, 46, 0.42)";
@@ -174,7 +195,7 @@ function haritayiCiz(tarih, sehir, cisimler) {
     doluAlanlar.push(alan);
     cizim.textAlign = "left";
     cizim.lineWidth = 4;
-    cizim.strokeStyle = "#0b1529";
+    cizim.strokeStyle = "#070e1d";
     cizim.strokeText(cisim.ad, sol, y);
     cizim.fillStyle = cisim.tur === "yildiz" ? "#ffffff" : "#ffd9c4";
     cizim.fillText(cisim.ad, sol, y);
@@ -227,17 +248,99 @@ function guncelle() {
   );
 }
 
+/** Haritanın altındaki satır: gün batımı, tam karanlık, gün doğumu ve Ay. */
+function geceBilgisiniYaz() {
+  const sehir = SEHIRLER[sehirSecimi.value];
+  const gozlemci = new Astronomy.Observer(sehir.enlem, sehir.boylam, 0);
+  const ogle = new Date(geceBasi.getTime() - 6 * SAAT);
+  const geceYarisi = new Date(geceBasi.getTime() + 6 * SAAT);
+  const saatYaz = (olay) =>
+    olay
+      ? olay.date
+          .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
+          .replace(":", ".")
+      : "–";
+  const yaz = (alan, metin) => {
+    document.querySelector(`[data-gece="${alan}"]`).textContent = metin;
+  };
+  yaz("batim", saatYaz(Astronomy.SearchRiseSet("Sun", gozlemci, -1, ogle, 1)));
+  yaz("karanlik", saatYaz(Astronomy.SearchAltitude("Sun", gozlemci, -1, ogle, 1, -18)));
+  yaz("dogum", saatYaz(Astronomy.SearchRiseSet("Sun", gozlemci, 1, geceYarisi, 1)));
+
+  // Evre açısı: 0 yeni ay, 90 ilk dördün, 180 dolunay, 270 son dördün
+  const evre = Astronomy.MoonPhase(geceYarisi);
+  const evreAdlari = [
+    "Yeni ay",
+    "Büyüyen hilal",
+    "İlk dördün",
+    "Büyüyen şişkin ay",
+    "Dolunay",
+    "Küçülen şişkin ay",
+    "Son dördün",
+    "Küçülen hilal",
+  ];
+  yaz("ayAdi", `Ay: ${evreAdlari[Math.round(evre / 45) % 8].toLocaleLowerCase("tr-TR")}`);
+  yaz("ay", `%${Math.round(Astronomy.Illumination("Moon", geceYarisi).phase_fraction * 100)} aydınlık`);
+  const buyuyor = evre < 180;
+  const kosinus = Math.cos(evre * DERECE);
+  const icKavis = Math.abs(kosinus) * 16;
+  const yon = kosinus > 0 === buyuyor ? 0 : 1;
+  document
+    .getElementById("aySekli")
+    .setAttribute("d", `M0-16A16 16 0 0 ${buyuyor ? 1 : 0} 0 16A${icKavis} 16 0 0 ${yon} 0-16Z`);
+}
+
+function oynatmayiDurdur() {
+  if (oynatmaAdimi === null) return;
+  oynatmaAdimi = null;
+  oynatDugmesi.setAttribute("aria-pressed", "false");
+  oynatDugmesi.querySelector("i").className = "bi bi-play-fill";
+  oynatDugmesi.querySelector("span").textContent = "Geceyi oynat";
+  guncelle();
+}
+
+/** 18.00'den 06.00'ya kadar göğün dönüşünü yaklaşık 12 saniyede gösterir. */
+function geceyiOynat() {
+  oynatmaAdimi = saatSecimi.valueAsNumber >= SON_ADIM ? 0 : saatSecimi.valueAsNumber;
+  oynatDugmesi.setAttribute("aria-pressed", "true");
+  oynatDugmesi.querySelector("i").className = "bi bi-pause-fill";
+  oynatDugmesi.querySelector("span").textContent = "Durdur";
+  let oncekiKare = performance.now();
+  const kare = (simdi) => {
+    if (oynatmaAdimi === null) return;
+    oynatmaAdimi += ((simdi - oncekiKare) / 1000) * 4;
+    oncekiKare = simdi;
+    saatSecimi.value = Math.min(SON_ADIM, Math.floor(oynatmaAdimi));
+    if (oynatmaAdimi >= SON_ADIM) {
+      oynatmayiDurdur();
+      return;
+    }
+    guncelle();
+    requestAnimationFrame(kare);
+  };
+  requestAnimationFrame(kare);
+}
+
 // Şu an geceyse harita şu anı, değilse bu akşam 21.00'i göstererek açılır.
 const gecenCeyrek = Math.floor((Date.now() - geceBasi.getTime()) / (15 * DAKIKA));
-saatSecimi.value = gecenCeyrek >= 0 && gecenCeyrek <= 48 ? gecenCeyrek : 12;
+saatSecimi.value = gecenCeyrek >= 0 && gecenCeyrek <= SON_ADIM ? gecenCeyrek : 12;
 sehirSecimi.value = kayitliSehir();
 
 sehirSecimi.addEventListener("change", () => {
   sehirKaydet(sehirSecimi.value);
+  geceBilgisiniYaz();
   guncelle();
   aksamRozetleriniGuncelle();
 });
-saatSecimi.addEventListener("input", guncelle);
+saatSecimi.addEventListener("input", () => {
+  oynatmayiDurdur();
+  guncelle();
+});
+oynatDugmesi.addEventListener("click", () => {
+  if (oynatmaAdimi === null) geceyiOynat();
+  else oynatmayiDurdur();
+});
+geceBilgisiniYaz();
 cizgiSecimi.addEventListener("change", guncelle);
 new ResizeObserver(guncelle).observe(tuval);
 new MutationObserver(guncelle).observe(document.documentElement, { attributeFilter: ["data-tema"] });

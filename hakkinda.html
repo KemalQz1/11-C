@@ -2,6 +2,12 @@
 <html lang="tr" data-bs-theme="light">
   <head>
     <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya veri gönderilemez -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hakkında | Yıldız Defteri</title>
     <meta
@@ -84,8 +90,15 @@
     </header>
 
     <main id="icerik">
-      <section class="py-5">
-        <div class="container">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          src="img/manzara-hakkinda.webp"
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          alt=""
+          width="2400"
+          height="1000"
+        />
+        <div class="container position-relative sayfa-basi">
           <h1 class="display-4 mb-3">Bu site nasıl yapıldı?</h1>
           <p class="lead metin mb-0">
             Yıldız Defteri, Lise Bilişim Teknolojileri dersinin Bootstrap web tasarım projesidir.
@@ -111,26 +124,55 @@
                   yıldızların noktası daha büyük.
                 </li>
               </ol>
+              <h2 id="guvenlik">Site saldırılara karşı nasıl korunuyor?</h2>
+              <ul class="metin mb-5">
+                <li class="mb-2">
+                  <strong>Zararlı kod eklenemez:</strong> İçerik güvenliği kuralı (CSP), tarayıcıya yalnızca
+                  bu sitenin kendi dosyalarını çalıştırmasını söyler.
+                </li>
+                <li class="mb-2">
+                  <strong>Forma yazılan kod çalışmaz:</strong> Deftere yazılan her şey HTML olarak değil, düz
+                  metin olarak gösterilir.
+                </li>
+                <li class="mb-2">
+                  <strong>Bozulmuş kayıt siteyi çökertmez:</strong> Defterdeki kayıtlar her açılışta
+                  denetlenir, kurala uymayanlar atlanır.
+                </li>
+                <li class="mb-2">
+                  <strong>Çalınacak veri yok:</strong> Sunucu, veritabanı, üyelik ve çerez kullanılmıyor. Form
+                  dışarıya bir şey gönderemez.
+                </li>
+                <li class="mb-2">
+                  <strong>Dış bağımlılık yok:</strong> Bootstrap ve yazı tipleri başka bir siteden değil, bu
+                  klasörden yüklenir.
+                </li>
+                <li>
+                  <strong>Site başka bir sayfanın içine gömülemez:</strong> Bir çerçeve içinde açılırsa içerik
+                  gizlenir. Bağlantı da HTTPS ile şifrelidir.
+                </li>
+              </ul>
               <h2 id="kaynaklar">Kaynaklar</h2>
               <ul class="metin mb-0">
                 <li class="mb-2">
                   Yıldızlar, takımyıldız çizgileri ve Samanyolu:
-                  <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, Olaf Frohn (BSD lisansı)
+                  <a rel="noopener noreferrer" href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>,
+                  Olaf Frohn (BSD lisansı)
                 </li>
                 <li class="mb-2">
                   Gezegen, Ay ve tutulma hesapları:
-                  <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, Don Cross (MIT
-                  lisansı)
+                  <a rel="noopener noreferrer" href="https://github.com/cosinekitty/astronomy"
+                    >Astronomy Engine</a
+                  >, Don Cross (MIT lisansı)
                 </li>
                 <li class="mb-2">
                   Meteor yağmuru tarihleri ve saatlik sayılar:
-                  <a href="https://www.imo.net/meteor-shower-calendar-2027/"
+                  <a rel="noopener noreferrer" href="https://www.imo.net/meteor-shower-calendar-2027/"
                     >Uluslararası Meteor Örgütü, 2027 takvimi</a
                   >
                 </li>
                 <li class="mb-2">
-                  Arayüz: <a href="https://getbootstrap.com/">Bootstrap 5.3</a> ve Bootstrap Icons (MIT
-                  lisansı)
+                  Arayüz: <a rel="noopener noreferrer" href="https://getbootstrap.com/">Bootstrap 5.3</a> ve
+                  Bootstrap Icons (MIT lisansı)
                 </li>
                 <li>Yazı tipleri: Jost ve Atkinson Hyperlegible (açık lisanslı)</li>
               </ul>
@@ -221,7 +263,8 @@
     </main>
 
     <!-- Alt bilgi -->
-    <footer class="bg-body-tertiary border-top py-5">
+    <img src="img/sirt.svg" class="d-block w-100 sirt" alt="" width="1600" height="120" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
       <div class="container">
         <div class="row g-4">
           <div class="col-md-5">

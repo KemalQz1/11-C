@@ -2,6 +2,12 @@
 <html lang="tr" data-bs-theme="light">
   <head>
     <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya veri gönderilemez -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Galeri | Yıldız Defteri</title>
     <meta name="description" content="Gerçek yıldız ve gezegen konumlarından çizilmiş 10 gökyüzü resmi." />
@@ -81,8 +87,15 @@
     </header>
 
     <main id="icerik">
-      <section class="py-5">
-        <div class="container">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          src="img/manzara-galeri.webp"
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          alt=""
+          width="2400"
+          height="1000"
+        />
+        <div class="container position-relative sayfa-basi">
           <h1 class="display-4 mb-3">Veriden çizilmiş 10 resim</h1>
           <p class="lead metin mb-0">
             Bunlar fotoğraf değil. Yıldızların, Ay’ın ve gezegenlerin hesaplanmış konumlarından üretildi;
@@ -327,7 +340,8 @@
     </main>
 
     <!-- Alt bilgi -->
-    <footer class="bg-body-tertiary border-top py-5">
+    <img src="img/sirt.svg" class="d-block w-100 sirt" alt="" width="1600" height="120" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
       <div class="container">
         <div class="row g-4">
           <div class="col-md-5">

@@ -22,13 +22,24 @@ const DAKIKA = 60 * 1000;
 const SAAT = 60 * DAKIKA;
 const TURKIYE_FARKI = 3 * SAAT; // Türkiye saati = UTC + 3
 
+/** Greenwich yıldız zamanı (derece). Aynı an için yeniden hesaplanmaz; harita bunu binlerce kez sorar. */
+let sonAn = null;
+let sonYildizZamani = 0;
+
+function yildizZamani(tarih) {
+  if (sonAn !== tarih.getTime()) {
+    sonAn = tarih.getTime();
+    sonYildizZamani = Astronomy.SiderealTime(tarih) * 15;
+  }
+  return sonYildizZamani;
+}
+
 /**
  * Sağ açıklık ve dik açıklığı (derece), gözlemcinin gördüğü yöne çevirir.
  * azimut: 0 kuzey, 90 doğu, 180 güney, 270 batı. yukseklik: 0 ufuk, 90 tepe noktası.
  */
 function yildizKonumu(sagAciklik, dikAciklik, tarih, sehir) {
-  const yildizZamani = Astronomy.SiderealTime(tarih) * 15 + sehir.boylam;
-  const saatAcisi = (yildizZamani - sagAciklik) * DERECE;
+  const saatAcisi = (yildizZamani(tarih) + sehir.boylam - sagAciklik) * DERECE;
   const dik = dikAciklik * DERECE;
   const enlem = sehir.enlem * DERECE;
 
@@ -69,7 +80,7 @@ const SEHIR_ANAHTARI = "yildizDefteri.sehir";
 function kayitliSehir() {
   try {
     const kod = localStorage.getItem(SEHIR_ANAHTARI);
-    return SEHIRLER[kod] ? kod : "ankara";
+    return Object.hasOwn(SEHIRLER, kod) ? kod : "ankara";
   } catch {
     return "ankara";
   }

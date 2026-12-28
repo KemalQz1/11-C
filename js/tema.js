@@ -2,6 +2,12 @@
  * Tema seçimi: gündüz, gece, kırmızı ışık.
  * <head> içinde yüklenir; böylece sayfa yanlış renkle açılıp sonra değişmez.
  */
+
+// Tıklama tuzağına (clickjacking) karşı: site başka bir sayfanın içine gömülürse gizlenir.
+if (window.self !== window.top) {
+  document.documentElement.hidden = true;
+}
+
 const TEMA_ANAHTARI = "yildizDefteri.tema";
 
 function temaUygula(tema) {
@@ -13,7 +19,8 @@ function temaUygula(tema) {
 
 function kayitliTema() {
   try {
-    return localStorage.getItem(TEMA_ANAHTARI) || "gunduz";
+    const tema = localStorage.getItem(TEMA_ANAHTARI);
+    return ["gunduz", "gece", "kirmizi"].includes(tema) ? tema : "gunduz";
   } catch {
     return "gunduz";
   }

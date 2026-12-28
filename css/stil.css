@@ -82,7 +82,8 @@
 }
 
 /* ---------- Tema 3: kırmızı ışık (karanlığa alışan gözü korur) ---------- */
-[data-tema="kirmizi"] {
+[data-tema="kirmizi"],
+[data-tema="kirmizi"] [data-bs-theme="dark"] {
   --bs-body-bg: #0c0000;
   --bs-body-bg-rgb: 12, 0, 0;
   --bs-body-color: #ff8073;
@@ -170,7 +171,8 @@ h3,
   --bs-btn-active-bg: #123561;
   --bs-btn-active-border-color: #123561;
 }
-[data-bs-theme="dark"]:not([data-tema="kirmizi"]) .btn-primary {
+html:not([data-tema="kirmizi"]) [data-bs-theme="dark"] .btn-primary,
+html[data-tema="gece"] .btn-primary {
   --bs-btn-bg: #f5b82e;
   --bs-btn-border-color: #f5b82e;
   --bs-btn-color: #16233b;
@@ -211,6 +213,10 @@ h3,
 }
 .form-check-input {
   border-color: var(--bs-secondary-color);
+}
+html:not([data-tema="kirmizi"]) [data-bs-theme="dark"] .form-check-input:checked {
+  background-color: #4a86cc;
+  border-color: #a9cbf5;
 }
 .form-range::-webkit-slider-thumb {
   background-color: var(--bs-link-color);
@@ -263,6 +269,52 @@ canvas:focus-visible {
   max-height: 60vh;
   object-fit: contain;
   background-color: #0f1b33;
+}
+
+/* Yıldız adları, kartın üstüne gelince belirir */
+.isimli {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.card:is(:hover, :focus-within) .isimli {
+  opacity: 1;
+}
+
+/* ---------- Gece manzaralı bölümler ---------- */
+.gece-zemin {
+  background-color: #0b1529;
+}
+[data-tema="kirmizi"] .gece-zemin {
+  background-color: #130605;
+}
+.alttan {
+  object-position: 15% bottom; /* dar ekranda resmin sakin sol yanı görünür */
+}
+@media (min-width: 992px) {
+  .alttan {
+    object-position: 62% bottom;
+  }
+}
+.sayfa-basi {
+  padding-block: clamp(3rem, 8vw, 6.5rem) clamp(5rem, 11vw, 9rem);
+}
+.manzara-pay {
+  padding-bottom: clamp(5rem, 11vw, 9rem); /* tepeler yazının altında kalsın */
+}
+.sirt {
+  height: clamp(3rem, 7vw, 7.5rem);
+}
+.ay-golge {
+  fill: #2b3d63;
+}
+.ay-isik {
+  fill: #fff1c9;
+}
+[data-tema="kirmizi"] .ay-golge {
+  fill: #3a0b08;
+}
+[data-tema="kirmizi"] .ay-isik {
+  fill: #ff8073;
 }
 
 /* ---------- Gökyüzü haritası ---------- */

@@ -2,6 +2,12 @@
 <html lang="tr" data-bs-theme="light">
   <head>
     <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya veri gönderilemez -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Atlas | Yıldız Defteri</title>
     <meta
@@ -84,8 +90,15 @@
     </header>
 
     <main id="icerik">
-      <section class="py-5">
-        <div class="container">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          src="img/manzara-atlas.webp"
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          alt=""
+          width="2400"
+          height="1000"
+        />
+        <div class="container position-relative sayfa-basi">
           <h1 class="display-4 mb-3">Teleskopsuz 15 takımyıldız</h1>
           <p class="lead metin mb-0">
             Türkiye’den görünen, tanımaya değer on beş şekil. Her birinin haritası, bulma yolu ve en uygun
@@ -173,6 +186,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/orion-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -213,6 +233,13 @@
                     src="img/boga.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Boğa takımyıldızı: V biçimli baş, iki uzun boynuz ve sağ üstte Ülker kümesi"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/boga-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -259,6 +286,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/ikizler-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -302,6 +336,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/aslan-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -342,6 +383,13 @@
                     src="img/coban.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Çoban takımyıldızı: altta parlak Arcturus, yukarı doğru uçurtma biçimi"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/coban-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -390,6 +438,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/basak-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -430,6 +485,13 @@
                     src="img/calgi.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Çalgı takımyıldızı: parlak Vega ve altında küçük bir paralelkenar"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/calgi-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -476,6 +538,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/kugu-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -516,6 +585,13 @@
                     src="img/akrep.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Akrep takımyıldızı: üstte kırmızı Antares, altta kanca biçimli kuyruk"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/akrep-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -562,6 +638,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/kanatli-at-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -602,6 +685,13 @@
                     src="img/andromeda.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Andromeda takımyıldızı: karenin köşesinden sola uzanan çizgi ve işaretli galaksi"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/andromeda-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -648,6 +738,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/kahraman-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -691,6 +788,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/buyuk-ayi-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -731,6 +835,13 @@
                     src="img/kucuk-ayi.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Küçük Ayı takımyıldızı: üstte Kutup Yıldızı, altta küçük kepçe"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/kucuk-ayi-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -779,6 +890,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/kralice-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -816,7 +934,8 @@
     </main>
 
     <!-- Alt bilgi -->
-    <footer class="bg-body-tertiary border-top py-5">
+    <img src="img/sirt.svg" class="d-block w-100 sirt" alt="" width="1600" height="120" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
       <div class="container">
         <div class="row g-4">
           <div class="col-md-5">

@@ -2,6 +2,12 @@
 <html lang="tr" data-bs-theme="light">
   <head>
     <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya veri gönderilemez -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Yıldız Defteri: bu gece gökyüzünde ne var?</title>
     <meta
@@ -84,23 +90,34 @@
     </header>
 
     <main id="icerik">
-      <!-- Duyuru -->
-      <div class="container pt-3">
-        <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
-          <strong>2 Ağustos 2027’de Güneş tutulması var.</strong> Tutulma Türkiye’den parçalı görülecek.
-          <a class="alert-link" href="takvim.html#tutulma">Şehrindeki saate bak</a
-          ><button
-            type="button"
-            class="btn-close"
-            data-bs-dismiss="alert"
-            aria-label="Duyuruyu kapat"
-          ></button>
-        </div>
-      </div>
-
       <!-- Giriş: bu gecenin gökyüzü -->
-      <section class="py-4 py-lg-5" aria-labelledby="girisBaslik">
-        <div class="container">
+      <section
+        class="position-relative text-body gece-zemin"
+        data-bs-theme="dark"
+        aria-labelledby="girisBaslik"
+      >
+        <img
+          src="img/manzara-ana.webp"
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          alt=""
+          width="2000"
+          height="1800"
+        />
+        <!-- Duyuru -->
+        <div class="container position-relative pt-3">
+          <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
+            <strong>2 Ağustos 2027’de Güneş tutulması var.</strong> Tutulma Türkiye’den parçalı görülecek.
+            <a class="alert-link" href="takvim.html#tutulma">Şehrindeki saate bak</a
+            ><button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+              aria-label="Duyuruyu kapat"
+            ></button>
+          </div>
+        </div>
+
+        <div class="container position-relative pt-4 pt-lg-5 manzara-pay">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-5">
               <h1 class="display-4 mb-3" id="girisBaslik">
@@ -158,7 +175,10 @@
                     value="12"
                   />
                 </div>
-                <div class="col-12 d-flex flex-wrap justify-content-between gap-2">
+                <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                  <button type="button" class="btn btn-outline-primary" id="geceOynat" aria-pressed="false">
+                    <i class="bi bi-play-fill" aria-hidden="true"></i> <span>Geceyi oynat</span>
+                  </button>
                   <div class="form-check form-switch">
                     <input
                       class="form-check-input"
@@ -175,11 +195,36 @@
               </div>
             </div>
           </div>
+          <!-- Seçilen şehir için bu gecenin saatleri -->
+          <hr class="mt-4" />
+          <dl class="row row-cols-2 row-cols-lg-4 g-3 mb-0" id="geceBilgisi">
+            <div class="col">
+              <dt class="fw-normal">Gün batımı</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="batim">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal">Tam karanlık</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="karanlik">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal">Gün doğumu</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="dogum">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal" data-gece="ayAdi">Ay</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam d-flex align-items-center gap-2">
+                <svg width="32" height="32" viewBox="-17 -17 34 34" aria-hidden="true">
+                  <circle r="16" class="ay-golge" />
+                  <path id="aySekli" class="ay-isik" /></svg
+                ><span data-gece="ay">–</span>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
       <!-- Öne çıkan kartlar -->
-      <section class="py-5 bg-body-tertiary border-top" aria-labelledby="kartBaslik">
+      <section class="py-5" aria-labelledby="kartBaslik">
         <div class="container">
           <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
@@ -207,6 +252,13 @@
                     src="img/orion.webp"
                     class="card-img-top gorsel-kirp"
                     alt="Avcı takımyıldızı: ortada üç yıldızlık kuşak, çevresinde dört parlak yıldız"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/orion-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
                     width="1000"
                     height="750"
                     loading="lazy"
@@ -253,6 +305,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/boga-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -296,6 +355,13 @@
                     width="1000"
                     height="750"
                     loading="lazy"
+                  /><img
+                    src="img/ikizler-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
                   />
                 </div>
                 <div class="card-body d-flex flex-column">
@@ -323,7 +389,7 @@
       </section>
 
       <!-- Galeriden seçmeler -->
-      <section class="py-5 bg-body-tertiary" aria-labelledby="seckiBaslik">
+      <section class="py-5 bg-body-tertiary border-top border-bottom" aria-labelledby="seckiBaslik">
         <div class="container">
           <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
@@ -388,7 +454,7 @@
       </section>
 
       <!-- Etkileşimli bölüm: SSS -->
-      <section class="py-5 border-top" id="sss" aria-labelledby="sssBaslik">
+      <section class="py-5" id="sss" aria-labelledby="sssBaslik">
         <div class="container">
           <div class="row g-4">
             <div class="col-lg-4">
@@ -528,7 +594,7 @@
       </section>
 
       <!-- Gözlem kayıt formu -->
-      <section class="py-5 bg-body-tertiary border-top" id="kayit" aria-labelledby="kayitBaslik">
+      <section class="py-5 border-top" id="kayit" aria-labelledby="kayitBaslik">
         <div class="container">
           <div class="row g-4">
             <div class="col-lg-4">
@@ -691,7 +757,8 @@
     </main>
 
     <!-- Alt bilgi -->
-    <footer class="bg-body-tertiary border-top py-5">
+    <img src="img/sirt.svg" class="d-block w-100 sirt" alt="" width="1600" height="120" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
       <div class="container">
         <div class="row g-4">
           <div class="col-md-5">

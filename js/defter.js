@@ -5,11 +5,33 @@
 const DEFTER_ANAHTARI = "yildizDefteri.kayitlar";
 const defterListesi = document.getElementById("defterListesi");
 const kayitFormu = document.getElementById("kayitFormu");
+const EN_COK_KAYIT = 200;
 let sonSilinen = null;
+
+/**
+ * Tarayıcıdaki kayıtlar elle ya da bir eklentiyle değiştirilebilir.
+ * Bu yüzden biçimi beklenene uymayan kayıtlar hiç kullanılmaz.
+ */
+function kayitGecerli(kayit) {
+  const metin = (deger, enCok) => typeof deger === "string" && deger.length > 0 && deger.length <= enCok;
+  return (
+    kayit !== null &&
+    typeof kayit === "object" &&
+    Number.isSafeInteger(kayit.id) &&
+    metin(kayit.ad, 60) &&
+    metin(kayit.sehir, 40) &&
+    metin(kayit.takimyildiz, 40) &&
+    metin(kayit.kosul, 40) &&
+    metin(kayit.not, 600) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(kayit.tarih) &&
+    !Number.isNaN(Date.parse(kayit.tarih))
+  );
+}
 
 function kayitlariOku() {
   try {
-    return JSON.parse(localStorage.getItem(DEFTER_ANAHTARI)) || [];
+    const kayitlar = JSON.parse(localStorage.getItem(DEFTER_ANAHTARI));
+    return Array.isArray(kayitlar) ? kayitlar.filter(kayitGecerli).slice(0, EN_COK_KAYIT) : [];
   } catch {
     return [];
   }
@@ -110,6 +132,13 @@ if (kayitFormu) {
     if (!kayitFormu.checkValidity()) {
       kayitFormu.classList.add("was-validated");
       kayitFormu.querySelector(":invalid").focus();
+      return;
+    }
+    if (kayitlariOku().length >= EN_COK_KAYIT) {
+      formMesaji(
+        "warning",
+        `Defterin doldu (${EN_COK_KAYIT} kayıt). Yenisini yazmak için eski bir kaydı sil.`,
+      );
       return;
     }
     const veri = Object.fromEntries(new FormData(kayitFormu));
