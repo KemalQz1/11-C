@@ -8,6 +8,12 @@ if (window.self !== window.top) {
   document.documentElement.hidden = true;
 }
 
+// Pusula sayfası yalnızca telefon ve tablette gösterilir; stil.css bu bilgiye bakar.
+const mobilCihaz =
+  /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+  (navigator.maxTouchPoints > 1 && window.matchMedia("(pointer: coarse)").matches);
+document.documentElement.dataset.cihaz = mobilCihaz ? "mobil" : "masaustu";
+
 const TEMA_ANAHTARI = "yildizDefteri.tema";
 
 function temaUygula(tema) {

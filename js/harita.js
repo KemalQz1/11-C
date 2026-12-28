@@ -164,9 +164,9 @@ function listeyiYaz(cisimler) {
     .map((cisim) => {
       const satir = document.createElement("li");
       satir.className = "list-group-item bg-transparent px-0 d-flex justify-content-between gap-3";
-      const ad = document.createElement("a");
+      const ad = document.createElement(mobilCihaz ? "a" : "span");
       ad.className = "fw-bold";
-      ad.href = `pusula.html?hedef=${encodeURIComponent(cisim.ad)}`;
+      if (mobilCihaz) ad.href = `pusula.html?hedef=${encodeURIComponent(cisim.ad)}`;
       ad.textContent = cisim.ad;
       const yer = document.createElement("span");
       yer.textContent = `${yonAdi(cisim.azimut)}, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;

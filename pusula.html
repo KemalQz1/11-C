@@ -47,7 +47,7 @@
             <ul class="navbar-nav me-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Ana sayfa</a></li>
               <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
-              <li class="nav-item">
+              <li class="nav-item yalniz-mobil">
                 <a class="nav-link active" aria-current="page" href="pusula.html">Pusula</a>
               </li>
               <li class="nav-item"><a class="nav-link" href="takvim.html">Takvim 2027</a></li>
@@ -91,7 +91,7 @@
     </header>
 
     <main id="icerik">
-      <section class="text-body gece-zemin py-4 py-lg-5" data-bs-theme="dark">
+      <section class="yalniz-mobil text-body gece-zemin py-4 py-lg-5" data-bs-theme="dark">
         <div class="container">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-5">
@@ -201,11 +201,28 @@
               <div class="text-center" id="pusulaDurum">
                 <div class="pusula-mesaj d-flex flex-column justify-content-center" aria-live="polite">
                   <p class="h2 mb-1" id="pusulaMesaj">Pusula kapalı</p>
-                  <p class="mb-0" id="pusulaAltMesaj">Telefonunda aç ve başlat düğmesine dokun.</p>
+                  <p class="mb-0" id="pusulaAltMesaj">
+                    Başlat düğmesine dokun, izin sorulursa “İzin Ver”i seç.
+                  </p>
                 </div>
                 <button type="button" class="btn btn-primary btn-lg my-2" id="pusulaBaslat">
                   <i class="bi bi-compass" aria-hidden="true"></i> Pusulayı başlat
                 </button>
+                <div class="alert alert-info text-start d-none" id="pusulaAyar">
+                  Bu tarayıcı kuzeyi bilmiyor. Telefonun arka kamerasını gökte gördüğün
+                  <strong id="ayarCismi">Ay</strong> yönüne doğrult ve düğmeye bas.<br /><button
+                    type="button"
+                    class="btn btn-primary mt-2"
+                    id="ayarla"
+                  >
+                    Doğrulttum, ayarla
+                  </button>
+                </div>
+                <div class="mb-2 d-none" id="pusulaYardim">
+                  <button type="button" class="btn btn-outline-primary text-break" id="baglantiKopyala">
+                    Bağlantıyı kopyala
+                  </button>
+                </div>
                 <div class="d-flex justify-content-center align-items-center gap-3">
                   <svg
                     class="pusula-kadran"
@@ -339,7 +356,7 @@
           </div>
         </div>
       </section>
-      <section class="py-5" aria-labelledby="pusulaNasil">
+      <section class="yalniz-mobil py-5" aria-labelledby="pusulaNasil">
         <div class="container">
           <h2 id="pusulaNasil" class="mb-4">Nasıl kullanılır?</h2>
           <div class="row g-4">
@@ -389,7 +406,7 @@
             <ul class="list-unstyled mb-0">
               <li><a href="index.html">Ana sayfa</a></li>
               <li><a href="atlas.html">Atlas</a></li>
-              <li><a href="pusula.html">Pusula</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Pusula</a></li>
               <li><a href="takvim.html">Takvim 2027</a></li>
               <li><a href="galeri.html">Galeri</a></li>
               <li><a href="hakkinda.html">Hakkında</a></li>

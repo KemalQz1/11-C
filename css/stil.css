@@ -341,6 +341,12 @@ canvas:focus-visible {
   background-color: #0c0000;
 }
 
+/* Pusula bilgisayarda çalışmadığı için orada bağlantıları da görünmez */
+[data-cihaz="masaustu"] .yalniz-mobil,
+[data-cihaz="mobil"] .yalniz-masaustu {
+  display: none !important;
+}
+
 /* ---------- Yıldız pusulası ---------- */
 .pusula-mesaj {
   min-height: 6.5rem; /* mesaj değişince kadran zıplamasın */
