@@ -1,0 +1,281 @@
+/*
+ * Yıldız Defteri: özel stiller
+ * Yerleşim ve boşluklar Bootstrap sınıflarıyla kuruldu. Bu dosyada yalnızca
+ * yazı tipleri, renk temaları ve gökyüzü haritasının ince ayarları var.
+ */
+
+/* ---------- Yazı tipleri ---------- */
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+
+/* ---------- Tema 1: gündüz ---------- */
+[data-bs-theme="light"] {
+  --bs-body-bg: #edf2f7;
+  --bs-body-bg-rgb: 237, 242, 247;
+  --bs-body-color: #16233b;
+  --bs-body-color-rgb: 22, 35, 59;
+  --bs-secondary-color: #46546d;
+  --bs-secondary-color-rgb: 70, 84, 109;
+  --bs-tertiary-bg: #dfe8f1;
+  --bs-tertiary-bg-rgb: 223, 232, 241;
+  --bs-border-color: #bccadb;
+  --bs-link-color: #1d4e89;
+  --bs-link-color-rgb: 29, 78, 137;
+  --bs-link-hover-color: #123561;
+  --bs-link-hover-color-rgb: 18, 53, 97;
+  --kart-zemin: #fff;
+}
+
+/* ---------- Tema 2: gece ---------- */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #14203a;
+  --bs-body-bg-rgb: 20, 32, 58;
+  --bs-body-color: #e6edf7;
+  --bs-body-color-rgb: 230, 237, 247;
+  --bs-secondary-color: #b3c1d6;
+  --bs-secondary-color-rgb: 179, 193, 214;
+  --bs-tertiary-bg: #1b2b4b;
+  --bs-tertiary-bg-rgb: 27, 43, 75;
+  --bs-border-color: #3a4d72;
+  --bs-link-color: #a9cbf5;
+  --bs-link-color-rgb: 169, 203, 245;
+  --bs-link-hover-color: #d3e5fb;
+  --bs-link-hover-color-rgb: 211, 229, 251;
+  --kart-zemin: #1b2b4b;
+}
+
+/* ---------- Tema 3: kırmızı ışık (karanlığa alışan gözü korur) ---------- */
+[data-tema="kirmizi"] {
+  --bs-body-bg: #0c0000;
+  --bs-body-bg-rgb: 12, 0, 0;
+  --bs-body-color: #ff8073;
+  --bs-body-color-rgb: 255, 128, 115;
+  --bs-emphasis-color: #ff8073;
+  --bs-heading-color: #ff8073;
+  --bs-secondary-color: #e8695d;
+  --bs-secondary-color-rgb: 232, 105, 93;
+  --bs-tertiary-bg: #1f0302;
+  --bs-tertiary-bg-rgb: 31, 3, 2;
+  --bs-border-color: #5e1611;
+  --bs-link-color: #ff9a8f;
+  --bs-link-color-rgb: 255, 154, 143;
+  --bs-link-hover-color: #ffb8b0;
+  --bs-link-hover-color-rgb: 255, 184, 176;
+  --kart-zemin: #1a0201;
+}
+/* Görsellerdeki bütün renkleri kırmızının tonlarına çevirir */
+[data-tema="kirmizi"] img,
+[data-tema="kirmizi"] canvas {
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='k'%3E%3CfeColorMatrix values='.4 .5 .1 0 0 .12 .15 .03 0 0 .1 .12 .03 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#k");
+}
+[data-tema="kirmizi"] :is(.navbar, .alert, .table, .dropdown-menu, .nav-tabs, .accordion) {
+  --bs-navbar-color: #e8695d;
+  --bs-navbar-hover-color: #ffb8b0;
+  --bs-navbar-active-color: #ffb8b0;
+  --bs-navbar-brand-color: #ff8073;
+  --bs-navbar-brand-hover-color: #ffb8b0;
+  --bs-alert-link-color: #ffb8b0;
+  --bs-table-color: #ff8073;
+  --bs-dropdown-link-color: #ff8073;
+  --bs-dropdown-link-active-color: #ffb8b0;
+  --bs-dropdown-link-active-bg: #4a0d09;
+  --bs-nav-tabs-link-active-color: #ffb8b0;
+}
+[data-tema="kirmizi"] :is(.btn-close, .navbar-toggler-icon, .accordion-button::after) {
+  filter: invert(48%) sepia(60%) saturate(2000%) hue-rotate(325deg);
+}
+[data-tema="kirmizi"] :is(.badge, .alert, .btn-primary, .btn-warning) {
+  --bs-btn-color: #ffb8b0;
+  --bs-btn-bg: #4a0d09;
+  --bs-btn-border-color: #8c2219;
+  --bs-btn-hover-color: #ffb8b0;
+  --bs-btn-hover-bg: #661510;
+  --bs-btn-hover-border-color: #8c2219;
+  color: #ffb8b0 !important;
+  background-color: #4a0d09 !important;
+  border-color: #8c2219;
+}
+
+/* ---------- Marka renkleri ve tipografi ---------- */
+:root {
+  --bs-body-font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --bs-primary-rgb: 29, 78, 137;
+  --bs-warning-rgb: 245, 184, 46;
+  --bs-border-radius: 0.25rem;
+  --bs-border-radius-lg: 0.25rem;
+  --bs-focus-ring-color: rgba(245, 184, 46, 0.7);
+}
+html {
+  scroll-padding-top: 5rem; /* yapışkan menü, bağlantıyla gidilen başlığı örtmesin */
+}
+h1,
+h2,
+h3,
+.navbar-brand,
+.display-4 {
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.metin {
+  max-width: 65ch;
+}
+.rakam {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1d4e89;
+  --bs-btn-border-color: #1d4e89;
+  --bs-btn-hover-bg: #163c6b;
+  --bs-btn-hover-border-color: #163c6b;
+  --bs-btn-active-bg: #123561;
+  --bs-btn-active-border-color: #123561;
+}
+[data-bs-theme="dark"]:not([data-tema="kirmizi"]) .btn-primary {
+  --bs-btn-bg: #f5b82e;
+  --bs-btn-border-color: #f5b82e;
+  --bs-btn-color: #16233b;
+  --bs-btn-hover-bg: #ffcb57;
+  --bs-btn-hover-border-color: #ffcb57;
+  --bs-btn-hover-color: #16233b;
+  --bs-btn-active-bg: #ffcb57;
+  --bs-btn-active-color: #16233b;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--bs-link-color);
+  --bs-btn-border-color: var(--bs-link-color);
+  --bs-btn-hover-bg: var(--bs-link-color);
+  --bs-btn-hover-border-color: var(--bs-link-color);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-active-bg: var(--bs-link-color);
+  --bs-btn-active-border-color: var(--bs-link-color);
+  --bs-btn-active-color: var(--bs-body-bg);
+}
+.card,
+.accordion,
+.modal,
+.offcanvas {
+  --bs-card-bg: var(--kart-zemin);
+  --bs-accordion-bg: var(--kart-zemin);
+  --bs-modal-bg: var(--kart-zemin);
+  --bs-offcanvas-bg: var(--kart-zemin);
+  --bs-accordion-active-bg: var(--bs-tertiary-bg);
+  --bs-accordion-active-color: var(--bs-body-color);
+}
+.form-control,
+.form-select {
+  background-color: var(--kart-zemin);
+}
+.form-check-input:checked {
+  background-color: #1d4e89;
+  border-color: #1d4e89;
+}
+.form-check-input {
+  border-color: var(--bs-secondary-color);
+}
+.form-range::-webkit-slider-thumb {
+  background-color: var(--bs-link-color);
+}
+.form-range::-moz-range-thumb {
+  background-color: var(--bs-link-color);
+}
+.form-range::-webkit-slider-runnable-track {
+  background-color: var(--bs-border-color);
+}
+[data-tema="kirmizi"] :is(.form-check-input:checked, .page-item.active .page-link) {
+  background-color: #8c2219;
+  border-color: #8c2219;
+}
+.pagination {
+  --bs-pagination-bg: var(--kart-zemin);
+  --bs-pagination-active-bg: #1d4e89;
+  --bs-pagination-active-border-color: #1d4e89;
+}
+.nav-tabs {
+  --bs-nav-tabs-link-active-bg: var(--kart-zemin);
+}
+
+/* Aktif sayfa: rengin yanında alt çizgiyle de belli olur */
+.navbar .nav-link.active {
+  font-weight: 700;
+  text-decoration: underline 3px #f5b82e;
+  text-underline-offset: 0.45em;
+}
+[data-tema="kirmizi"] .navbar .nav-link.active {
+  text-decoration-color: #ff8073;
+}
+a:focus-visible,
+button:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #f5b82e;
+  outline-offset: 2px;
+}
+
+/* ---------- Görseller ---------- */
+.gorsel-kirp {
+  object-fit: cover;
+}
+.galeri-dugme:hover img {
+  opacity: 0.85;
+}
+
+.galeri-buyuk {
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  background-color: #0f1b33;
+}
+
+/* ---------- Gökyüzü haritası ---------- */
+.gok-haritasi {
+  display: block;
+  width: 100%;
+  max-width: 35rem;
+  aspect-ratio: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
