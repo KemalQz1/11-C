@@ -103,6 +103,7 @@
 }
 /* Görsellerdeki bütün renkleri kırmızının tonlarına çevirir */
 [data-tema="kirmizi"] img,
+[data-tema="kirmizi"] video,
 [data-tema="kirmizi"] canvas {
   filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='k'%3E%3CfeColorMatrix values='.4 .5 .1 0 0 .12 .15 .03 0 0 .1 .12 .03 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#k");
 }
@@ -295,6 +296,9 @@ canvas:focus-visible {
     object-position: 62% bottom;
   }
 }
+.manzara-sakin {
+  opacity: 0.45; /* sayılar yıldızların arasında kaybolmasın */
+}
 .sayfa-basi {
   padding-block: clamp(3rem, 8vw, 6.5rem) clamp(5rem, 11vw, 9rem);
 }
@@ -427,6 +431,223 @@ canvas:focus-visible {
 }
 [data-tema="kirmizi"] :is(.hedef-nokta, .kadran-nokta, .kadran-ibre, .kadran-kuzey) {
   fill: #ff8073;
+}
+
+/* ---------- Puan renkleri: koyu mavi kapalı, sarı çok iyi ---------- */
+:root {
+  --puan-0: #44557a;
+  --puan-1: #6d7690;
+  --puan-2: #a08e6a;
+  --puan-3: #d1a549;
+  --puan-4: #f8c23f;
+}
+[data-tema="kirmizi"] {
+  --puan-0: #3a0b08;
+  --puan-1: #5e1611;
+  --puan-2: #8c2219;
+  --puan-3: #c4453a;
+  --puan-4: #ff8073;
+}
+[data-basamak="0"] {
+  --puan-rengi: var(--puan-0);
+}
+[data-basamak="1"] {
+  --puan-rengi: var(--puan-1);
+}
+[data-basamak="2"] {
+  --puan-rengi: var(--puan-2);
+}
+[data-basamak="3"] {
+  --puan-rengi: var(--puan-3);
+}
+[data-basamak="4"] {
+  --puan-rengi: var(--puan-4);
+}
+.puan-kutusu {
+  flex: none;
+  min-width: 3.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--puan-rengi);
+  color: #10192b;
+  font-weight: 700;
+  text-align: center;
+}
+.puan-kutusu:is([data-basamak="0"], [data-basamak="1"]) {
+  color: #fff;
+}
+.puan-kutusu[data-basamak="1"] {
+  background-color: #5c6580;
+}
+[data-tema="kirmizi"] .puan-kutusu {
+  background-color: #2b0705;
+  color: #ffb8b0;
+}
+.puan-buyuk {
+  min-width: 5rem;
+  font-family: "Jost", sans-serif;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+.gece-ozet:hover strong {
+  text-decoration: underline;
+}
+.olcek-kutusu {
+  width: 2rem;
+  height: 0.9rem;
+  background-color: var(--puan-rengi);
+}
+.hafta-gecesi {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.dar-secim {
+  max-width: 22rem;
+}
+
+/* ---------- Bu gece: saat halkası ---------- */
+.saat-halkasi {
+  width: min(100%, 34rem);
+}
+.saat-halkasi path {
+  fill: var(--puan-rengi);
+}
+.saat-halkasi .gecti {
+  opacity: 0.3;
+}
+.saat-halkasi .en-iyi {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+[data-tema="kirmizi"] .saat-halkasi .en-iyi {
+  stroke: #ffb8b0;
+}
+.saat-halkasi text {
+  fill: var(--bs-body-color);
+  font-family: "Jost", sans-serif;
+  text-anchor: middle;
+}
+.saat-halkasi .halka-saat text {
+  font-size: 11px;
+}
+.saat-halkasi .halka-puan {
+  font-size: 52px;
+  font-weight: 600;
+}
+.saat-halkasi .halka-alt {
+  font-size: 11px;
+}
+
+/* ---------- Türkiye haritası ---------- */
+.turkiye-haritasi {
+  cursor: pointer;
+}
+.turkiye-yolu {
+  fill: var(--kart-zemin);
+  stroke: var(--bs-border-color);
+  stroke-width: 1.5;
+}
+.turkiye-haritasi circle {
+  fill: var(--puan-rengi, var(--bs-border-color));
+  stroke: var(--bs-secondary-color);
+  stroke-width: 0.8;
+}
+.turkiye-haritasi circle:hover {
+  stroke-width: 3;
+}
+.turkiye-haritasi .secili {
+  stroke: var(--bs-body-color);
+  stroke-width: 4.5;
+}
+
+/* ---------- Gökyüzü gezintisi ---------- */
+.gok-sahnesi {
+  height: calc(100vh - 4rem);
+  height: calc(100dvh - 4rem);
+  min-height: 30rem;
+  max-height: 60rem;
+  overflow: hidden;
+  background: linear-gradient(#070e1d, #12264a);
+}
+[data-tema="kirmizi"] .gok-sahnesi {
+  background: #0c0000;
+}
+#gokTuvali {
+  cursor: grab;
+  touch-action: none; /* parmak sayfayı değil göğü kaydırsın */
+}
+#gokTuvali:active {
+  cursor: grabbing;
+}
+.gok-ust,
+.gok-alt {
+  pointer-events: none; /* yazıların üstünden de sürüklenebilsin */
+}
+.gok-ust :is(select, button, .alert),
+.gok-alt button {
+  pointer-events: auto;
+}
+.gok-alt {
+  background: linear-gradient(transparent, rgba(5, 11, 22, 0.8));
+}
+.gok-ust select {
+  min-width: 10.5rem;
+}
+.gok-dugme,
+.gok-etiket {
+  background-color: rgba(11, 21, 41, 0.85);
+}
+.gok-etiket {
+  display: inline-block;
+  max-width: 34rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--bs-border-radius);
+}
+.gok-yazi {
+  text-shadow: 0 0 6px #050b16;
+}
+
+/* ---------- Tutulma sayfası ---------- */
+.sayac-sayi {
+  font-family: "Jost", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+}
+.tutulma-gok {
+  fill: #2b5c99;
+}
+.tutulma-golge {
+  fill: #050b16;
+}
+.tutulma-sahnesi .tutulma-gunes {
+  fill: #ffd257;
+}
+.tutulma-sahnesi .tutulma-ay {
+  fill: #1c2f52;
+}
+.suzgec {
+  background-color: #6b6254;
+}
+.hilal-isik {
+  fill: #ffeeb8;
+}
+.hilal-golge {
+  fill: #6b6254;
+}
+[data-tema="kirmizi"] :is(.tutulma-gok, .tutulma-sahnesi .tutulma-ay) {
+  fill: #1f0302;
+}
+[data-tema="kirmizi"] .tutulma-sahnesi .tutulma-gunes,
+[data-tema="kirmizi"] .hilal-isik {
+  fill: #ff8073;
+}
+[data-tema="kirmizi"] .hilal-golge {
+  fill: #1f0302;
+}
+[data-tema="kirmizi"] .suzgec {
+  background-color: #1f0302;
 }
 
 /* ---------- Gökyüzü haritası ---------- */

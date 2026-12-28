@@ -18,69 +18,17 @@ const hedefIsareti = document.getElementById("hedefIsareti");
 const SVG = "http://www.w3.org/2000/svg";
 
 let cisimler = [];
-let bakis = null; // yumuşatılmış sensör okuması: { ust: [doğu, kuzey, yukarı], kamera: [...] }
-let iphoneFarki = null;
-let sonGoreli = null; // kuzeyi bilmeyen tarayıcının son okuması
-let elleFark = null; // kullanıcı gördüğü bir cisme doğrultunca bulunan düzeltme
 let isabetVardi = false;
-let kuzeyBiliniyor = false;
 let cizimBekliyor = false;
 
 const yaz = (oge, metin) => {
   if (oge.textContent !== metin) oge.textContent = metin; // ekran okuyucu aynı sözü tekrarlamasın
 };
-const aciFarki = (hedef, simdiki) => ((((hedef - simdiki) % 360) + 540) % 360) - 180;
-const vektordenYon = ([dogu, kuzey]) => (Math.atan2(dogu, kuzey) / DERECE + 360) % 360;
-
-/** Sensörün üç açısından telefonun üst kenarının ve arka kamerasının baktığı yönü bulur. */
-function telefonYonleri(alfa, beta, gama) {
-  const [sa, ca] = [Math.sin(alfa * DERECE), Math.cos(alfa * DERECE)];
-  const [sb, cb] = [Math.sin(beta * DERECE), Math.cos(beta * DERECE)];
-  const [sg, cg] = [Math.sin(gama * DERECE), Math.cos(gama * DERECE)];
-  // Ekran yan çevrildiyse "üst kenar" da değişir.
-  const ekran = (screen.orientation?.angle ?? 0) * DERECE;
-  const sag = [ca * cg - sa * sb * sg, sa * cg + ca * sb * sg, -cb * sg];
-  const boy = [-cb * sa, ca * cb, sb];
-  return {
-    ust: boy.map((deger, i) => deger * Math.cos(ekran) + sag[i] * Math.sin(ekran)),
-    kamera: [-(cg * sa * sb + ca * sg), -(sa * sg - ca * cg * sb), -(cb * cg)],
-  };
-}
-
-function yumusat(eski, yeni) {
-  return eski ? eski.map((deger, i) => deger + (yeni[i] - deger) * 0.2) : yeni;
-}
-
-function sensorOkundu(olay) {
-  if (olay.alpha === null || olay.beta === null || olay.gamma === null) return;
-  let alfa = olay.alpha;
-  let sapma = SEHIRLER[pusulaSehri.value].sapma; // pusula manyetik kuzeyi gösterir
-
-  if (typeof olay.webkitCompassHeading === "number") {
-    // iPhone: alpha rastgele bir yerden başlar. Kuzeyle farkı, telefon yatayken pusuladan öğrenilir.
-    if (olay.webkitCompassHeading < 0) return;
-    const yatay = Math.abs(olay.beta) < 45 && Math.abs(olay.gamma) < 45;
-    if (yatay || iphoneFarki === null) iphoneFarki = 360 - olay.webkitCompassHeading - alfa;
-    alfa += iphoneFarki;
-  } else if (!olay.absolute && olay.type !== "deviceorientationabsolute") {
-    // Bazı tarayıcılar yalnızca dönüşü ölçer, kuzeyi bilmez. Kuzeyi bilen okuma geliyorsa bu atlanır.
-    if (kuzeyBiliniyor) return;
-    sonGoreli = telefonYonleri(alfa, olay.beta, olay.gamma);
-    if (elleFark === null) return;
-    alfa -= elleFark;
-    sapma = 0;
-  }
-  if (sapma !== 0 && !kuzeyBiliniyor) {
-    kuzeyBiliniyor = true;
-    ayarKutusu.classList.add("d-none");
-  }
-
-  const yeni = telefonYonleri(alfa - sapma, olay.beta, olay.gamma);
-  bakis = { ust: yumusat(bakis?.ust, yeni.ust), kamera: yumusat(bakis?.kamera, yeni.kamera) };
-  if (!cizimBekliyor) {
-    cizimBekliyor = true;
-    requestAnimationFrame(pusulayiCiz);
-  }
+function sensorOkundu() {
+  if (yonSensoru.kuzeyBiliniyor) ayarKutusu.classList.add("d-none");
+  if (cizimBekliyor) return;
+  cizimBekliyor = true;
+  requestAnimationFrame(pusulayiCiz);
 }
 
 /** Seçilen hedefin önümüzdeki 24 saatte doğacağı saati bulur. */
@@ -136,6 +84,7 @@ function hedefBilgisiniYaz() {
 
 function pusulayiCiz() {
   cizimBekliyor = false;
+  const { bakis } = yonSensoru;
   if (!bakis) return;
   const kaldirildi = bakis.kamera[2] > -0.7; // arka kamera artık yere bakmıyor
   const yon = vektordenYon(kaldirildi ? bakis.kamera : bakis.ust);
@@ -223,10 +172,7 @@ function elleAyarIste() {
 /** Kullanıcı arka kamerayı gördüğü cisme doğrulttu: aradaki fark, tarayıcının bilmediği kuzeyi verir. */
 function elleAyarla() {
   const cisim = ayarCismi();
-  if (!sonGoreli || !cisim) return;
-  // Alfa saat yönünün tersine artar; bu yüzden fark ters işaretle uygulanır.
-  elleFark = aciFarki(cisim.azimut, vektordenYon(sonGoreli.kamera));
-  bakis = null;
+  if (!cisim || !yonSensoru.elleAyarla(cisim.azimut)) return;
   ayarKutusu.classList.add("d-none");
   yaz(mesajKutusu, "Ayarlandı");
   yaz(altMesaj, "Şimdi hedefini seç ve telefonun yönlendirmesini izle.");
@@ -234,46 +180,32 @@ function elleAyarla() {
 
 async function pusulayiBaslat() {
   yardimKutusu.classList.add("d-none");
-  if (typeof DeviceOrientationEvent === "undefined") {
+  const izin = await yonSensoru.izinIste();
+  if (izin === "yok") {
     yardimGoster(
       "Bu tarayıcı sensöre ulaşamıyor",
       "Bağlantıyı kopyalayıp telefonundaki başka bir tarayıcıda aç.",
     );
     return;
   }
-  // iPhone'daki bütün tarayıcılar sensör için izin ister ve bunu yalnızca bir dokunuştan sonra gösterir.
-  if (typeof DeviceOrientationEvent.requestPermission === "function") {
-    let izin = "denied";
-    try {
-      izin = await DeviceOrientationEvent.requestPermission();
-    } catch {
-      // Tarayıcı izin penceresini gösteremedi; aşağıdaki yardım çıkar.
-    }
-    if (izin !== "granted") {
-      yardimGoster(
-        "Pusula için izin gerekiyor",
-        "Bu sekmeyi kapatıp sayfayı yeniden aç, başlata dokun ve “İzin Ver”i seç. İzin penceresi çıkmıyorsa bağlantıyı başka bir tarayıcıda aç.",
-      );
-      return;
-    }
+  if (izin === "izin") {
+    yardimGoster(
+      "Pusula için izin gerekiyor",
+      "Bu sekmeyi kapatıp sayfayı yeniden aç, başlata dokun ve “İzin Ver”i seç. İzin penceresi çıkmıyorsa bağlantıyı başka bir tarayıcıda aç.",
+    );
+    return;
   }
-  // Tarayıcıya göre iki olaydan biri gelir; ikisi de dinlenir.
-  window.addEventListener("deviceorientationabsolute", sensorOkundu);
-  window.addEventListener("deviceorientation", sensorOkundu);
   baslatDugmesi.classList.add("d-none");
   yaz(mesajKutusu, "Sensör bekleniyor");
   yaz(altMesaj, "Telefonu yatay tut.");
-  setTimeout(() => {
-    if (bakis) return;
-    if (sonGoreli) {
-      elleAyarIste();
-      return;
-    }
+  const sonuc = await yonSensoru.dinle(sensorOkundu);
+  if (sonuc === "elle") elleAyarIste();
+  if (sonuc === "sessiz") {
     yardimGoster(
       "Pusula sensörü yanıt vermiyor",
       "Tarayıcının site ayarlarında “Hareket sensörleri”ne izin ver ya da bağlantıyı başka bir tarayıcıda aç. Bazı telefonlarda pusula sensörü yoktur.",
     );
-  }, 3000);
+  }
 }
 
 document.getElementById("ayarla").addEventListener("click", elleAyarla);
@@ -291,6 +223,7 @@ document.getElementById("baglantiKopyala").addEventListener("click", async (olay
 let sonGruplar = "";
 function gokyuzunuTazele() {
   const sehir = SEHIRLER[pusulaSehri.value];
+  yonSensoru.sapma = sehir.sapma;
   const simdi = new Date();
   cisimler = tumCisimler(simdi, sehir).sort((a, b) => a.kadir - b.kadir);
   const yukarida = cisimler.filter((cisim) => cisim.yukseklik > 3);

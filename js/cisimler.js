@@ -57,3 +57,27 @@ function adliCisimler(tarih, sehir) {
     .filter((cisim) => cisim.yukseklik > 0)
     .sort((a, b) => a.kadir - b.kadir);
 }
+
+/* Gökyüzü sayfasında çizgilerin ortasına yazılan takımyıldız adları: [ad, sağ açıklık, dik açıklık] */
+const TAKIMYILDIZ_ADLARI = [
+  ["Avcı", 84, 3],
+  ["Boğa", 67, 17],
+  ["İkizler", 109, 24],
+  ["Büyük Köpek", 105, -23],
+  ["Tavşan", 83, -19],
+  ["Arabacı", 83, 41],
+  ["Aslan", 160, 17],
+  ["Çoban", 218, 28],
+  ["Başak", 200, -2],
+  ["Su Yılanı", 150, -12],
+  ["Çalgı", 284, 36],
+  ["Kuğu", 306, 41],
+  ["Akrep", 253, -31],
+  ["Kanatlı At", 345, 19],
+  ["Andromeda", 10, 36],
+  ["Kahraman", 53, 44],
+  ["Balina", 25, -8],
+  ["Büyük Ayı", 170, 56],
+  ["Küçük Ayı", 235, 78],
+  ["Kraliçe", 15, 60],
+];

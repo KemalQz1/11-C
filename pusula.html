@@ -2,7 +2,7 @@
 <html lang="tr" data-bs-theme="light">
   <head>
     <meta charset="utf-8" />
-    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya veri gönderilemez -->
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
@@ -14,10 +14,19 @@
       name="description"
       content="Telefonunun pusulasıyla yıldızları, gezegenleri ve Ay’ı gökyüzünde bul."
     />
+    <meta property="og:title" content="Yıldız pusulası | Yıldız Defteri" />
+    <meta
+      property="og:description"
+      content="Telefonunun pusulasıyla yıldızları, gezegenleri ve Ay’ı gökyüzünde bul."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:image" content="https://kemalqz1.github.io/11-C/img/paylas.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="img/simge.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/bootstrap.min.css?v=06395d93" />
     <link rel="stylesheet" href="css/bootstrap-icons.min.css?v=af946c71" />
-    <link rel="stylesheet" href="css/stil.css?v=352410a0" />
+    <link rel="stylesheet" href="css/stil.css?v=d0c48a3d" />
     <script src="js/tema.js?v=70bcec8c"></script>
   </head>
   <body>
@@ -27,7 +36,7 @@
 
     <!-- Üst menü -->
     <header class="sticky-top">
-      <nav class="navbar navbar-expand-lg bg-body border-bottom" aria-label="Ana menü">
+      <nav class="navbar navbar-expand-xl bg-body border-bottom" aria-label="Ana menü">
         <div class="container">
           <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
             ><img src="img/simge.svg" alt="" width="32" height="32" />Yıldız Defteri</a
@@ -46,15 +55,18 @@
           <div class="collapse navbar-collapse" id="anaMenu">
             <ul class="navbar-nav me-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Ana sayfa</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Bu gece</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Gökyüzü</a></li>
               <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
               <li class="nav-item yalniz-mobil">
                 <a class="nav-link active" aria-current="page" href="pusula.html">Pusula</a>
               </li>
-              <li class="nav-item"><a class="nav-link" href="takvim.html">Takvim 2027</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Takvim</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Tutulma</a></li>
               <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
               <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
             </ul>
-            <div class="d-flex flex-wrap gap-2 py-2 py-lg-0">
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
               <div class="dropdown">
                 <button
                   class="btn btn-outline-primary dropdown-toggle"
@@ -64,7 +76,7 @@
                 >
                   <i class="bi bi-circle-half" aria-hidden="true"></i> Tema
                 </button>
-                <ul class="dropdown-menu dropdown-menu-lg-end">
+                <ul class="dropdown-menu dropdown-menu-xl-end">
                   <li><button class="dropdown-item" type="button" data-tema-sec="gunduz">Gündüz</button></li>
                   <li><button class="dropdown-item" type="button" data-tema-sec="gece">Gece</button></li>
                   <li>
@@ -397,24 +409,29 @@
           <div class="col-md-5">
             <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
             <p class="mb-0">
-              Türkiye’den teleskopsuz gökyüzü rehberi. Lise Bilişim Teknolojileri dersi için hazırlanmış bir
-              Bootstrap projesi.
+              Türkiye’nin 81 ili için teleskopsuz gökyüzü rehberi. Ücretsiz, üyeliksiz ve reklamsız.
             </p>
           </div>
           <div class="col-6 col-md-3">
             <h2 class="h6">Sayfalar</h2>
             <ul class="list-unstyled mb-0">
               <li><a href="index.html">Ana sayfa</a></li>
+              <li><a href="gece.html">Bu gece</a></li>
+              <li><a href="gokyuzu.html">Gökyüzü</a></li>
               <li><a href="atlas.html">Atlas</a></li>
               <li class="yalniz-mobil"><a href="pusula.html">Pusula</a></li>
-              <li><a href="takvim.html">Takvim 2027</a></li>
+              <li><a href="takvim.html">Takvim</a></li>
+              <li><a href="tutulma.html">Tutulma</a></li>
               <li><a href="galeri.html">Galeri</a></li>
               <li><a href="hakkinda.html">Hakkında</a></li>
             </ul>
           </div>
           <div class="col-6 col-md-4">
             <h2 class="h6">Kaynaklar</h2>
-            <p class="mb-0"><a href="hakkinda.html#kaynaklar">Veriler nereden geliyor?</a></p>
+            <p class="mb-0">
+              <a href="hakkinda.html#kaynaklar">Veriler nereden geliyor?</a><br />Hava tahmini:
+              <a rel="noopener noreferrer" href="https://open-meteo.com/">Open-Meteo.com</a>
+            </p>
           </div>
         </div>
         <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
@@ -453,8 +470,9 @@
     <script src="js/astronomy.browser.min.js?v=f41139a8"></script>
     <script src="js/iller.js?v=53082523"></script>
     <script src="js/gok-hesap.js?v=b6de6b15"></script>
-    <script src="js/cisimler.js?v=71b14949"></script>
-    <script src="js/pusula.js?v=a104656b"></script>
+    <script src="js/cisimler.js?v=a3c3a078"></script>
+    <script src="js/sensor.js?v=8970f70a"></script>
+    <script src="js/pusula.js?v=92b5dd28"></script>
     <script src="js/defter.js?v=9d7f7a7a"></script>
   </body>
 </html>
