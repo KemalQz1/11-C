@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="tr" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya veri gönderilemez -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yıldız pusulası | Yıldız Defteri</title>
+    <meta
+      name="description"
+      content="Telefonunun pusulasıyla yıldızları, gezegenleri ve Ay’ı gökyüzünde bul."
+    />
+    <link rel="icon" href="img/simge.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="css/stil.css" />
+    <script src="js/tema.js"></script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >İçeriğe geç</a
+    >
+
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg bg-body border-bottom" aria-label="Ana menü">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img src="img/simge.svg" alt="" width="32" height="32" />Yıldız Defteri</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#anaMenu"
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Menüyü aç veya kapat"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Ana sayfa</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="pusula.html">Pusula</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Takvim 2027</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+              <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-lg-0">
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="bi bi-circle-half" aria-hidden="true"></i> Tema
+                </button>
+                <ul class="dropdown-menu dropdown-menu-lg-end">
+                  <li><button class="dropdown-item" type="button" data-tema-sec="gunduz">Gündüz</button></li>
+                  <li><button class="dropdown-item" type="button" data-tema-sec="gece">Gece</button></li>
+                  <li>
+                    <button class="dropdown-item" type="button" data-tema-sec="kirmizi">
+                      Kırmızı ışık (gözlem için)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                class="btn btn-primary"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#defterMenu"
+                aria-controls="defterMenu"
+              >
+                <i class="bi bi-journal-text" aria-hidden="true"></i> Defterim
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="icerik">
+      <section class="text-body gece-zemin py-4 py-lg-5" data-bs-theme="dark">
+        <div class="container">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-5">
+              <h1 class="mb-2">Yıldız pusulası</h1>
+              <p class="metin">
+                Bir hedef seç. Telefonun seni ona doğru döndürsün, sonra nereye kaldıracağını söylesin.
+              </p>
+              <div class="row g-3">
+                <div class="col-7 col-lg-12">
+                  <label class="form-label" for="pusulaHedef">Neyi bulalım?</label
+                  ><select class="form-select form-select-lg" id="pusulaHedef"></select>
+                </div>
+                <div class="col-5 col-lg-12">
+                  <label class="form-label" for="pusulaSehir">Şehir</label
+                  ><select class="form-select form-select-lg" id="pusulaSehir">
+                    <option value="adana">Adana</option>
+                    <option value="ankara" selected>Ankara</option>
+                    <option value="antalya">Antalya</option>
+                    <option value="bursa">Bursa</option>
+                    <option value="diyarbakir">Diyarbakır</option>
+                    <option value="erzurum">Erzurum</option>
+                    <option value="gaziantep">Gaziantep</option>
+                    <option value="istanbul">İstanbul</option>
+                    <option value="izmir">İzmir</option>
+                    <option value="konya">Konya</option>
+                    <option value="trabzon">Trabzon</option>
+                    <option value="van">Van</option>
+                  </select>
+                </div>
+              </div>
+              <p class="mt-3 mb-0" id="hedefBilgi"></p>
+              <p class="alert alert-warning mt-3 mb-0 d-none" id="gunduzNotu">
+                Hava henüz karanlık değil, yıldızlar görünmeyebilir. <strong>Güneş’e bakma</strong> ve
+                telefonu ona doğrultma.
+              </p>
+            </div>
+            <div class="col-lg-7">
+              <div class="text-center" id="pusulaDurum">
+                <div class="pusula-mesaj d-flex flex-column justify-content-center" aria-live="polite">
+                  <p class="h2 mb-1" id="pusulaMesaj">Pusula kapalı</p>
+                  <p class="mb-0" id="pusulaAltMesaj">Telefonunda aç ve başlat düğmesine dokun.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-lg my-2" id="pusulaBaslat">
+                  <i class="bi bi-compass" aria-hidden="true"></i> Pusulayı başlat
+                </button>
+                <div class="d-flex justify-content-center align-items-center gap-3">
+                  <svg
+                    class="pusula-kadran"
+                    viewBox="-104 -108 208 212"
+                    role="img"
+                    aria-label="Pusula kadranı"
+                  >
+                    <circle r="100" class="kadran-zemin" />
+                    <path d="M0-90l-7-15h14z" class="kadran-ibre" />
+                    <g id="kadran">
+                      <path d="M0-78V-86" transform="rotate(0)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(5)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(10)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(15)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(20)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(25)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(30)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(35)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(40)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(45)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(50)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(55)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(60)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(65)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(70)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(75)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(80)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(85)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(90)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(95)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(100)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(105)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(110)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(115)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(120)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(125)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(130)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(135)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(140)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(145)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(150)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(155)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(160)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(165)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(170)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(175)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(180)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(185)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(190)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(195)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(200)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(205)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(210)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(215)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(220)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(225)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(230)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(235)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(240)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(245)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(250)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(255)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(260)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(265)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(270)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(275)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(280)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(285)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(290)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(295)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(300)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(305)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(310)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(315)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(320)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(325)" class="kadran-cizgi" />
+                      <path d="M0-78V-86" transform="rotate(330)" class="kadran-cizgi-ana" />
+                      <path d="M0-81V-86" transform="rotate(335)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(340)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(345)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(350)" class="kadran-cizgi" />
+                      <path d="M0-81V-86" transform="rotate(355)" class="kadran-cizgi" />
+                      <text y="-62" transform="rotate(0)" class="kadran-kuzey">K</text>
+                      <text y="-62" transform="rotate(90)" class="kadran-harf">D</text>
+                      <text y="-62" transform="rotate(180)" class="kadran-harf">G</text>
+                      <text y="-62" transform="rotate(270)" class="kadran-harf">B</text>
+                      <text y="-68" transform="rotate(30)" class="kadran-sayi">30</text>
+                      <text y="-68" transform="rotate(60)" class="kadran-sayi">60</text>
+                      <text y="-68" transform="rotate(120)" class="kadran-sayi">120</text>
+                      <text y="-68" transform="rotate(150)" class="kadran-sayi">150</text>
+                      <text y="-68" transform="rotate(210)" class="kadran-sayi">210</text>
+                      <text y="-68" transform="rotate(240)" class="kadran-sayi">240</text>
+                      <text y="-68" transform="rotate(300)" class="kadran-sayi">300</text>
+                      <text y="-68" transform="rotate(330)" class="kadran-sayi">330</text>
+                      <g id="digerIsaretler"></g>
+                      <g id="hedefIsareti" class="d-none">
+                        <path d="M0-52V-22" class="hedef-cizgi" />
+                        <circle cy="-92" r="6.5" class="hedef-nokta" />
+                      </g>
+                    </g>
+                    <text y="4" class="kadran-derece" id="yonDerece">–</text>
+                    <text y="17" class="kadran-yon" id="yonAdi"></text>
+                  </svg>
+                  <svg
+                    class="pusula-olcek"
+                    viewBox="-16 -190 60 206"
+                    role="img"
+                    aria-label="Yükseklik ölçeği: sarı nokta hedef, beyaz çizgi telefonun baktığı yükseklik"
+                  >
+                    <path d="M0 0V-180" class="kadran-cizgi-ana" />
+                    <path d="M0 0H10" class="kadran-cizgi-ana" />
+                    <text x="15" y="3" class="olcek-sayi">0°</text>
+                    <path d="M0 -20H6" class="kadran-cizgi-ana" />
+                    <path d="M0 -40H6" class="kadran-cizgi-ana" />
+                    <path d="M0 -60H10" class="kadran-cizgi-ana" />
+                    <text x="15" y="-57" class="olcek-sayi">30°</text>
+                    <path d="M0 -80H6" class="kadran-cizgi-ana" />
+                    <path d="M0 -100H6" class="kadran-cizgi-ana" />
+                    <path d="M0 -120H10" class="kadran-cizgi-ana" />
+                    <text x="15" y="-117" class="olcek-sayi">60°</text>
+                    <path d="M0 -140H6" class="kadran-cizgi-ana" />
+                    <path d="M0 -160H6" class="kadran-cizgi-ana" />
+                    <path d="M0 -180H10" class="kadran-cizgi-ana" />
+                    <text x="15" y="-177" class="olcek-sayi">90°</text>
+                    <g id="hedefYukseklik"><circle r="6" class="hedef-nokta" /></g>
+                    <g id="telefonYukseklik"><path d="M-14 0H8" class="telefon-cizgi" /></g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-5" aria-labelledby="pusulaNasil">
+        <div class="container">
+          <h2 id="pusulaNasil" class="mb-4">Nasıl kullanılır?</h2>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <ol class="metin mb-0">
+                <li class="mb-2">
+                  Telefonu masaya koyar gibi <strong>yatay tut</strong> ve ekran “doğru yöndesin” diyene kadar
+                  kendi etrafında dön.
+                </li>
+                <li class="mb-2">
+                  Telefonu <strong>göğe kaldır</strong>. Arka kamera, bakacağın yeri göstersin.
+                </li>
+                <li>“Tam karşında” yazınca telefonu indir ve aynı yere bak.</li>
+              </ol>
+            </div>
+            <div class="col-md-6">
+              <h3 class="h5">Yanlış yön gösteriyorsa</h3>
+              <ul class="metin mb-0">
+                <li class="mb-2">
+                  Telefonu havada birkaç kez <strong>8 çizer gibi</strong> çevir; sensör kendini ayarlar.
+                </li>
+                <li class="mb-2">Mıknatıslı kılıfı çıkar. Araba, demir korkuluk ve hoparlörden uzaklaş.</li>
+                <li>
+                  Telefon pusulaları birkaç derece şaşabilir. Yön ve konum bilgin telefondan dışarı çıkmaz.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Alt bilgi -->
+    <img src="img/sirt.svg" class="d-block w-100 sirt" alt="" width="1600" height="120" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Türkiye’den teleskopsuz gökyüzü rehberi. Lise Bilişim Teknolojileri dersi için hazırlanmış bir
+              Bootstrap projesi.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Sayfalar</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Ana sayfa</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="pusula.html">Pusula</a></li>
+              <li><a href="takvim.html">Takvim 2027</a></li>
+              <li><a href="galeri.html">Galeri</a></li>
+              <li><a href="hakkinda.html">Hakkında</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Hazırlayan</h2>
+            <p class="mb-0">Kemal Yeşilpınar<br />11-C ATP<br />No: 622</p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Kemal Yeşilpınar</p>
+      </div>
+    </footer>
+
+    <!-- Gözlem defteri (offcanvas) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="defterMenu" aria-labelledby="defterBaslik">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Gözlem defterim</h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Defteri kapat"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Defterin boş. Bu gece bir takımyıldız bul, sonra <a href="index.html#kayit">ilk kaydını yaz</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div class="toast" id="silindiToast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Kayıt silindi.<button type="button" class="btn btn-sm btn-primary" id="geriAl">Geri al</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/astronomy.browser.min.js"></script>
+    <script src="js/gok-hesap.js"></script>
+    <script src="js/cisimler.js"></script>
+    <script src="js/pusula.js"></script>
+    <script src="js/defter.js"></script>
+  </body>
+</html>

@@ -317,6 +317,88 @@ canvas:focus-visible {
   fill: #ff8073;
 }
 
+/* ---------- Yıldız pusulası ---------- */
+.pusula-mesaj {
+  min-height: 6.5rem; /* mesaj değişince kadran zıplamasın */
+}
+.pusula-kadran {
+  width: min(74%, 26rem);
+}
+.pusula-olcek {
+  width: min(17%, 6rem);
+}
+.pusula-kadran text {
+  text-anchor: middle;
+  fill: var(--bs-body-color);
+  font-family: "Jost", sans-serif;
+}
+.kadran-zemin {
+  fill: #070e1d;
+  stroke: #f5b82e;
+  stroke-width: 1.2;
+}
+.kadran-cizgi,
+.kadran-cizgi-ana {
+  stroke: var(--bs-secondary-color);
+  stroke-width: 0.6;
+}
+.kadran-cizgi-ana {
+  stroke-width: 1.4;
+}
+.pusula-kadran .kadran-harf,
+.pusula-kadran .kadran-kuzey {
+  font-size: 17px;
+  font-weight: 600;
+}
+.pusula-kadran .kadran-kuzey,
+.kadran-ibre {
+  fill: #ff7d5c;
+}
+.kadran-sayi {
+  font-size: 8px;
+}
+.kadran-derece {
+  font-size: 24px;
+  font-weight: 600;
+}
+.kadran-yon {
+  font-size: 10px;
+}
+.kadran-nokta {
+  fill: #c9dcff;
+}
+.hedef-nokta {
+  fill: #f5b82e;
+}
+.hedef-cizgi {
+  stroke: #f5b82e;
+  stroke-width: 2;
+}
+.telefon-cizgi {
+  stroke: var(--bs-body-color);
+  stroke-width: 3;
+}
+.olcek-sayi {
+  fill: var(--bs-body-color);
+  font-size: 11px;
+}
+.isabet .kadran-zemin {
+  fill: #17406f;
+  stroke-width: 4;
+}
+[data-tema="kirmizi"] :is(.kadran-zemin, .hedef-cizgi) {
+  stroke: #ff8073;
+}
+[data-tema="kirmizi"] .kadran-zemin {
+  fill: #0c0000;
+}
+[data-tema="kirmizi"] .isabet .kadran-zemin {
+  fill: #4a0d09;
+}
+[data-tema="kirmizi"] :is(.hedef-nokta, .kadran-nokta, .kadran-ibre, .kadran-kuzey) {
+  fill: #ff8073;
+}
+
 /* ---------- Gökyüzü haritası ---------- */
 .gok-haritasi {
   display: block;
