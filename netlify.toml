@@ -1,0 +1,20 @@
+# Netlify ayarları: site düz HTML olduğu için derleme adımı yok, depo olduğu gibi yayınlanır.
+[build]
+  publish = "."
+  command = ""
+
+# 404 sayfası dosyalarını GitHub Pages adresine göre (/11-C/...) çağırır; aynı yol burada da çalışsın.
+[[redirects]]
+  from = "/11-C/*"
+  to = "/:splat"
+  status = 200
+
+# Sunucunun gönderdiği güvenlik başlıkları
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

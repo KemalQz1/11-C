@@ -18,7 +18,12 @@ const PARLAK_YILDIZLAR = [
   ["Fomalhaut", 344.41, -29.62, 1.2],
   ["Deneb", 310.36, 45.28, 1.3],
   ["Regulus", 152.09, 11.97, 1.4],
+  ["Ülker", 56.87, 24.11, 1.6],
+  ["Alphard", 141.9, -8.66, 2],
   ["Kutup Yıldızı", 37.95, 89.26, 2],
+  ["Diphda", 10.9, -17.99, 2],
+  ["Arneb", 83.18, -17.82, 2.6],
+  ["Baten Kaitos", 27.87, -10.33, 3.7],
 ];
 const GEZEGENLER = [
   ["Merkür", "Mercury"],

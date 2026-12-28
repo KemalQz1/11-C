@@ -12,7 +12,7 @@
     <title>Atlas | Yıldız Defteri</title>
     <meta
       name="description"
-      content="Türkiye’den teleskopsuz görülen 15 takımyıldız, haritaları ve bulma yolları."
+      content="Türkiye’den teleskopsuz görülen 20 takımyıldız ve Ülker kümesi, haritaları ve bulma yolları."
     />
     <link rel="icon" href="img/simge.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/bootstrap.min.css" />
@@ -99,10 +99,10 @@
           height="1000"
         />
         <div class="container position-relative sayfa-basi">
-          <h1 class="display-4 mb-3">Teleskopsuz 15 takımyıldız</h1>
+          <h1 class="display-4 mb-3">Teleskopsuz 20 takımyıldız ve Ülker</h1>
           <p class="lead metin mb-0">
-            Türkiye’den görünen, tanımaya değer on beş şekil. Her birinin haritası, bulma yolu ve en uygun
-            zamanı burada.
+            Türkiye’den görünen, tanımaya değer 20 takımyıldız ve bir yıldız kümesi. Her birinin haritası,
+            bulma yolu ve en uygun zamanı burada.
           </p>
         </div>
       </section>
@@ -110,12 +110,12 @@
         <div class="container">
           <div class="row g-3 align-items-end mb-3">
             <div class="col-lg-4">
-              <label class="form-label" for="atlasArama">Ada göre ara</label
+              <label class="form-label" for="atlasArama">Takımyıldız ya da yıldız ara</label
               ><input
                 type="search"
                 class="form-control"
                 id="atlasArama"
-                placeholder="Örnek: Avcı, Leo, Vega"
+                placeholder="Örnek: Avcı, Sirius, Baten Kaitos"
               />
             </div>
             <div class="col-lg-8">
@@ -163,7 +163,7 @@
               </fieldset>
             </div>
           </div>
-          <p class="text-body-secondary" id="atlasSonuc" role="status">15 takımyıldız</p>
+          <p class="text-body-secondary" id="atlasSonuc" role="status">21 sonuç</p>
           <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             <div class="col" data-mevsim="kis">
               <article
@@ -176,6 +176,7 @@
                 data-bulma="Güneyde, eşit aralıklı dizilmiş üç yıldızı ara: Avcı’nın kuşağı. Üstündeki turuncu yıldız Betelgeuse, altındaki mavi-beyaz yıldız Rigel."
                 data-bilgi="Kuşağın hemen altındaki puslu leke Orion Bulutsusu. Orada yeni yıldızlar doğuyor ve karanlık bir yerden teleskopsuz seçiliyor."
                 data-parlak="Rigel"
+                data-yildizlar="Rigel, Betelgeuse, Bellatrix"
                 data-zaman="Aralık – mart akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -203,7 +204,12 @@
                   <h2 class="card-title h4 mb-1">
                     Avcı <small class="text-body-secondary fw-normal" lang="la">Orion</small>
                   </h2>
-                  <p class="card-text">Yan yana üç yıldızlık kuşağıyla gökyüzünün en kolay tanınan şekli.</p>
+                  <p class="card-text mb-2">
+                    Yan yana üç yıldızlık kuşağıyla gökyüzünün en kolay tanınan şekli.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Rigel, Betelgeuse, Bellatrix
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -226,6 +232,7 @@
                 data-bulma="Avcı’nın kuşağını sağ yukarı doğru uzat. İlk parlak turuncu yıldız Aldebaran, aynı yönde biraz ilerideki minik küme Ülker."
                 data-bilgi="Ülker’de çoğu insan altı yıldız sayar. Kaç tane gördüğün hem gözünü hem de gökyüzünün ne kadar karanlık olduğunu gösterir."
                 data-parlak="Aldebaran"
+                data-yildizlar="Aldebaran, Elnath"
                 data-zaman="Kasım – mart akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -253,7 +260,10 @@
                   <h2 class="card-title h4 mb-1">
                     Boğa <small class="text-body-secondary fw-normal" lang="la">Taurus</small>
                   </h2>
-                  <p class="card-text">Turuncu gözü Aldebaran, sırtında ise Ülker yıldız kümesi var.</p>
+                  <p class="card-text mb-2">Turuncu gözü Aldebaran, sırtında ise Ülker yıldız kümesi var.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Aldebaran, Elnath
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -276,6 +286,7 @@
                 data-bulma="Rigel’den Betelgeuse’a çizdiğin çizgiyi iki katı kadar uzat. Yan yana duran iki parlak yıldız ikizlerin başları."
                 data-bilgi="Aralık ortasındaki Geminid meteorları, Castor’un yakınındaki bir noktadan yayılıyormuş gibi görünür."
                 data-parlak="Pollux"
+                data-yildizlar="Pollux, Castor"
                 data-zaman="Ocak – nisan akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -303,7 +314,10 @@
                   <h2 class="card-title h4 mb-1">
                     İkizler <small class="text-body-secondary fw-normal" lang="la">Gemini</small>
                   </h2>
-                  <p class="card-text">Neredeyse eşit parlaklıkta iki yıldız: Castor ve Pollux.</p>
+                  <p class="card-text mb-2">Neredeyse eşit parlaklıkta iki yıldız: Castor ve Pollux.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Pollux, Castor
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -311,6 +325,222 @@
                     data-bs-target="#takimyildizModal"
                   >
                     Detay gör<span class="visually-hidden">: İkizler</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-takimyildiz="buyuk-kopek"
+                data-sag="105"
+                data-dik="-23"
+                data-ad="Büyük Köpek"
+                data-latince="Canis Major"
+                data-bulma="Avcı’nın kuşağını sol aşağı doğru uzat. Çizginin ucundaki çok parlak, beyaz yıldız Sirius."
+                data-bilgi="Sirius bize yalnızca 8,6 ışık yılı uzaklıkta. Ufka yakınken atmosfer ışığını kırdığı için renk renk titreşir."
+                data-parlak="Sirius"
+                data-yildizlar="Sirius, Adhara, Wezen"
+                data-zaman="Ocak – mart akşamları"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    src="img/buyuk-kopek.webp"
+                    class="card-img-top gorsel-kirp"
+                    alt="Büyük Köpek takımyıldızı: üstte çok parlak Sirius, altta üçgen biçimli arka gövde"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/buyuk-kopek-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Kış</span
+                    ><span class="badge text-bg-warning d-none" data-aksam>Bu akşam görünür</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Büyük Köpek <small class="text-body-secondary fw-normal" lang="la">Canis Major</small>
+                  </h2>
+                  <p class="card-text mb-2">Gece göğünün en parlak yıldızı Sirius bu takımyıldızda.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Sirius, Adhara, Wezen
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-toggle="modal"
+                    data-bs-target="#takimyildizModal"
+                  >
+                    Detay gör<span class="visually-hidden">: Büyük Köpek</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-takimyildiz="tavsan"
+                data-sag="83"
+                data-dik="-19"
+                data-ad="Tavşan"
+                data-latince="Lepus"
+                data-bulma="Avcı’daki Rigel’i bul ve hemen altına bak. En parlak iki yıldızı Arneb ile Nihal alt alta durur."
+                data-bilgi="Arneb adı Arapçada “tavşan” demek. Eski çizimlerde Avcı’nın köpekleri bu tavşanı kovalar."
+                data-parlak="Arneb"
+                data-yildizlar="Arneb, Nihal"
+                data-zaman="Ocak – mart akşamları"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    src="img/tavsan.webp"
+                    class="card-img-top gorsel-kirp"
+                    alt="Tavşan takımyıldızı: ortada Arneb ile Nihal, çevresinde sönük yıldızlardan küçük bir şekil"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/tavsan-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Kış</span
+                    ><span class="badge text-bg-warning d-none" data-aksam>Bu akşam görünür</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Tavşan <small class="text-body-secondary fw-normal" lang="la">Lepus</small>
+                  </h2>
+                  <p class="card-text mb-2">Avcı’nın ayaklarının dibinde saklanan küçük bir takımyıldız.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Arneb, Nihal
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-toggle="modal"
+                    data-bs-target="#takimyildizModal"
+                  >
+                    Detay gör<span class="visually-hidden">: Tavşan</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-takimyildiz="arabaci"
+                data-sag="83"
+                data-dik="41"
+                data-ad="Arabacı"
+                data-latince="Auriga"
+                data-bulma="Avcı’nın epey yukarısına, tepeye doğru bak. Sarımsı ve çok parlak olan yıldız Capella."
+                data-bilgi="Capella tek yıldız gibi görünür ama aslında dört yıldızdan oluşur: iki büyük sarı yıldız ve iki küçük kırmızı cüce."
+                data-parlak="Capella"
+                data-yildizlar="Capella, Menkalinan"
+                data-zaman="Kasım – nisan akşamları"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    src="img/arabaci.webp"
+                    class="card-img-top gorsel-kirp"
+                    alt="Arabacı takımyıldızı: sağ üstte parlak Capella ile beşgen biçimi"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/arabaci-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Kış</span
+                    ><span class="badge text-bg-warning d-none" data-aksam>Bu akşam görünür</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Arabacı <small class="text-body-secondary fw-normal" lang="la">Auriga</small>
+                  </h2>
+                  <p class="card-text mb-2">Kış gecelerinde neredeyse tam tepede duran büyük beşgen.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Capella, Menkalinan
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-toggle="modal"
+                    data-bs-target="#takimyildizModal"
+                  >
+                    Detay gör<span class="visually-hidden">: Arabacı</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-takimyildiz="ulker"
+                data-sag="56.9"
+                data-dik="24.1"
+                data-ad="Ülker"
+                data-latince="Pleiades"
+                data-bulma="Avcı’nın kuşağından Aldebaran’a git, aynı yönde devam et. Minik bir kepçeye benzeyen sıkışık yıldız grubu Ülker."
+                data-bilgi="Kümede binden fazla yıldız var ve hepsi aynı buluttan doğdu. Bize yaklaşık 440 ışık yılı uzaktalar. Dürbünle bakmak için çok güzel bir hedef."
+                data-parlak="Alcyone"
+                data-yildizlar="Alcyone, Atlas, Electra, Maia"
+                data-zaman="Kasım – mart akşamları"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    src="img/ulker.webp"
+                    class="card-img-top gorsel-kirp"
+                    alt="Ülker yıldız kümesi: birbirine yakın, mavi-beyaz parlayan dokuz kadar yıldız"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/ulker-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Kış</span
+                    ><span class="badge text-bg-warning d-none" data-aksam>Bu akşam görünür</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Ülker <small class="text-body-secondary fw-normal" lang="la">Pleiades</small>
+                  </h2>
+                  <p class="card-text mb-2">Takımyıldız değil, Boğa’nın sırtında duran bir yıldız kümesi.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Alcyone, Atlas, Electra, Maia
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-toggle="modal"
+                    data-bs-target="#takimyildizModal"
+                  >
+                    Detay gör<span class="visually-hidden">: Ülker</span>
                   </button>
                 </div>
               </article>
@@ -326,6 +556,7 @@
                 data-bulma="Büyük Ayı’nın kepçesinin altında, güneye doğru ters bir soru işareti ara. Noktası Regulus."
                 data-bilgi="Regulus, Güneş’in yıl boyunca izlediği yola çok yakındır. Bu yüzden Ay sık sık yanından geçer."
                 data-parlak="Regulus"
+                data-yildizlar="Regulus, Denebola, Algieba"
                 data-zaman="Mart – haziran akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -353,7 +584,12 @@
                   <h2 class="card-title h4 mb-1">
                     Aslan <small class="text-body-secondary fw-normal" lang="la">Leo</small>
                   </h2>
-                  <p class="card-text">Ters bir soru işaretini andıran yelesiyle ilkbaharın habercisi.</p>
+                  <p class="card-text mb-2">
+                    Ters bir soru işaretini andıran yelesiyle ilkbaharın habercisi.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Regulus, Denebola, Algieba
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -376,6 +612,7 @@
                 data-bulma="Büyük Ayı’nın sapındaki kavisi uzat. Karşına çıkan ilk çok parlak, turuncumsu yıldız Arcturus."
                 data-bilgi="Arcturus, gök ekvatorunun kuzeyindeki en parlak yıldızdır ve bize yaklaşık 37 ışık yılı uzaklıktadır."
                 data-parlak="Arcturus"
+                data-yildizlar="Arcturus, Izar"
                 data-zaman="Nisan – ağustos akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -403,8 +640,11 @@
                   <h2 class="card-title h4 mb-1">
                     Çoban <small class="text-body-secondary fw-normal" lang="la">Boötes</small>
                   </h2>
-                  <p class="card-text">
+                  <p class="card-text mb-2">
                     Uçurtma biçiminde. Kuyruğunda ilkbaharın en parlak yıldızı Arcturus var.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Arcturus, Izar
                   </p>
                   <button
                     type="button"
@@ -428,6 +668,7 @@
                 data-bulma="Büyük Ayı’nın sapından Arcturus’a uzanan kavisi sürdür. Aynı yayın ucundaki mavi-beyaz yıldız Spica."
                 data-bilgi="Bu yönde, binden fazla gökadanın bir arada olduğu Başak Kümesi var. Onu görmek için teleskop gerekir."
                 data-parlak="Spica"
+                data-yildizlar="Spica, Porrima"
                 data-zaman="Nisan – temmuz akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -455,7 +696,10 @@
                   <h2 class="card-title h4 mb-1">
                     Başak <small class="text-body-secondary fw-normal" lang="la">Virgo</small>
                   </h2>
-                  <p class="card-text">Geniş ve sönük, ama tek parlak yıldızı Spica’yı bulmak kolay.</p>
+                  <p class="card-text mb-2">Geniş ve sönük, ama tek parlak yıldızı Spica’yı bulmak kolay.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Spica, Porrima
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -463,6 +707,60 @@
                     data-bs-target="#takimyildizModal"
                   >
                     Detay gör<span class="visually-hidden">: Başak</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-takimyildiz="su-yilani"
+                data-sag="150"
+                data-dik="-12"
+                data-ad="Su Yılanı"
+                data-latince="Hydra"
+                data-bulma="Aslan’daki Regulus’un sağ altına bak. Çevresi boş, tek başına duran turuncu yıldız Alphard."
+                data-bilgi="Alphard adı Arapçada “yalnız olan” demek. Yılanın tamamının ufuktan yükselmesi saatler sürer."
+                data-parlak="Alphard"
+                data-yildizlar="Alphard"
+                data-zaman="Mart – mayıs akşamları"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    src="img/su-yilani.webp"
+                    class="card-img-top gorsel-kirp"
+                    alt="Su Yılanı takımyıldızı: sağ üstte küçük baş, sola doğru uzayan çok uzun gövde"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/su-yilani-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">İlkbahar</span
+                    ><span class="badge text-bg-warning d-none" data-aksam>Bu akşam görünür</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Su Yılanı <small class="text-body-secondary fw-normal" lang="la">Hydra</small>
+                  </h2>
+                  <p class="card-text mb-2">Gökyüzündeki 88 takımyıldızın en büyüğü. Uzun ama sönük.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Alphard
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-toggle="modal"
+                    data-bs-target="#takimyildizModal"
+                  >
+                    Detay gör<span class="visually-hidden">: Su Yılanı</span>
                   </button>
                 </div>
               </article>
@@ -478,6 +776,7 @@
                 data-bulma="Yaz gecesi tam tepene bak. Gördüğün en parlak yıldız büyük olasılıkla Vega, yani Yaz Üçgeni’nin bir köşesi."
                 data-bilgi="Dünya’nın ekseni yavaşça yön değiştirdiği için Vega yaklaşık 12 bin yıl sonra kutup yıldızı konumuna yaklaşacak."
                 data-parlak="Vega"
+                data-yildizlar="Vega, Sheliak"
                 data-zaman="Haziran – kasım akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -505,7 +804,12 @@
                   <h2 class="card-title h4 mb-1">
                     Çalgı <small class="text-body-secondary fw-normal" lang="la">Lyra</small>
                   </h2>
-                  <p class="card-text">Küçük bir paralelkenar ve yanında yazın en parlak yıldızı Vega.</p>
+                  <p class="card-text mb-2">
+                    Küçük bir paralelkenar ve yanında yazın en parlak yıldızı Vega.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Vega, Sheliak
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -528,6 +832,7 @@
                 data-bulma="Vega’nın doğusundaki parlak Deneb’i bul. Orası kuşun kuyruğu. Boynu Samanyolu boyunca güneye uzanır."
                 data-bilgi="Deneb’in ışığı bize ulaşana kadar bin yıldan uzun süre yol alır. Buna rağmen gökyüzünün en parlak yirmi yıldızından biridir."
                 data-parlak="Deneb"
+                data-yildizlar="Deneb, Albireo, Sadr"
                 data-zaman="Temmuz – aralık akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -555,7 +860,10 @@
                   <h2 class="card-title h4 mb-1">
                     Kuğu <small class="text-body-secondary fw-normal" lang="la">Cygnus</small>
                   </h2>
-                  <p class="card-text">Samanyolu boyunca uçan, haç biçiminde büyük bir kuş.</p>
+                  <p class="card-text mb-2">Samanyolu boyunca uçan, haç biçiminde büyük bir kuş.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Deneb, Albireo, Sadr
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -578,6 +886,7 @@
                 data-bulma="Temmuzda güney ufkuna bak. Kırmızımsı Antares’ten sola ve aşağı kıvrılan yıldızları izle."
                 data-bilgi="Türkiye’den hep alçakta görünür. Güneye indikçe kuyruğunu görmek kolaylaşır: Antalya, bu konuda Trabzon’dan şanslı."
                 data-parlak="Antares"
+                data-yildizlar="Antares, Shaula"
                 data-zaman="Haziran – ağustos akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -605,7 +914,12 @@
                   <h2 class="card-title h4 mb-1">
                     Akrep <small class="text-body-secondary fw-normal" lang="la">Scorpius</small>
                   </h2>
-                  <p class="card-text">Kırmızı kalbi Antares ve kanca biçimli kuyruğuyla adına çok benzer.</p>
+                  <p class="card-text mb-2">
+                    Kırmızı kalbi Antares ve kanca biçimli kuyruğuyla adına çok benzer.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Antares, Shaula
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -628,6 +942,7 @@
                 data-bulma="Ekimde güneye dönüp yukarı bak. Köşelerinde birer yıldız olan, içi neredeyse boş, büyük kareyi ara."
                 data-bilgi="Karenin sol üst köşesi aslında komşu Andromeda’ya ait. Yıldızın adı Alpheratz."
                 data-parlak="Enif"
+                data-yildizlar="Enif, Scheat, Markab"
                 data-zaman="Eylül – ocak akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -655,7 +970,10 @@
                   <h2 class="card-title h4 mb-1">
                     Kanatlı At <small class="text-body-secondary fw-normal" lang="la">Pegasus</small>
                   </h2>
-                  <p class="card-text">Sonbahar göğünün ortasındaki dev kare.</p>
+                  <p class="card-text mb-2">Sonbahar göğünün ortasındaki dev kare.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Enif, Scheat, Markab
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -678,6 +996,7 @@
                 data-bulma="Kanatlı At karesinin sol üst köşesinden başla, iki parlak yıldız ilerle, sonra yukarı dön. Soluk, uzun leke Andromeda Galaksisi."
                 data-bilgi="Galaksinin ışığı yaklaşık 2,5 milyon yıldır yolda. Gördüğün ışık yola çıktığında Homo sapiens henüz yoktu."
                 data-parlak="Alpheratz"
+                data-yildizlar="Alpheratz, Mirach, Almach"
                 data-zaman="Ekim – şubat akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -705,7 +1024,10 @@
                   <h2 class="card-title h4 mb-1">
                     Andromeda <small class="text-body-secondary fw-normal" lang="la">Andromeda</small>
                   </h2>
-                  <p class="card-text">Teleskopsuz görülebilen en uzak şeylerden biri burada.</p>
+                  <p class="card-text mb-2">Teleskopsuz görülebilen en uzak şeylerden biri burada.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Alpheratz, Mirach, Almach
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -728,6 +1050,7 @@
                 data-bulma="Kraliçe’nin W’si ile Boğa’daki Ülker’in arasına bak. En parlak yıldızı Mirfak."
                 data-bilgi="Algol, iki yıldız birbirinin önünden geçtiği için yaklaşık 2,9 günde bir birkaç saatliğine belirgin biçimde söner."
                 data-parlak="Mirfak"
+                data-yildizlar="Mirfak, Algol"
                 data-zaman="Kasım – mart akşamları"
               >
                 <div class="ratio ratio-4x3">
@@ -755,7 +1078,10 @@
                   <h2 class="card-title h4 mb-1">
                     Kahraman <small class="text-body-secondary fw-normal" lang="la">Perseus</small>
                   </h2>
-                  <p class="card-text">Ağustosta Perseid meteorlarının yayıldığı takımyıldız.</p>
+                  <p class="card-text mb-2">Ağustosta Perseid meteorlarının yayıldığı takımyıldız.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Mirfak, Algol
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -763,6 +1089,60 @@
                     data-bs-target="#takimyildizModal"
                   >
                     Detay gör<span class="visually-hidden">: Kahraman</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-takimyildiz="balina"
+                data-sag="25"
+                data-dik="-8"
+                data-ad="Balina"
+                data-latince="Cetus"
+                data-bulma="Kanatlı At karesinin sol kenarını aşağı, güneye doğru uzat. Karşına çıkan parlakça yıldız Diphda. Baten Kaitos onun sol üstünde."
+                data-bilgi="Baten Kaitos Arapçada “balinanın karnı” demek. Aynı takımyıldızdaki Mira ise yaklaşık 11 ayda bir parlayıp sonra gözden kaybolur."
+                data-parlak="Diphda"
+                data-yildizlar="Diphda, Baten Kaitos, Menkar, Mira"
+                data-zaman="Kasım – ocak akşamları"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    src="img/balina.webp"
+                    class="card-img-top gorsel-kirp"
+                    alt="Balina takımyıldızı: solda halka biçimli baş, sağ altta Diphda"
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  /><img
+                    src="img/balina-isimli.webp"
+                    class="card-img-top gorsel-kirp isimli"
+                    alt=""
+                    width="1000"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Sonbahar</span
+                    ><span class="badge text-bg-warning d-none" data-aksam>Bu akşam görünür</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Balina <small class="text-body-secondary fw-normal" lang="la">Cetus</small>
+                  </h2>
+                  <p class="card-text mb-2">Geniş ve sönük. Diphda ile Baten Kaitos bu takımyıldızda.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Diphda, Baten Kaitos, Menkar, Mira
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-toggle="modal"
+                    data-bs-target="#takimyildizModal"
+                  >
+                    Detay gör<span class="visually-hidden">: Balina</span>
                   </button>
                 </div>
               </article>
@@ -778,6 +1158,7 @@
                 data-bulma="Kuzeye dön. Kepçe ilkbaharda tepede, sonbaharda ufka yakındır."
                 data-bilgi="Kepçenin dış kenarındaki Merak ile Dubhe’yi birleştirip beş kat uzatırsan Kutup Yıldızı’na varırsın."
                 data-parlak="Alioth"
+                data-yildizlar="Alioth, Dubhe, Merak"
                 data-zaman="Yıl boyunca, en rahat ilkbaharda"
               >
                 <div class="ratio ratio-4x3">
@@ -805,7 +1186,10 @@
                   <h2 class="card-title h4 mb-1">
                     Büyük Ayı <small class="text-body-secondary fw-normal" lang="la">Ursa Major</small>
                   </h2>
-                  <p class="card-text">Yedi parlak yıldızı, kuzey göğünün kepçesini oluşturur.</p>
+                  <p class="card-text mb-2">Yedi parlak yıldızı, kuzey göğünün kepçesini oluşturur.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Alioth, Dubhe, Merak
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -828,6 +1212,7 @@
                 data-bulma="Merak – Dubhe çizgisini beş kat uzat. Kutup Yıldızı’nı bulduğunda yüzün kuzeye dönük demektir."
                 data-bilgi="Kutup Yıldızı’nın ufuktan yüksekliği, bulunduğun yerin enlemine neredeyse eşittir: Ankara’da yaklaşık 40 derece."
                 data-parlak="Kutup Yıldızı"
+                data-yildizlar="Kutup Yıldızı, Kochab"
                 data-zaman="Yıl boyunca"
               >
                 <div class="ratio ratio-4x3">
@@ -855,8 +1240,11 @@
                   <h2 class="card-title h4 mb-1">
                     Küçük Ayı <small class="text-body-secondary fw-normal" lang="la">Ursa Minor</small>
                   </h2>
-                  <p class="card-text">
+                  <p class="card-text mb-2">
                     Kuyruğunun ucunda, gece boyunca yerinden oynamayan Kutup Yıldızı var.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Kutup Yıldızı, Kochab
                   </p>
                   <button
                     type="button"
@@ -880,6 +1268,7 @@
                 data-bulma="Büyük Ayı’yı Kutup Yıldızı’na göre karşıya geçir. Beş yıldızlı zikzak Kraliçe."
                 data-bilgi="Büyük Ayı ufka indiğinde Kraliçe tepeye çıkar. Biri alçaldığında kuzeyi diğeriyle bulabilirsin."
                 data-parlak="Schedar"
+                data-yildizlar="Schedar, Caph"
                 data-zaman="Yıl boyunca, en rahat sonbaharda"
               >
                 <div class="ratio ratio-4x3">
@@ -907,7 +1296,10 @@
                   <h2 class="card-title h4 mb-1">
                     Kraliçe <small class="text-body-secondary fw-normal" lang="la">Cassiopeia</small>
                   </h2>
-                  <p class="card-text">Mevsime göre W ya da M biçiminde beş yıldız.</p>
+                  <p class="card-text mb-2">Mevsime göre W ya da M biçiminde beş yıldız.</p>
+                  <p class="small text-body-secondary">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> Schedar, Caph
+                  </p>
                   <button
                     type="button"
                     class="btn btn-outline-primary mt-auto align-self-start"
@@ -921,7 +1313,7 @@
             </div>
           </div>
           <div class="alert alert-info d-none" id="atlasBos">
-            Bu aramaya uyan takımyıldız yok.
+            Bu aramaya uyan bir şey yok. Yıldızın adını Latin harfleriyle dene.
             <button type="button" class="btn btn-sm btn-primary ms-2" id="atlasTemizle">
               Süzmeyi temizle
             </button>

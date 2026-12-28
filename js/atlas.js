@@ -16,9 +16,9 @@ function eslesenler() {
   const mevsim = document.querySelector('input[name="mevsim"]:checked').value;
   const aranan = kucult(aramaKutusu.value.trim());
   return kutular.filter((kutu) => {
-    const { ad, latince, parlak } = kutu.querySelector("[data-takimyildiz]").dataset;
+    const { ad, latince, yildizlar } = kutu.querySelector("[data-takimyildiz]").dataset;
     const mevsimUygun = mevsim === "hepsi" || kutu.dataset.mevsim === mevsim;
-    return mevsimUygun && kucult(`${ad} ${latince} ${parlak}`).includes(aranan);
+    return mevsimUygun && kucult(`${ad} ${latince} ${yildizlar}`).includes(aranan);
   });
 }
 
@@ -51,7 +51,7 @@ function listele() {
   const ilk = (etkinSayfa - 1) * SAYFADAKI_KART;
   const gorunenler = bulunanlar.slice(ilk, ilk + SAYFADAKI_KART);
   kutular.forEach((kutu) => kutu.classList.toggle("d-none", !gorunenler.includes(kutu)));
-  sonucYazisi.textContent = `${bulunanlar.length} takımyıldız`;
+  sonucYazisi.textContent = `${bulunanlar.length} sonuç`;
   bosMesaj.classList.toggle("d-none", bulunanlar.length > 0);
   sayfalamayiCiz(Math.ceil(bulunanlar.length / SAYFADAKI_KART));
 }
