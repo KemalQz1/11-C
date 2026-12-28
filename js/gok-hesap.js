@@ -2,21 +2,6 @@
  * Gökyüzü hesapları: bir yıldız, verilen şehir ve saatte nerede?
  * Gezegenler ve Ay için Astronomy Engine kütüphanesi (Astronomy) kullanılır.
  */
-const SEHIRLER = {
-  adana: { ad: "Adana", ek: "Adana’nın", enlem: 37.0, boylam: 35.32 },
-  ankara: { ad: "Ankara", ek: "Ankara’nın", enlem: 39.93, boylam: 32.86 },
-  antalya: { ad: "Antalya", ek: "Antalya’nın", enlem: 36.9, boylam: 30.7 },
-  bursa: { ad: "Bursa", ek: "Bursa’nın", enlem: 40.19, boylam: 29.06 },
-  diyarbakir: { ad: "Diyarbakır", ek: "Diyarbakır’ın", enlem: 37.91, boylam: 40.24 },
-  erzurum: { ad: "Erzurum", ek: "Erzurum’un", enlem: 39.9, boylam: 41.27 },
-  gaziantep: { ad: "Gaziantep", ek: "Gaziantep’in", enlem: 37.07, boylam: 37.38 },
-  istanbul: { ad: "İstanbul", ek: "İstanbul’un", enlem: 41.01, boylam: 28.98 },
-  izmir: { ad: "İzmir", ek: "İzmir’in", enlem: 38.42, boylam: 27.14 },
-  konya: { ad: "Konya", ek: "Konya’nın", enlem: 37.87, boylam: 32.48 },
-  trabzon: { ad: "Trabzon", ek: "Trabzon’un", enlem: 41.0, boylam: 39.72 },
-  van: { ad: "Van", ek: "Van’ın", enlem: 38.49, boylam: 43.38 },
-};
-
 const DERECE = Math.PI / 180;
 const DAKIKA = 60 * 1000;
 const SAAT = 60 * DAKIKA;

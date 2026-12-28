@@ -223,6 +223,12 @@ function geceBilgisiniYaz() {
   yaz("karanlik", saatYaz(Astronomy.SearchAltitude("Sun", gozlemci, -1, ogle, 1, -18)));
   yaz("dogum", saatYaz(Astronomy.SearchRiseSet("Sun", gozlemci, 1, geceYarisi, 1)));
 
+  // Bu satırdaki her sayı seçilen ilin enlem ve boylamından gelir.
+  const virgullu = (sayi) => sayi.toFixed(2).replace(".", ",");
+  document.getElementById("ilBilgisi").textContent =
+    `${sehir.ad}: ${virgullu(sehir.enlem)}° kuzey, ${virgullu(sehir.boylam)}° doğu. ` +
+    `Kutup Yıldızı burada ufuktan yaklaşık ${sehir.enlem.toFixed(1).replace(".", ",")}° yukarıda durur.`;
+
   // Evre açısı: 0 yeni ay, 90 ilk dördün, 180 dolunay, 270 son dördün
   const evre = Astronomy.MoonPhase(geceYarisi);
   const evreAdlari = [

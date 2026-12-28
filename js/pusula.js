@@ -2,7 +2,6 @@
  * Yıldız pusulası: telefonun yön sensörüyle seçilen gök cismini buldurur.
  * Telefon yatayken pusula gibi, göğe kaldırılınca arka kameranın baktığı yöne göre çalışır.
  */
-const MANYETIK_SAPMA = 6; // Türkiye'de pusula iğnesi gerçek kuzeyin yaklaşık 6 derece doğusunu gösterir (WMM 2025)
 const ISABET_ACISI = 7;
 
 const hedefSecimi = document.getElementById("pusulaHedef");
@@ -59,7 +58,8 @@ function sensorOkundu(olay) {
     return; // kuzeyi bilmeyen, yalnızca dönüşü ölçen okuma işe yaramaz
   }
 
-  const yeni = telefonYonleri(alfa - MANYETIK_SAPMA, olay.beta, olay.gamma);
+  // Pusula manyetik kuzeyi gösterir; ilin sapması çıkarılınca gerçek kuzey bulunur.
+  const yeni = telefonYonleri(alfa - SEHIRLER[pusulaSehri.value].sapma, olay.beta, olay.gamma);
   bakis = { ust: yumusat(bakis?.ust, yeni.ust), kamera: yumusat(bakis?.kamera, yeni.kamera) };
   if (!cizimBekliyor) {
     cizimBekliyor = true;
@@ -115,7 +115,7 @@ function hedefBilgisiniYaz() {
   const saat = dogusSaati(hedef.ad);
   bilgi.textContent = saat
     ? `${hedef.ad} şu an görünmüyor, ufka çok yakın ya da altında. Saat ${saat} gibi yükselmiş olacak.`
-    : `${hedef.ad} bugün bu şehirden görünmüyor.`;
+    : `${hedef.ad} bugün bu ilden görünmüyor.`;
 }
 
 function pusulayiCiz() {

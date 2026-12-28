@@ -317,6 +317,30 @@ canvas:focus-visible {
   fill: #ff8073;
 }
 
+/* En uzun il adı bile (Afyonkarahisar’ın) taşmasın */
+.acilis-baslik {
+  font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+}
+.il-tablosu {
+  max-height: 28rem;
+}
+.tutulma-cizim {
+  background-color: #0f1b33;
+}
+.tutulma-gunes {
+  fill: #f5b82e;
+}
+.tutulma-ay {
+  fill: #0f1b33;
+}
+[data-tema="kirmizi"] .tutulma-gunes {
+  fill: #ff8073;
+}
+[data-tema="kirmizi"] :is(.tutulma-ay, .tutulma-cizim) {
+  fill: #0c0000;
+  background-color: #0c0000;
+}
+
 /* ---------- Yıldız pusulası ---------- */
 .pusula-mesaj {
   min-height: 6.5rem; /* mesaj değişince kadran zıplamasın */

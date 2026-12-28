@@ -108,7 +108,7 @@
         <div class="container position-relative pt-3">
           <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
             <strong>2 Ağustos 2027’de Güneş tutulması var.</strong> Tutulma Türkiye’den parçalı görülecek.
-            <a class="alert-link" href="takvim.html#tutulma">Şehrindeki saate bak</a
+            <a class="alert-link" href="takvim.html#tutulma">İlindeki saate bak</a
             ><button
               type="button"
               class="btn-close"
@@ -121,12 +121,12 @@
         <div class="container position-relative pt-4 pt-lg-5 manzara-pay">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-5">
-              <h1 class="display-4 mb-3" id="girisBaslik">
+              <h1 class="display-4 mb-3 acilis-baslik" id="girisBaslik">
                 Bu gece <span id="sehirEki">Ankara’nın</span> üstünde ne var?
               </h1>
               <p class="lead metin">
-                Şehrini seç, dışarı çık, başını kaldır. Harita o saatte gerçekten orada olan yıldızları
-                gösterir.
+                81 ilden kendininkini seç, dışarı çık, başını kaldır. Harita o saatte senin ilinde görünen
+                yıldızları gösterir.
               </p>
               <div class="d-flex flex-wrap gap-2 mb-4">
                 <a class="btn btn-primary btn-lg" href="#kayit">Gözlemini yaz</a
@@ -147,20 +147,89 @@
               >
               <div class="row g-3 align-items-end justify-content-center mt-1">
                 <div class="col-sm-4">
-                  <label class="form-label" for="haritaSehir">Şehir</label
+                  <label class="form-label" for="haritaSehir">İl</label
                   ><select class="form-select" id="haritaSehir">
                     <option value="adana">Adana</option>
+                    <option value="adiyaman">Adıyaman</option>
+                    <option value="afyonkarahisar">Afyonkarahisar</option>
+                    <option value="agri">Ağrı</option>
+                    <option value="aksaray">Aksaray</option>
+                    <option value="amasya">Amasya</option>
                     <option value="ankara" selected>Ankara</option>
                     <option value="antalya">Antalya</option>
+                    <option value="ardahan">Ardahan</option>
+                    <option value="artvin">Artvin</option>
+                    <option value="aydin">Aydın</option>
+                    <option value="balikesir">Balıkesir</option>
+                    <option value="bartin">Bartın</option>
+                    <option value="batman">Batman</option>
+                    <option value="bayburt">Bayburt</option>
+                    <option value="bilecik">Bilecik</option>
+                    <option value="bingol">Bingöl</option>
+                    <option value="bitlis">Bitlis</option>
+                    <option value="bolu">Bolu</option>
+                    <option value="burdur">Burdur</option>
                     <option value="bursa">Bursa</option>
+                    <option value="canakkale">Çanakkale</option>
+                    <option value="cankiri">Çankırı</option>
+                    <option value="corum">Çorum</option>
+                    <option value="denizli">Denizli</option>
                     <option value="diyarbakir">Diyarbakır</option>
+                    <option value="duzce">Düzce</option>
+                    <option value="edirne">Edirne</option>
+                    <option value="elazig">Elazığ</option>
+                    <option value="erzincan">Erzincan</option>
                     <option value="erzurum">Erzurum</option>
+                    <option value="eskisehir">Eskişehir</option>
                     <option value="gaziantep">Gaziantep</option>
+                    <option value="giresun">Giresun</option>
+                    <option value="gumushane">Gümüşhane</option>
+                    <option value="hakkari">Hakkâri</option>
+                    <option value="hatay">Hatay</option>
+                    <option value="igdir">Iğdır</option>
+                    <option value="isparta">Isparta</option>
                     <option value="istanbul">İstanbul</option>
                     <option value="izmir">İzmir</option>
+                    <option value="kahramanmaras">Kahramanmaraş</option>
+                    <option value="karabuk">Karabük</option>
+                    <option value="karaman">Karaman</option>
+                    <option value="kars">Kars</option>
+                    <option value="kastamonu">Kastamonu</option>
+                    <option value="kayseri">Kayseri</option>
+                    <option value="kilis">Kilis</option>
+                    <option value="kirikkale">Kırıkkale</option>
+                    <option value="kirklareli">Kırklareli</option>
+                    <option value="kirsehir">Kırşehir</option>
+                    <option value="kocaeli">Kocaeli</option>
                     <option value="konya">Konya</option>
+                    <option value="kutahya">Kütahya</option>
+                    <option value="malatya">Malatya</option>
+                    <option value="manisa">Manisa</option>
+                    <option value="mardin">Mardin</option>
+                    <option value="mersin">Mersin</option>
+                    <option value="mugla">Muğla</option>
+                    <option value="mus">Muş</option>
+                    <option value="nevsehir">Nevşehir</option>
+                    <option value="nigde">Niğde</option>
+                    <option value="ordu">Ordu</option>
+                    <option value="osmaniye">Osmaniye</option>
+                    <option value="rize">Rize</option>
+                    <option value="sakarya">Sakarya</option>
+                    <option value="samsun">Samsun</option>
+                    <option value="siirt">Siirt</option>
+                    <option value="sinop">Sinop</option>
+                    <option value="sivas">Sivas</option>
+                    <option value="sanliurfa">Şanlıurfa</option>
+                    <option value="sirnak">Şırnak</option>
+                    <option value="tekirdag">Tekirdağ</option>
+                    <option value="tokat">Tokat</option>
                     <option value="trabzon">Trabzon</option>
+                    <option value="tunceli">Tunceli</option>
+                    <option value="usak">Uşak</option>
                     <option value="van">Van</option>
+                    <option value="yalova">Yalova</option>
+                    <option value="yozgat">Yozgat</option>
+                    <option value="zonguldak">Zonguldak</option>
                   </select>
                 </div>
                 <div class="col-sm-8">
@@ -221,6 +290,7 @@
               </dd>
             </div>
           </dl>
+          <p class="mt-3 mb-0" id="ilBilgisi"></p>
         </div>
       </section>
 
@@ -660,22 +730,91 @@
                     required
                     aria-describedby="kayitSehirHata"
                   >
-                    <option value="">Şehir seç</option>
+                    <option value="">İl seç</option>
                     <option>Adana</option>
+                    <option>Adıyaman</option>
+                    <option>Afyonkarahisar</option>
+                    <option>Ağrı</option>
+                    <option>Aksaray</option>
+                    <option>Amasya</option>
                     <option>Ankara</option>
                     <option>Antalya</option>
+                    <option>Ardahan</option>
+                    <option>Artvin</option>
+                    <option>Aydın</option>
+                    <option>Balıkesir</option>
+                    <option>Bartın</option>
+                    <option>Batman</option>
+                    <option>Bayburt</option>
+                    <option>Bilecik</option>
+                    <option>Bingöl</option>
+                    <option>Bitlis</option>
+                    <option>Bolu</option>
+                    <option>Burdur</option>
                     <option>Bursa</option>
+                    <option>Çanakkale</option>
+                    <option>Çankırı</option>
+                    <option>Çorum</option>
+                    <option>Denizli</option>
                     <option>Diyarbakır</option>
+                    <option>Düzce</option>
+                    <option>Edirne</option>
+                    <option>Elazığ</option>
+                    <option>Erzincan</option>
                     <option>Erzurum</option>
+                    <option>Eskişehir</option>
                     <option>Gaziantep</option>
+                    <option>Giresun</option>
+                    <option>Gümüşhane</option>
+                    <option>Hakkâri</option>
+                    <option>Hatay</option>
+                    <option>Iğdır</option>
+                    <option>Isparta</option>
                     <option>İstanbul</option>
                     <option>İzmir</option>
+                    <option>Kahramanmaraş</option>
+                    <option>Karabük</option>
+                    <option>Karaman</option>
+                    <option>Kars</option>
+                    <option>Kastamonu</option>
+                    <option>Kayseri</option>
+                    <option>Kilis</option>
+                    <option>Kırıkkale</option>
+                    <option>Kırklareli</option>
+                    <option>Kırşehir</option>
+                    <option>Kocaeli</option>
                     <option>Konya</option>
+                    <option>Kütahya</option>
+                    <option>Malatya</option>
+                    <option>Manisa</option>
+                    <option>Mardin</option>
+                    <option>Mersin</option>
+                    <option>Muğla</option>
+                    <option>Muş</option>
+                    <option>Nevşehir</option>
+                    <option>Niğde</option>
+                    <option>Ordu</option>
+                    <option>Osmaniye</option>
+                    <option>Rize</option>
+                    <option>Sakarya</option>
+                    <option>Samsun</option>
+                    <option>Siirt</option>
+                    <option>Sinop</option>
+                    <option>Sivas</option>
+                    <option>Şanlıurfa</option>
+                    <option>Şırnak</option>
+                    <option>Tekirdağ</option>
+                    <option>Tokat</option>
                     <option>Trabzon</option>
+                    <option>Tunceli</option>
+                    <option>Uşak</option>
                     <option>Van</option>
-                    <option>Başka bir yer</option>
+                    <option>Yalova</option>
+                    <option>Yozgat</option>
+                    <option>Zonguldak</option>
+                    <option>Türkiye dışı</option>
                   </select>
-                  <div class="invalid-feedback" id="kayitSehirHata">Listeden bir şehir seç.</div>
+                  <div class="invalid-feedback" id="kayitSehirHata">Listeden bir il seç.</div>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="kayitTakimyildiz">Ne gördün?</label
@@ -894,6 +1033,7 @@
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/astronomy.browser.min.js"></script>
     <script src="js/yildiz-verisi.js"></script>
+    <script src="js/iller.js"></script>
     <script src="js/gok-hesap.js"></script>
     <script src="js/cisimler.js"></script>
     <script src="js/takimyildiz.js"></script>
