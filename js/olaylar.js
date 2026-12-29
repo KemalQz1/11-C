@@ -1,14 +1,15 @@
 /*
  * Ana sayfadaki "Yaklaşan gök olayları": yılın bütün olayları sayfada gizli durur,
- * tarihi gelmemiş ilk üçü kalan günle birlikte gösterilir.
+ * önümüzdeki 30 gün içindeki ilk üçü kalan günle birlikte gösterilir.
+ * Tepedeki tutulma uyarısı da ancak son 30 günde görünür.
  */
 {
+  const EN_COK_GUN = 30;
   const bugun = new Date(Date.now() + TURKIYE_FARKI).toISOString().slice(0, 10); // Türkiye'deki tarih
   const duz = (oge) => oge.textContent.replace(/\s+/g, " ").trim();
   const kalanGunler = (tarih) => Math.round((Date.parse(tarih) - Date.parse(bugun)) / (24 * SAAT));
-  const olaylar = [...document.querySelectorAll("[data-olay]")].filter(
-    (olay) => kalanGunler(olay.dataset.olay) >= 0,
-  );
+  const yakinMi = (tarih) => kalanGunler(tarih) >= 0 && kalanGunler(tarih) <= EN_COK_GUN;
+  const olaylar = [...document.querySelectorAll("[data-olay]")].filter((olay) => yakinMi(olay.dataset.olay));
 
   olaylar.slice(0, 3).forEach((olay) => {
     const kalan = kalanGunler(olay.dataset.olay);
@@ -27,4 +28,7 @@
     });
   });
   document.getElementById("olaylarBolumu").classList.toggle("d-none", olaylar.length === 0);
+
+  const uyari = document.getElementById("tutulmaUyarisi");
+  uyari.classList.toggle("d-none", !yakinMi(uyari.dataset.gun));
 }
