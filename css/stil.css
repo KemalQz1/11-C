@@ -1,5 +1,5 @@
 /*
- * Yıldız Defteri: özel stiller
+ * Gökyüzü Defteri: özel stiller
  * Yerleşim ve boşluklar Bootstrap sınıflarıyla kuruldu. Bu dosyada yalnızca
  * yazı tipleri, renk temaları ve gökyüzü haritasının ince ayarları var.
  */
@@ -749,4 +749,17 @@ canvas:focus-visible {
 
 body {
   overflow-x: clip;
+}
+
+/* Rusça sayfa adları uzun: dar masaüstünde menü tek satırda kalsın */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  html:lang(ru) .navbar .nav-link {
+    padding-inline: 0.3rem;
+    font-size: 0.92rem;
+  }
+
+  html:lang(ru) .navbar .navbar-brand {
+    margin-inline-end: 0.5rem;
+    font-size: 1.1rem;
+  }
 }

@@ -3,12 +3,6 @@
   publish = "."
   command = ""
 
-# 404 sayfası dosyalarını GitHub Pages adresine göre (/Gokyuzu/...) çağırır; aynı yol burada da çalışsın.
-[[redirects]]
-  from = "/Gokyuzu/*"
-  to = "/:splat"
-  status = 200
-
 # Sunucunun gönderdiği güvenlik başlıkları
 [[headers]]
   for = "/*"

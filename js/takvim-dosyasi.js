@@ -32,9 +32,9 @@ function takvimDosyasiIndir({ kimlik, basla, bitis, baslik, aciklama, uyariZaman
   const satirlar = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Yildiz Defteri//Gok olaylari//TR",
+    "PRODID:-//Gokyuzu Defteri//Gok olaylari//TR",
     "BEGIN:VEVENT",
-    `UID:${kimlik}@yildiz-defteri`,
+    `UID:${kimlik}@gokyuzudefteri`,
     `DTSTAMP:${damga(new Date())}`,
     `DTSTART${zaman(basla)}`,
     ...(bitis ? [`DTEND${zaman(bitis)}`] : []),
