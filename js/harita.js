@@ -133,8 +133,8 @@ function haritayiCiz(tarih, sehir, cisimler) {
   cisimler.forEach((cisim) => {
     const [x, y] = nokta(cisim);
     if (cisim.tur !== "yildiz") {
-      daire(x, y, cisim.tur === "ay" ? 9 : 4.5);
-      cizim.fillStyle = cisim.tur === "ay" ? "#fff1c9" : "#ff9d6b";
+      daire(x, y, cisim.tur === "ay" ? 9 : cisim.arac ? 3 : 4.5);
+      cizim.fillStyle = cisim.tur === "ay" ? "#fff1c9" : cisim.renk;
       cizim.fill();
     }
     const yaziBoyu = cizim.measureText(cisim.ad).width;
@@ -151,7 +151,7 @@ function haritayiCiz(tarih, sehir, cisimler) {
     cizim.lineWidth = 4;
     cizim.strokeStyle = "#070e1d";
     cizim.strokeText(cisim.ad, sol, y);
-    cizim.fillStyle = cisim.tur === "yildiz" ? "#ffffff" : "#ffd9c4";
+    cizim.fillStyle = cisim.renk ?? "#ffffff";
     cizim.fillText(cisim.ad, sol, y);
   });
   cizim.restore();

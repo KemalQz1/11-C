@@ -208,8 +208,8 @@ function kareyiCiz() {
     const yer = cisim.yukseklik > 0 && nokta(cisim.v);
     if (!yer) return;
     if (cisim.tur !== "yildiz") {
-      daire(...yer, cisim.tur === "ay" ? 13 : 6);
-      cizer.fillStyle = cisim.tur === "ay" ? "#fff1c9" : "#ff9d6b";
+      daire(...yer, cisim.tur === "ay" ? 13 : cisim.arac ? 4 : 6);
+      cizer.fillStyle = cisim.tur === "ay" ? "#fff1c9" : cisim.renk;
       cizer.fill();
     }
     if (cisim.ad === gokHedefi.value) {
@@ -218,7 +218,7 @@ function kareyiCiz() {
       cizer.lineWidth = 3;
       cizer.stroke();
     }
-    const renk = cisim.tur === "yildiz" ? "#ffffff" : "#ffd9c4";
+    const renk = cisim.renk ?? "#ffffff";
     const bosluk = cisim.ad === gokHedefi.value ? 32 : cisim.tur === "ay" ? 19 : 11;
     yazi(cisim.ad, yer[0] + bosluk, yer[1], renk, "500 15px Jost, sans-serif");
   });
@@ -336,7 +336,7 @@ function ortayiYaz(eksen) {
   }
   const { cisim } = adaylar[0];
   const tur = { ay: "Dünya’nın uydusu", gezegen: "gezegen", yildiz: "yıldız" }[cisim.tur];
-  const adi = cisim.ad === "Ülker" ? "yıldız kümesi" : tur;
+  const adi = cisim.ad === "Ülker" ? "yıldız kümesi" : cisim.arac ? `${tur}, ${cisim.arac} gerekir` : tur;
   const yer = `${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
   yaziDegistir(kutu, `${cisim.ad} (${adi}) ${yer}.`);
 }

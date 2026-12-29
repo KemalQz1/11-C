@@ -104,6 +104,7 @@
 /* Görsellerdeki bütün renkleri kırmızının tonlarına çevirir */
 [data-tema="kirmizi"] img,
 [data-tema="kirmizi"] video,
+[data-tema="kirmizi"] .gezegen-resmi,
 [data-tema="kirmizi"] canvas {
   filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='k'%3E%3CfeColorMatrix values='.4 .5 .1 0 0 .12 .15 .03 0 0 .1 .12 .03 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#k");
 }
@@ -648,6 +649,39 @@ canvas:focus-visible {
 }
 [data-tema="kirmizi"] .suzgec {
   background-color: #1f0302;
+}
+
+/* ---------- Gezegenler ---------- */
+.sistem-cizimi {
+  width: min(100%, 34rem);
+}
+.sistem-yorunge {
+  fill: none;
+  stroke: #6d86b3;
+  stroke-width: 0.5;
+}
+.sistem-cizimi text {
+  fill: #fff;
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #0b1529;
+  stroke-width: 2.5;
+}
+.gezegen-satiri .gezegen-resmi {
+  width: 100%;
+  max-width: 11rem;
+}
+.boy-seridi {
+  min-width: 44rem;
+}
+.boy-seridi text {
+  fill: #fff;
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  text-anchor: middle;
 }
 
 /* ---------- Gökyüzü haritası ---------- */

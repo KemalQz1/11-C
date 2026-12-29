@@ -25,12 +25,15 @@ const PARLAK_YILDIZLAR = [
   ["Arneb", 83.18, -17.82, 2.6],
   ["Baten Kaitos", 27.87, -10.33, 3.7],
 ];
+/* Her gezegen: [ad, Astronomy Engine'deki adı, haritadaki rengi, görmek için gereken araç] */
 const GEZEGENLER = [
-  ["Merkür", "Mercury"],
-  ["Venüs", "Venus"],
-  ["Mars", "Mars"],
-  ["Jüpiter", "Jupiter"],
-  ["Satürn", "Saturn"],
+  ["Merkür", "Mercury", "#cdbba6", null],
+  ["Venüs", "Venus", "#fff0c4", null],
+  ["Mars", "Mars", "#ff8a5c", null],
+  ["Jüpiter", "Jupiter", "#f2c999", null],
+  ["Satürn", "Saturn", "#ecd98f", null],
+  ["Uranüs", "Uranus", "#9fe3e3", "dürbün"],
+  ["Neptün", "Neptune", "#86a8ff", "teleskop"],
 ];
 
 /** Listedeki bütün cisimlerin o anki yönü ve yüksekliği; ufkun altındakiler dahil. */
@@ -41,8 +44,10 @@ function tumCisimler(tarih, sehir) {
     tur: "yildiz",
     ...yildizKonumu(sagAciklik, dikAciklik, tarih, sehir),
   }));
-  const gezegenler = GEZEGENLER.map(([ad, cisim]) => ({
+  const gezegenler = GEZEGENLER.map(([ad, cisim, renk, arac]) => ({
     ad,
+    renk,
+    arac,
     kadir: Astronomy.Illumination(cisim, tarih).mag,
     tur: "gezegen",
     ...gokCismiKonumu(cisim, tarih, sehir),

@@ -235,7 +235,11 @@ function gokyuzunuTazele() {
     const grup = (etiket, liste) => {
       const oge = document.createElement("optgroup");
       oge.label = etiket;
-      oge.append(...liste.map((cisim) => new Option(cisim.ad)));
+      oge.append(
+        ...liste.map(
+          (cisim) => new Option(cisim.arac ? `${cisim.ad} (${cisim.arac} gerekir)` : cisim.ad, cisim.ad),
+        ),
+      );
       return oge;
     };
     hedefSecimi.replaceChildren(grup("Şu an yukarıda", yukarida), grup("Şu an görünmüyor", asagida));
