@@ -10,31 +10,31 @@
     />
     <meta content="no-referrer" name="referrer" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Календарь 2027 | Yıldız Defteri</title>
+    <title>Календарь неба | Yıldız Defteri</title>
     <meta
-      content="Солнечное затмение, метеорные потоки, фазы Луны и планеты в 2027 году."
+      content="Затмения, метеорные потоки, фазы Луны и события планет на каждый год."
       name="description"
     />
-    <meta content="Календарь 2027 | Yıldız Defteri" property="og:title" />
+    <meta content="Календарь неба | Yıldız Defteri" property="og:title" />
     <meta
-      content="Солнечное затмение, метеорные потоки, фазы Луны и планеты в 2027 году."
+      content="Затмения, метеорные потоки, фазы Луны и события планет на каждый год."
       property="og:description"
     />
     <meta content="website" property="og:type" />
     <meta content="ru_RU" property="og:locale" />
-    <meta content="https://kemalqz1.github.io/11-C/img/ru/paylas.jpg" property="og:image" />
+    <meta content="https://kemalqz1.github.io/Gokyuzu/img/ru/paylas.jpg" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
     <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
     <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
     <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
-    <script src="../js/dil/ru.js?v=8be0b512"></script>
+    <script src="../js/dil/ru.js?v=fe189cc3"></script>
     <script src="../js/tema.js?v=db91c67a"></script>
-    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/takvim.html" />
-    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/takvim.html" />
-    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/takvim.html" />
-    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/takvim.html" />
-    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/takvim.html" />
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/Gokyuzu/takvim.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/Gokyuzu/en/takvim.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/Gokyuzu/ru/takvim.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/Gokyuzu/de/takvim.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/Gokyuzu/es/takvim.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -166,17 +166,15 @@
           width="2400"
         />
         <div class="container position-relative sayfa-basi">
-          <h1 class="display-4 mb-3">Что будет на небе в 2027 году?</h1>
-          <p class="lead metin mb-0">
-            Даты и время указаны для Турции. Главное событие года — второго августа, около полудня.
-          </p>
+          <h1 class="display-4 mb-3">Что будет на небе?</h1>
+          <p class="lead metin mb-0">Даты и время указаны для Турции и рассчитаны для выбранного года.</p>
           <p class="mt-3 mb-0 d-none" id="geriSayim">
             Дней до солнечного затмения: <strong class="fs-2 rakam" id="kalanGun"></strong>
           </p>
         </div>
       </section>
       <!-- Tutulma -->
-      <section aria-labelledby="tutulmaBaslik" class="pb-5" id="tutulma">
+      <section aria-labelledby="tutulmaBaslik" class="pb-5" data-gun="2027-08-02" id="tutulma">
         <div class="container">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6">
@@ -232,7 +230,13 @@
       <!-- Sekmeli takvim -->
       <section aria-labelledby="yilBaslik" class="py-5 bg-body-tertiary border-top">
         <div class="container">
-          <h2 class="mb-3" id="yilBaslik">Весь год</h2>
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+            <h2 class="mb-0" id="yilBaslik">Весь год</h2>
+            <div>
+              <label class="form-label" for="takvimYili">Год календаря</label
+              ><select class="form-select" id="takvimYili"></select>
+            </div>
+          </div>
           <ul class="nav nav-tabs" role="tablist">
             <li class="nav-item" role="presentation">
               <button
@@ -276,6 +280,20 @@
                 Планеты
               </button>
             </li>
+            <li class="nav-item" role="presentation">
+              <button
+                aria-controls="tutulmalar"
+                aria-selected="false"
+                class="nav-link"
+                data-bs-target="#tutulmalar"
+                data-bs-toggle="tab"
+                id="tutulmalarSekme"
+                role="tab"
+                type="button"
+              >
+                Затмения
+              </button>
+            </li>
           </ul>
           <div class="tab-content pt-4">
             <div
@@ -294,7 +312,7 @@
                 role="region"
                 tabindex="0"
               >
-                <table class="table align-middle" data-takvim="">
+                <table class="table align-middle">
                   <thead>
                     <tr>
                       <th scope="col">Поток</th>
@@ -304,71 +322,7 @@
                       <th scope="col">Условия</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr data-tarih="2027-01-04">
-                      <th scope="row">Квадрантиды</th>
-                      <td class="text-nowrap">ночь 3–4 января</td>
-                      <td class="rakam">80</td>
-                      <td class="rakam">12%</td>
-                      <td><span class="badge text-bg-warning">Отличные</span></td>
-                    </tr>
-                    <tr data-tarih="2027-04-23">
-                      <th scope="row">Лириды</th>
-                      <td class="text-nowrap">ночь 22–23 апреля</td>
-                      <td class="rakam">18</td>
-                      <td class="rakam">95%</td>
-                      <td><span class="badge text-bg-secondary">Плохие</span></td>
-                    </tr>
-                    <tr data-tarih="2027-05-06">
-                      <th scope="row">Эта-Аквариды</th>
-                      <td class="text-nowrap">6 мая, перед рассветом</td>
-                      <td class="rakam">50</td>
-                      <td class="rakam">0%</td>
-                      <td><span class="badge text-bg-warning">Отличные</span></td>
-                    </tr>
-                    <tr data-tarih="2027-07-31">
-                      <th scope="row">Южные Дельта-Аквариды</th>
-                      <td class="text-nowrap">ночь 30–31 июля</td>
-                      <td class="rakam">25</td>
-                      <td class="rakam">9%</td>
-                      <td><span class="badge text-bg-warning">Отличные</span></td>
-                    </tr>
-                    <tr data-tarih="2027-08-13">
-                      <th scope="row">Персеиды</th>
-                      <td class="text-nowrap">ночь 12–13 августа</td>
-                      <td class="rakam">110</td>
-                      <td class="rakam">84%</td>
-                      <td><span class="badge text-bg-primary">Средние</span></td>
-                    </tr>
-                    <tr data-tarih="2027-10-22">
-                      <th scope="row">Ориониды</th>
-                      <td class="text-nowrap">ночь 21–22 октября</td>
-                      <td class="rakam">20</td>
-                      <td class="rakam">59%</td>
-                      <td><span class="badge text-bg-primary">Средние</span></td>
-                    </tr>
-                    <tr data-tarih="2027-11-18">
-                      <th scope="row">Леониды</th>
-                      <td class="text-nowrap">ночь 17–18 ноября</td>
-                      <td class="rakam">15</td>
-                      <td class="rakam">82%</td>
-                      <td><span class="badge text-bg-secondary">Плохие</span></td>
-                    </tr>
-                    <tr data-tarih="2027-12-15">
-                      <th scope="row">Геминиды</th>
-                      <td class="text-nowrap">ночь 14–15 декабря</td>
-                      <td class="rakam">150</td>
-                      <td class="rakam">98%</td>
-                      <td><span class="badge text-bg-secondary">Плохие</span></td>
-                    </tr>
-                    <tr data-tarih="2027-12-23">
-                      <th scope="row">Урсиды</th>
-                      <td class="text-nowrap">ночь 22–23 декабря</td>
-                      <td class="rakam">10</td>
-                      <td class="rakam">23%</td>
-                      <td><span class="badge text-bg-warning">Хорошие</span></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="meteorSatirlari"></tbody>
                 </table>
               </div>
               <p class="small text-body-secondary">
@@ -382,7 +336,7 @@
                 полнолуние, а когда освещена половина.
               </p>
               <div
-                aria-label="Новолуния и полнолуния 2027 года"
+                aria-label="Дни новолуний и полнолуний"
                 class="table-responsive"
                 role="region"
                 tabindex="0"
@@ -395,71 +349,10 @@
                       <th scope="col">Полнолуние</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Январь</th>
-                      <td class="rakam">7</td>
-                      <td class="rakam">22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Февраль</th>
-                      <td class="rakam">6</td>
-                      <td class="rakam">21</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Март</th>
-                      <td class="rakam">8</td>
-                      <td class="rakam">22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Апрель</th>
-                      <td class="rakam">7</td>
-                      <td class="rakam">21</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Май</th>
-                      <td class="rakam">6</td>
-                      <td class="rakam">20</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Июнь</th>
-                      <td class="rakam">4</td>
-                      <td class="rakam">19</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Июль</th>
-                      <td class="rakam">4</td>
-                      <td class="rakam">18</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Август</th>
-                      <td class="rakam">2 и 31</td>
-                      <td class="rakam">17</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Сентябрь</th>
-                      <td class="rakam">30</td>
-                      <td class="rakam">16</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Октябрь</th>
-                      <td class="rakam">29</td>
-                      <td class="rakam">15</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Ноябрь</th>
-                      <td class="rakam">28</td>
-                      <td class="rakam">14</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Декабрь</th>
-                      <td class="rakam">27</td>
-                      <td class="rakam">13</td>
-                    </tr>
-                  </tbody>
+                  <tbody id="aySatirlari"></tbody>
                 </table>
               </div>
-              <p class="small text-body-secondary">Новолуния и полнолуния 2027 года</p>
+              <p class="small text-body-secondary">Дни новолуний и полнолуний</p>
             </div>
             <div
               aria-labelledby="gezegenSekme"
@@ -474,7 +367,7 @@
                 role="region"
                 tabindex="0"
               >
-                <table class="table align-middle" data-takvim="">
+                <table class="table align-middle">
                   <thead>
                     <tr>
                       <th scope="col">Дата</th>
@@ -482,59 +375,42 @@
                       <th scope="col">Что произойдёт?</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr data-tarih="2027-01-03">
-                      <th scope="row">3 января</th>
-                      <td>Венера</td>
-                      <td>
-                        На наибольшем видимом удалении от Солнца на утреннем небе. Очень яркая на юго-востоке
-                        перед восходом.
-                      </td>
-                    </tr>
-                    <tr data-tarih="2027-02-03">
-                      <th scope="row">3 февраля</th>
-                      <td>Меркурий</td>
-                      <td>
-                        Одни из лучших дней на вечернем небе. Смотрите на западный горизонт после заката.
-                      </td>
-                    </tr>
-                    <tr data-tarih="2027-02-11">
-                      <th scope="row">11 февраля</th>
-                      <td>Юпитер</td>
-                      <td>В противостоянии: всю ночь на небе и ярче всего в году. Во Льве.</td>
-                    </tr>
-                    <tr data-tarih="2027-02-19">
-                      <th scope="row">19 февраля</th>
-                      <td>Марс</td>
-                      <td>В противостоянии и, как Юпитер, во Льве. Оранжевый цвет виден без телескопа.</td>
-                    </tr>
-                    <tr data-tarih="2027-05-28">
-                      <th scope="row">28 мая</th>
-                      <td>Меркурий</td>
-                      <td>Снова на наибольшем видимом удалении от Солнца на вечернем небе.</td>
-                    </tr>
-                    <tr data-tarih="2027-09-28">
-                      <th scope="row">28 сентября</th>
-                      <td>Нептун</td>
-                      <td>В противостоянии, в Рыбах. Глазом не виден, нужен телескоп.</td>
-                    </tr>
-                    <tr data-tarih="2027-10-18">
-                      <th scope="row">18 октября</th>
-                      <td>Сатурн</td>
-                      <td>В противостоянии, в Рыбах. Чтобы увидеть кольца, хватит небольшого телескопа.</td>
-                    </tr>
-                    <tr data-tarih="2027-11-30">
-                      <th scope="row">30 ноября</th>
-                      <td>Уран</td>
-                      <td>В противостоянии, в Тельце. В бинокль виден как слабая зеленоватая точка.</td>
-                    </tr>
-                  </tbody>
+                  <tbody id="gezegenSatirlari"></tbody>
                 </table>
               </div>
               <p class="small text-body-secondary">
                 В противостоянии планета находится точно напротив Солнца, если смотреть с Земли. Несколько
                 недель до и после тоже подходят для наблюдений.
               </p>
+            </div>
+            <div
+              aria-labelledby="tutulmalarSekme"
+              class="tab-pane fade"
+              id="tutulmalar"
+              role="tabpanel"
+              tabindex="0"
+            >
+              <div id="tutulmaTablosu">
+                <div
+                  aria-label="Солнечные и лунные затмения, видимые из Турции"
+                  class="table-responsive"
+                  role="region"
+                  tabindex="0"
+                >
+                  <table class="table align-middle">
+                    <thead>
+                      <tr>
+                        <th scope="col">Дата</th>
+                        <th scope="col">Затмение</th>
+                        <th scope="col">Что произойдёт?</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tutulmaSatirlari"></tbody>
+                  </table>
+                </div>
+                <p class="small text-body-secondary">Солнечные и лунные затмения, видимые из Турции</p>
+              </div>
+              <p class="metin d-none" id="tutulmaYok">В этом году из Турции затмений не видно.</p>
             </div>
           </div>
         </div>
@@ -575,7 +451,7 @@
             </p>
           </div>
         </div>
-        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© Yıldız Defteri</p>
       </div>
     </footer>
     <!-- Gözlem defteri (offcanvas) -->
@@ -656,7 +532,10 @@
       </div>
     </div>
     <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
-    <script src="../js/takvim.js?v=140b6558"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/gok-hesap.js?v=09199fdf"></script>
+    <script src="../js/olay-hesap.js?v=68bfcf70"></script>
+    <script src="../js/takvim.js?v=53adb4fa"></script>
     <script src="../js/defter.js?v=a3e34fec"></script>
   </body>
 </html>

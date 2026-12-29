@@ -78,3 +78,23 @@ function sehirKaydet(kod) {
     // Kayıt yapılamazsa seçim yalnızca bu sayfada geçerli olur.
   }
 }
+
+/** Gezegenlerin geçtiği takımyıldızlar (Astronomy.Constellation kısaltmasıyla). */
+const TAKIMYILDIZLARI = {
+  Psc: c`Balıklar`,
+  Ari: c`Koç`,
+  Tau: c`Boğa`,
+  Gem: c`İkizler`,
+  Cnc: c`Yengeç`,
+  Leo: c`Aslan`,
+  Vir: c`Başak`,
+  Lib: c`Terazi`,
+  Sco: c`Akrep`,
+  Oph: c`Yılancı`,
+  Sgr: c`Yay`,
+  Cap: c`Oğlak`,
+  Aqr: c`Kova`,
+  Cet: c`Balina`,
+  Ori: c`Avcı`,
+  Sex: c`Altılık`,
+};

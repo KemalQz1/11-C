@@ -22,19 +22,19 @@
     />
     <meta content="website" property="og:type" />
     <meta content="ru_RU" property="og:locale" />
-    <meta content="https://kemalqz1.github.io/11-C/img/ru/paylas.jpg" property="og:image" />
+    <meta content="https://kemalqz1.github.io/Gokyuzu/img/ru/paylas.jpg" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
     <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
     <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
     <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
-    <script src="../js/dil/ru.js?v=8be0b512"></script>
+    <script src="../js/dil/ru.js?v=fe189cc3"></script>
     <script src="../js/tema.js?v=db91c67a"></script>
-    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/index.html" />
-    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/index.html" />
-    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/index.html" />
-    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/index.html" />
-    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/index.html" />
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/Gokyuzu/index.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/Gokyuzu/en/index.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/Gokyuzu/ru/index.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/Gokyuzu/de/index.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/Gokyuzu/es/index.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -386,270 +386,20 @@
             </div>
             <a class="btn btn-outline-primary" href="takvim.html">Все события года</a>
           </div>
-          <ul class="row g-4 list-unstyled mb-0">
-            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+          <ul class="row g-4 list-unstyled mb-0" id="olayListesi"></ul>
+          <template id="olayKalibi"
+            ><li class="col-lg-4">
               <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Квадрантиды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 3–4 января</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 80. <span>Свет Луны</span>: <span class="rakam">12%</span>.
-                  <span>Условия</span>: <span>Отличные</span>.
-                </p>
+                <p class="fs-4 fw-bold rakam mb-1" data-alan="kalan"></p>
+                <h3 class="h4 mb-1" data-alan="ad"></h3>
+                <p class="mb-2 text-body-secondary" data-alan="tur"></p>
+                <p class="mb-3" data-alan="aciklama"></p>
                 <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
                   <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
                 </button>
               </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-01-03">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Венера</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>3 января</span></p>
-                <p class="mb-3" data-aciklama="">
-                  На наибольшем видимом удалении от Солнца на утреннем небе. Очень яркая на юго-востоке перед
-                  восходом.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-02-03">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Меркурий</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>3 февраля</span></p>
-                <p class="mb-3" data-aciklama="">
-                  Одни из лучших дней на вечернем небе. Смотрите на западный горизонт после заката.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-02-11">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Юпитер</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>11 февраля</span></p>
-                <p class="mb-3" data-aciklama="">
-                  В противостоянии: всю ночь на небе и ярче всего в году. Во Льве.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-02-19">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Марс</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>19 февраля</span></p>
-                <p class="mb-3" data-aciklama="">
-                  В противостоянии и, как Юпитер, во Льве. Оранжевый цвет виден без телескопа.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-04-22">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Лириды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 22–23 апреля</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 18. <span>Свет Луны</span>: <span class="rakam">95%</span>.
-                  <span>Условия</span>: <span>Плохие</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-05-06">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Эта-Аквариды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>6 мая, перед рассветом</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 50. <span>Свет Луны</span>: <span class="rakam">0%</span>.
-                  <span>Условия</span>: <span>Отличные</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-05-28">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Меркурий</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>28 мая</span></p>
-                <p class="mb-3" data-aciklama="">
-                  Снова на наибольшем видимом удалении от Солнца на вечернем небе.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-07-30">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Южные Дельта-Аквариды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 30–31 июля</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 25. <span>Свет Луны</span>: <span class="rakam">9%</span>.
-                  <span>Условия</span>: <span>Отличные</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-08-02">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">2 августа: солнечное затмение</h3>
-                <p class="mb-2 text-body-secondary"><span>Затмение</span>, <span>2 августа</span></p>
-                <p class="mb-3" data-aciklama="">
-                  Во всех 81 провинции затмение будет частным. Нужны специальные очки.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-08-12">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Персеиды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 12–13 августа</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 110. <span>Свет Луны</span>: <span class="rakam">84%</span>.
-                  <span>Условия</span>: <span>Средние</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-09-28">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Нептун</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>28 сентября</span></p>
-                <p class="mb-3" data-aciklama="">
-                  В противостоянии, в Рыбах. Глазом не виден, нужен телескоп.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-10-18">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Сатурн</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>18 октября</span></p>
-                <p class="mb-3" data-aciklama="">
-                  В противостоянии, в Рыбах. Чтобы увидеть кольца, хватит небольшого телескопа.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-10-21">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Ориониды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 21–22 октября</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 20. <span>Свет Луны</span>: <span class="rakam">59%</span>.
-                  <span>Условия</span>: <span>Средние</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-11-17">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Леониды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 17–18 ноября</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 15. <span>Свет Луны</span>: <span class="rakam">82%</span>.
-                  <span>Условия</span>: <span>Плохие</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-11-30">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Уран</h3>
-                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>30 ноября</span></p>
-                <p class="mb-3" data-aciklama="">
-                  В противостоянии, в Тельце. В бинокль виден как слабая зеленоватая точка.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-12-14">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Геминиды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 14–15 декабря</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 150. <span>Свет Луны</span>: <span class="rakam">98%</span>.
-                  <span>Условия</span>: <span>Плохие</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-12-22">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Урсиды</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Метеорный поток</span>, <span>ночь 22–23 декабря</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Максимум в час</span>: 10. <span>Свет Луны</span>: <span class="rakam">23%</span>.
-                  <span>Условия</span>: <span>Хорошие</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
-                </button>
-              </div>
-            </li>
-          </ul>
+            </li></template
+          >
         </div>
       </section>
       <!-- Öne çıkan kartlar -->
@@ -1308,7 +1058,7 @@
             </p>
           </div>
         </div>
-        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© Yıldız Defteri</p>
       </div>
     </footer>
     <!-- Gözlem defteri (offcanvas) -->
@@ -1447,14 +1197,15 @@
     <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
     <script src="../js/yildiz-verisi.js?v=2954b8b5"></script>
     <script src="../js/iller.js?v=1aacfa49"></script>
-    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/gok-hesap.js?v=09199fdf"></script>
     <script src="../js/cisimler.js?v=f5dab2f9"></script>
     <script src="../js/takimyildiz.js?v=cc04fac3"></script>
     <script src="../js/harita.js?v=719cfdab"></script>
     <script src="../js/gece-puani.js?v=8b5e315a"></script>
     <script src="../js/gece-ozet.js?v=ed9ce09e"></script>
-    <script src="../js/takvim-dosyasi.js?v=2f8dc35f"></script>
-    <script src="../js/olaylar.js?v=37d2b3c3"></script>
+    <script src="../js/olay-hesap.js?v=68bfcf70"></script>
+    <script src="../js/takvim-dosyasi.js?v=78f88262"></script>
+    <script src="../js/olaylar.js?v=a3b23300"></script>
     <script src="../js/konum.js?v=a3cda2f2"></script>
     <script src="../js/defter.js?v=a3e34fec"></script>
   </body>

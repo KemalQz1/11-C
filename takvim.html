@@ -9,30 +9,30 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Takvim 2027 | Yıldız Defteri</title>
+    <title>Gök takvimi | Yıldız Defteri</title>
     <meta
       name="description"
-      content="2027 yılının Güneş tutulması, meteor yağmurları, Ay evreleri ve gezegen olayları."
+      content="Her yıl için tutulmalar, meteor yağmurları, Ay evreleri ve gezegen olayları."
     />
-    <meta property="og:title" content="Takvim 2027 | Yıldız Defteri" />
+    <meta property="og:title" content="Gök takvimi | Yıldız Defteri" />
     <meta
       property="og:description"
-      content="2027 yılının Güneş tutulması, meteor yağmurları, Ay evreleri ve gezegen olayları."
+      content="Her yıl için tutulmalar, meteor yağmurları, Ay evreleri ve gezegen olayları."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
-    <meta property="og:image" content="https://kemalqz1.github.io/11-C/img/paylas.jpg" />
+    <meta property="og:image" content="https://kemalqz1.github.io/Gokyuzu/img/paylas.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="img/simge.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/bootstrap.min.css?v=06395d93" />
     <link rel="stylesheet" href="css/bootstrap-icons.min.css?v=af946c71" />
     <link rel="stylesheet" href="css/stil.css?v=e7b5ca4d" />
     <script src="js/tema.js?v=db91c67a"></script>
-    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/takvim.html" />
-    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/takvim.html" />
-    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/takvim.html" />
-    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/takvim.html" />
-    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/takvim.html" />
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/Gokyuzu/takvim.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/Gokyuzu/en/takvim.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/Gokyuzu/ru/takvim.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/Gokyuzu/de/takvim.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/Gokyuzu/es/takvim.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -166,17 +166,15 @@
           height="1000"
         />
         <div class="container position-relative sayfa-basi">
-          <h1 class="display-4 mb-3">2027’de gökyüzünde neler var?</h1>
-          <p class="lead metin mb-0">
-            Tarihler ve saatler Türkiye’ye göre. Yılın en büyük olayı ağustosun ikinci günü, öğle vakti.
-          </p>
+          <h1 class="display-4 mb-3">Gökyüzünde neler var?</h1>
+          <p class="lead metin mb-0">Tarihler ve saatler Türkiye’ye göre, seçtiğin yıl için hesaplanır.</p>
           <p class="mt-3 mb-0 d-none" id="geriSayim">
             <strong class="fs-2 rakam" id="kalanGun"></strong> gün sonra Güneş tutulması
           </p>
         </div>
       </section>
       <!-- Tutulma -->
-      <section class="pb-5" id="tutulma" aria-labelledby="tutulmaBaslik">
+      <section class="pb-5" id="tutulma" data-gun="2027-08-02" aria-labelledby="tutulmaBaslik">
         <div class="container">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6">
@@ -233,7 +231,13 @@
       <!-- Sekmeli takvim -->
       <section class="py-5 bg-body-tertiary border-top" aria-labelledby="yilBaslik">
         <div class="container">
-          <h2 id="yilBaslik" class="mb-3">Yıl boyunca</h2>
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+            <h2 id="yilBaslik" class="mb-0">Yıl boyunca</h2>
+            <div>
+              <label class="form-label" for="takvimYili">Takvim yılı</label
+              ><select class="form-select" id="takvimYili"></select>
+            </div>
+          </div>
           <ul class="nav nav-tabs" role="tablist">
             <li class="nav-item" role="presentation">
               <button
@@ -277,6 +281,20 @@
                 Gezegenler
               </button>
             </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tutulmalarSekme"
+                data-bs-toggle="tab"
+                data-bs-target="#tutulmalar"
+                type="button"
+                role="tab"
+                aria-controls="tutulmalar"
+                aria-selected="false"
+              >
+                Tutulmalar
+              </button>
+            </li>
           </ul>
           <div class="tab-content pt-4">
             <div
@@ -296,7 +314,7 @@
                 role="region"
                 aria-label="Saatlik sayı, kusursuz karanlıkta ve yağmurun kaynağı tam tepedeyken beklenen üst sınırdır. Gerçekte daha azını görürsün."
               >
-                <table class="table align-middle" data-takvim>
+                <table class="table align-middle">
                   <thead>
                     <tr>
                       <th scope="col">Yağmur</th>
@@ -306,71 +324,7 @@
                       <th scope="col">Gözlem</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr data-tarih="2027-01-04">
-                      <th scope="row">Quadrantid</th>
-                      <td class="text-nowrap">3 – 4 Ocak gecesi</td>
-                      <td class="rakam">80</td>
-                      <td class="rakam">%12</td>
-                      <td><span class="badge text-bg-warning">Çok uygun</span></td>
-                    </tr>
-                    <tr data-tarih="2027-04-23">
-                      <th scope="row">Lirid</th>
-                      <td class="text-nowrap">22 – 23 Nisan gecesi</td>
-                      <td class="rakam">18</td>
-                      <td class="rakam">%95</td>
-                      <td><span class="badge text-bg-secondary">Zor</span></td>
-                    </tr>
-                    <tr data-tarih="2027-05-06">
-                      <th scope="row">Eta Aquariid</th>
-                      <td class="text-nowrap">6 Mayıs, şafaktan önce</td>
-                      <td class="rakam">50</td>
-                      <td class="rakam">%0</td>
-                      <td><span class="badge text-bg-warning">Çok uygun</span></td>
-                    </tr>
-                    <tr data-tarih="2027-07-31">
-                      <th scope="row">Güney Delta Aquariid</th>
-                      <td class="text-nowrap">30 – 31 Temmuz gecesi</td>
-                      <td class="rakam">25</td>
-                      <td class="rakam">%9</td>
-                      <td><span class="badge text-bg-warning">Çok uygun</span></td>
-                    </tr>
-                    <tr data-tarih="2027-08-13">
-                      <th scope="row">Perseid</th>
-                      <td class="text-nowrap">12 – 13 Ağustos gecesi</td>
-                      <td class="rakam">110</td>
-                      <td class="rakam">%84</td>
-                      <td><span class="badge text-bg-primary">Orta</span></td>
-                    </tr>
-                    <tr data-tarih="2027-10-22">
-                      <th scope="row">Orionid</th>
-                      <td class="text-nowrap">21 – 22 Ekim gecesi</td>
-                      <td class="rakam">20</td>
-                      <td class="rakam">%59</td>
-                      <td><span class="badge text-bg-primary">Orta</span></td>
-                    </tr>
-                    <tr data-tarih="2027-11-18">
-                      <th scope="row">Leonid</th>
-                      <td class="text-nowrap">17 – 18 Kasım gecesi</td>
-                      <td class="rakam">15</td>
-                      <td class="rakam">%82</td>
-                      <td><span class="badge text-bg-secondary">Zor</span></td>
-                    </tr>
-                    <tr data-tarih="2027-12-15">
-                      <th scope="row">Geminid</th>
-                      <td class="text-nowrap">14 – 15 Aralık gecesi</td>
-                      <td class="rakam">150</td>
-                      <td class="rakam">%98</td>
-                      <td><span class="badge text-bg-secondary">Zor</span></td>
-                    </tr>
-                    <tr data-tarih="2027-12-23">
-                      <th scope="row">Ursid</th>
-                      <td class="text-nowrap">22 – 23 Aralık gecesi</td>
-                      <td class="rakam">10</td>
-                      <td class="rakam">%23</td>
-                      <td><span class="badge text-bg-warning">Uygun</span></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="meteorSatirlari"></tbody>
                 </table>
               </div>
               <p class="small text-body-secondary">
@@ -387,7 +341,7 @@
                 class="table-responsive"
                 tabindex="0"
                 role="region"
-                aria-label="2027’deki yeni ay ve dolunay günleri"
+                aria-label="Yeni ay ve dolunay günleri"
               >
                 <table class="table align-middle">
                   <thead>
@@ -397,71 +351,10 @@
                       <th scope="col">Dolunay</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Ocak</th>
-                      <td class="rakam">7</td>
-                      <td class="rakam">22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Şubat</th>
-                      <td class="rakam">6</td>
-                      <td class="rakam">21</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Mart</th>
-                      <td class="rakam">8</td>
-                      <td class="rakam">22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Nisan</th>
-                      <td class="rakam">7</td>
-                      <td class="rakam">21</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Mayıs</th>
-                      <td class="rakam">6</td>
-                      <td class="rakam">20</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Haziran</th>
-                      <td class="rakam">4</td>
-                      <td class="rakam">19</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Temmuz</th>
-                      <td class="rakam">4</td>
-                      <td class="rakam">18</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Ağustos</th>
-                      <td class="rakam">2 ve 31</td>
-                      <td class="rakam">17</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Eylül</th>
-                      <td class="rakam">30</td>
-                      <td class="rakam">16</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Ekim</th>
-                      <td class="rakam">29</td>
-                      <td class="rakam">15</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Kasım</th>
-                      <td class="rakam">28</td>
-                      <td class="rakam">14</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Aralık</th>
-                      <td class="rakam">27</td>
-                      <td class="rakam">13</td>
-                    </tr>
-                  </tbody>
+                  <tbody id="aySatirlari"></tbody>
                 </table>
               </div>
-              <p class="small text-body-secondary">2027’deki yeni ay ve dolunay günleri</p>
+              <p class="small text-body-secondary">Yeni ay ve dolunay günleri</p>
             </div>
             <div
               class="tab-pane fade"
@@ -476,7 +369,7 @@
                 role="region"
                 aria-label="Karşı konum, gezegenin Dünya’ya göre Güneş’in tam karşısında olduğu gündür. Birkaç hafta öncesi ve sonrası da gözleme uygundur."
               >
-                <table class="table align-middle" data-takvim>
+                <table class="table align-middle">
                   <thead>
                     <tr>
                       <th scope="col">Tarih</th>
@@ -484,57 +377,42 @@
                       <th scope="col">Ne olacak?</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr data-tarih="2027-01-03">
-                      <th scope="row">3 Ocak</th>
-                      <td>Venüs</td>
-                      <td>
-                        Sabah göğünde Güneş’ten en uzak görünen konumunda. Gün doğmadan önce güneydoğuda çok
-                        parlak.
-                      </td>
-                    </tr>
-                    <tr data-tarih="2027-02-03">
-                      <th scope="row">3 Şubat</th>
-                      <td>Merkür</td>
-                      <td>Akşam göğünde en uygun günlerinden biri. Gün battıktan sonra batı ufkuna bak.</td>
-                    </tr>
-                    <tr data-tarih="2027-02-11">
-                      <th scope="row">11 Şubat</th>
-                      <td>Jüpiter</td>
-                      <td>Karşı konumda: bütün gece gökyüzünde ve yılın en parlak hâlinde. Aslan’da.</td>
-                    </tr>
-                    <tr data-tarih="2027-02-19">
-                      <th scope="row">19 Şubat</th>
-                      <td>Mars</td>
-                      <td>Karşı konumda, Jüpiter gibi o da Aslan’da. Turuncu rengi teleskopsuz seçilir.</td>
-                    </tr>
-                    <tr data-tarih="2027-05-28">
-                      <th scope="row">28 Mayıs</th>
-                      <td>Merkür</td>
-                      <td>Akşam göğünde yeniden Güneş’ten en uzak görünen konumunda.</td>
-                    </tr>
-                    <tr data-tarih="2027-09-28">
-                      <th scope="row">28 Eylül</th>
-                      <td>Neptün</td>
-                      <td>Karşı konumda, Balıklar’da. Çıplak gözle görünmez, teleskop gerekir.</td>
-                    </tr>
-                    <tr data-tarih="2027-10-18">
-                      <th scope="row">18 Ekim</th>
-                      <td>Satürn</td>
-                      <td>Karşı konumda, Balıklar’da. Halkaları için küçük bir teleskop yeter.</td>
-                    </tr>
-                    <tr data-tarih="2027-11-30">
-                      <th scope="row">30 Kasım</th>
-                      <td>Uranüs</td>
-                      <td>Karşı konumda, Boğa’da. Dürbünle soluk, yeşilimsi bir nokta olarak görünür.</td>
-                    </tr>
-                  </tbody>
+                  <tbody id="gezegenSatirlari"></tbody>
                 </table>
               </div>
               <p class="small text-body-secondary">
                 Karşı konum, gezegenin Dünya’ya göre Güneş’in tam karşısında olduğu gündür. Birkaç hafta
                 öncesi ve sonrası da gözleme uygundur.
               </p>
+            </div>
+            <div
+              class="tab-pane fade"
+              id="tutulmalar"
+              role="tabpanel"
+              aria-labelledby="tutulmalarSekme"
+              tabindex="0"
+            >
+              <div id="tutulmaTablosu">
+                <div
+                  class="table-responsive"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Türkiye’den görülen Güneş ve Ay tutulmaları"
+                >
+                  <table class="table align-middle">
+                    <thead>
+                      <tr>
+                        <th scope="col">Tarih</th>
+                        <th scope="col">Tutulma</th>
+                        <th scope="col">Ne olacak?</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tutulmaSatirlari"></tbody>
+                  </table>
+                </div>
+                <p class="small text-body-secondary">Türkiye’den görülen Güneş ve Ay tutulmaları</p>
+              </div>
+              <p class="metin d-none" id="tutulmaYok">Bu yıl Türkiye’den görülen bir tutulma yok.</p>
             </div>
           </div>
         </div>
@@ -575,7 +453,7 @@
             </p>
           </div>
         </div>
-        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© Yıldız Defteri</p>
       </div>
     </footer>
 
@@ -657,7 +535,10 @@
     </div>
 
     <script src="js/bootstrap.bundle.min.js?v=ba6170d4"></script>
-    <script src="js/takvim.js?v=140b6558"></script>
+    <script src="js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="js/gok-hesap.js?v=09199fdf"></script>
+    <script src="js/olay-hesap.js?v=68bfcf70"></script>
+    <script src="js/takvim.js?v=53adb4fa"></script>
     <script src="js/defter.js?v=a3e34fec"></script>
   </body>
 </html>

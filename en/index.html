@@ -22,19 +22,19 @@
     />
     <meta content="website" property="og:type" />
     <meta content="en_GB" property="og:locale" />
-    <meta content="https://kemalqz1.github.io/11-C/img/en/paylas.jpg" property="og:image" />
+    <meta content="https://kemalqz1.github.io/Gokyuzu/img/en/paylas.jpg" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
     <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
     <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
     <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
-    <script src="../js/dil/en.js?v=58e5aa01"></script>
+    <script src="../js/dil/en.js?v=8af886f4"></script>
     <script src="../js/tema.js?v=db91c67a"></script>
-    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/index.html" />
-    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/index.html" />
-    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/index.html" />
-    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/index.html" />
-    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/index.html" />
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/Gokyuzu/index.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/Gokyuzu/en/index.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/Gokyuzu/ru/index.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/Gokyuzu/de/index.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/Gokyuzu/es/index.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -382,270 +382,20 @@
             </div>
             <a class="btn btn-outline-primary" href="takvim.html">All events of the year</a>
           </div>
-          <ul class="row g-4 list-unstyled mb-0">
-            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+          <ul class="row g-4 list-unstyled mb-0" id="olayListesi"></ul>
+          <template id="olayKalibi"
+            ><li class="col-lg-4">
               <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Quadrantid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 3–4 January</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 80. <span>Moonlight</span>: <span class="rakam">12%</span>.
-                  <span>Viewing</span>: <span>Excellent</span>.
-                </p>
+                <p class="fs-4 fw-bold rakam mb-1" data-alan="kalan"></p>
+                <h3 class="h4 mb-1" data-alan="ad"></h3>
+                <p class="mb-2 text-body-secondary" data-alan="tur"></p>
+                <p class="mb-3" data-alan="aciklama"></p>
                 <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
                   <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
                 </button>
               </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-01-03">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Venus</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>3 January</span></p>
-                <p class="mb-3" data-aciklama="">
-                  At its greatest apparent distance from the Sun in the morning sky. Very bright in the
-                  south-east before sunrise.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-02-03">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Mercury</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>3 February</span></p>
-                <p class="mb-3" data-aciklama="">
-                  One of its best days in the evening sky. Look at the western horizon after sunset.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-02-11">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Jupiter</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>11 February</span></p>
-                <p class="mb-3" data-aciklama="">
-                  At opposition: in the sky all night and at its brightest this year. In Leo.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-02-19">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Mars</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>19 February</span></p>
-                <p class="mb-3" data-aciklama="">
-                  At opposition and, like Jupiter, in Leo. Its orange colour shows without a telescope.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-04-22">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Lirid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 22–23 April</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 18. <span>Moonlight</span>: <span class="rakam">95%</span>.
-                  <span>Viewing</span>: <span>Poor</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-05-06">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Eta Aquariid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>6 May, before dawn</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 50. <span>Moonlight</span>: <span class="rakam">0%</span>.
-                  <span>Viewing</span>: <span>Excellent</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-05-28">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Mercury</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>28 May</span></p>
-                <p class="mb-3" data-aciklama="">
-                  Again at its greatest apparent distance from the Sun in the evening sky.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-07-30">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Southern Delta Aquariid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 30–31 July</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 25. <span>Moonlight</span>: <span class="rakam">9%</span>.
-                  <span>Viewing</span>: <span>Excellent</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-08-02">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">2 August: solar eclipse</h3>
-                <p class="mb-2 text-body-secondary"><span>Eclipse</span>, <span>2 August</span></p>
-                <p class="mb-3" data-aciklama="">
-                  All 81 provinces will see it as a partial eclipse. You need eclipse glasses.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-08-12">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Perseid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 12–13 August</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 110. <span>Moonlight</span>: <span class="rakam">84%</span>.
-                  <span>Viewing</span>: <span>Fair</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-09-28">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Neptune</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>28 September</span></p>
-                <p class="mb-3" data-aciklama="">
-                  At opposition, in Pisces. Not visible to the naked eye; needs a telescope.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-10-18">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Saturn</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>18 October</span></p>
-                <p class="mb-3" data-aciklama="">
-                  At opposition, in Pisces. A small telescope is enough for the rings.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-10-21">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Orionid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 21–22 October</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 20. <span>Moonlight</span>: <span class="rakam">59%</span>.
-                  <span>Viewing</span>: <span>Fair</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-11-17">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Leonid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 17–18 November</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 15. <span>Moonlight</span>: <span class="rakam">82%</span>.
-                  <span>Viewing</span>: <span>Poor</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-11-30">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Uranus</h3>
-                <p class="mb-2 text-body-secondary"><span>Planet</span>, <span>30 November</span></p>
-                <p class="mb-3" data-aciklama="">
-                  At opposition, in Taurus. In binoculars it is a faint, greenish dot.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-12-14">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Geminid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 14–15 December</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 150. <span>Moonlight</span>: <span class="rakam">98%</span>.
-                  <span>Viewing</span>: <span>Poor</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-            <li class="col-lg-4 d-none" data-olay="2027-12-22">
-              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
-                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
-                <h3 class="h4 mb-1">Ursid</h3>
-                <p class="mb-2 text-body-secondary">
-                  <span>Meteor shower</span>, <span>night of 22–23 December</span>
-                </p>
-                <p class="mb-3" data-aciklama="">
-                  <span>Peak per hour</span>: 10. <span>Moonlight</span>: <span class="rakam">23%</span>.
-                  <span>Viewing</span>: <span>Good</span>.
-                </p>
-                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
-                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Add to my calendar
-                </button>
-              </div>
-            </li>
-          </ul>
+            </li></template
+          >
         </div>
       </section>
       <!-- Öne çıkan kartlar -->
@@ -1310,7 +1060,7 @@
             </p>
           </div>
         </div>
-        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© Yıldız Defteri</p>
       </div>
     </footer>
     <!-- Gözlem defteri (offcanvas) -->
@@ -1450,14 +1200,15 @@
     <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
     <script src="../js/yildiz-verisi.js?v=2954b8b5"></script>
     <script src="../js/iller.js?v=1aacfa49"></script>
-    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/gok-hesap.js?v=09199fdf"></script>
     <script src="../js/cisimler.js?v=f5dab2f9"></script>
     <script src="../js/takimyildiz.js?v=cc04fac3"></script>
     <script src="../js/harita.js?v=719cfdab"></script>
     <script src="../js/gece-puani.js?v=8b5e315a"></script>
     <script src="../js/gece-ozet.js?v=ed9ce09e"></script>
-    <script src="../js/takvim-dosyasi.js?v=2f8dc35f"></script>
-    <script src="../js/olaylar.js?v=37d2b3c3"></script>
+    <script src="../js/olay-hesap.js?v=68bfcf70"></script>
+    <script src="../js/takvim-dosyasi.js?v=78f88262"></script>
+    <script src="../js/olaylar.js?v=a3b23300"></script>
     <script src="../js/konum.js?v=a3cda2f2"></script>
     <script src="../js/defter.js?v=a3e34fec"></script>
   </body>

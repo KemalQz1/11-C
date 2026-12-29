@@ -3,9 +3,9 @@
   publish = "."
   command = ""
 
-# 404 sayfası dosyalarını GitHub Pages adresine göre (/11-C/...) çağırır; aynı yol burada da çalışsın.
+# 404 sayfası dosyalarını GitHub Pages adresine göre (/Gokyuzu/...) çağırır; aynı yol burada da çalışsın.
 [[redirects]]
-  from = "/11-C/*"
+  from = "/Gokyuzu/*"
   to = "/:splat"
   status = 200
 

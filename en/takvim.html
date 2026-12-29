@@ -10,31 +10,31 @@
     />
     <meta content="no-referrer" name="referrer" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Calendar 2027 | Yıldız Defteri</title>
+    <title>Sky calendar | Yıldız Defteri</title>
     <meta
-      content="The solar eclipse, meteor showers, Moon phases and planet events of 2027."
+      content="Eclipses, meteor showers, Moon phases and planet events for every year."
       name="description"
     />
-    <meta content="Calendar 2027 | Yıldız Defteri" property="og:title" />
+    <meta content="Sky calendar | Yıldız Defteri" property="og:title" />
     <meta
-      content="The solar eclipse, meteor showers, Moon phases and planet events of 2027."
+      content="Eclipses, meteor showers, Moon phases and planet events for every year."
       property="og:description"
     />
     <meta content="website" property="og:type" />
     <meta content="en_GB" property="og:locale" />
-    <meta content="https://kemalqz1.github.io/11-C/img/en/paylas.jpg" property="og:image" />
+    <meta content="https://kemalqz1.github.io/Gokyuzu/img/en/paylas.jpg" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
     <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
     <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
     <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
     <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
-    <script src="../js/dil/en.js?v=58e5aa01"></script>
+    <script src="../js/dil/en.js?v=8af886f4"></script>
     <script src="../js/tema.js?v=db91c67a"></script>
-    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/takvim.html" />
-    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/takvim.html" />
-    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/takvim.html" />
-    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/takvim.html" />
-    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/takvim.html" />
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/Gokyuzu/takvim.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/Gokyuzu/en/takvim.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/Gokyuzu/ru/takvim.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/Gokyuzu/de/takvim.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/Gokyuzu/es/takvim.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -166,18 +166,15 @@
           width="2400"
         />
         <div class="container position-relative sayfa-basi">
-          <h1 class="display-4 mb-3">What’s in the sky in 2027?</h1>
-          <p class="lead metin mb-0">
-            Dates and times are for Türkiye. The biggest event of the year is on the second day of August,
-            around noon.
-          </p>
+          <h1 class="display-4 mb-3">What’s in the sky?</h1>
+          <p class="lead metin mb-0">Dates and times are for Türkiye, calculated for the year you choose.</p>
           <p class="mt-3 mb-0 d-none" id="geriSayim">
             <strong class="fs-2 rakam" id="kalanGun"></strong> days until the solar eclipse
           </p>
         </div>
       </section>
       <!-- Tutulma -->
-      <section aria-labelledby="tutulmaBaslik" class="pb-5" id="tutulma">
+      <section aria-labelledby="tutulmaBaslik" class="pb-5" data-gun="2027-08-02" id="tutulma">
         <div class="container">
           <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6">
@@ -235,7 +232,13 @@
       <!-- Sekmeli takvim -->
       <section aria-labelledby="yilBaslik" class="py-5 bg-body-tertiary border-top">
         <div class="container">
-          <h2 class="mb-3" id="yilBaslik">All year</h2>
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+            <h2 class="mb-0" id="yilBaslik">All year</h2>
+            <div>
+              <label class="form-label" for="takvimYili">Calendar year</label
+              ><select class="form-select" id="takvimYili"></select>
+            </div>
+          </div>
           <ul class="nav nav-tabs" role="tablist">
             <li class="nav-item" role="presentation">
               <button
@@ -279,6 +282,20 @@
                 Planets
               </button>
             </li>
+            <li class="nav-item" role="presentation">
+              <button
+                aria-controls="tutulmalar"
+                aria-selected="false"
+                class="nav-link"
+                data-bs-target="#tutulmalar"
+                data-bs-toggle="tab"
+                id="tutulmalarSekme"
+                role="tab"
+                type="button"
+              >
+                Eclipses
+              </button>
+            </li>
           </ul>
           <div class="tab-content pt-4">
             <div
@@ -297,7 +314,7 @@
                 role="region"
                 tabindex="0"
               >
-                <table class="table align-middle" data-takvim="">
+                <table class="table align-middle">
                   <thead>
                     <tr>
                       <th scope="col">Shower</th>
@@ -307,71 +324,7 @@
                       <th scope="col">Viewing</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr data-tarih="2027-01-04">
-                      <th scope="row">Quadrantid</th>
-                      <td class="text-nowrap">night of 3–4 January</td>
-                      <td class="rakam">80</td>
-                      <td class="rakam">12%</td>
-                      <td><span class="badge text-bg-warning">Excellent</span></td>
-                    </tr>
-                    <tr data-tarih="2027-04-23">
-                      <th scope="row">Lirid</th>
-                      <td class="text-nowrap">night of 22–23 April</td>
-                      <td class="rakam">18</td>
-                      <td class="rakam">95%</td>
-                      <td><span class="badge text-bg-secondary">Poor</span></td>
-                    </tr>
-                    <tr data-tarih="2027-05-06">
-                      <th scope="row">Eta Aquariid</th>
-                      <td class="text-nowrap">6 May, before dawn</td>
-                      <td class="rakam">50</td>
-                      <td class="rakam">0%</td>
-                      <td><span class="badge text-bg-warning">Excellent</span></td>
-                    </tr>
-                    <tr data-tarih="2027-07-31">
-                      <th scope="row">Southern Delta Aquariid</th>
-                      <td class="text-nowrap">night of 30–31 July</td>
-                      <td class="rakam">25</td>
-                      <td class="rakam">9%</td>
-                      <td><span class="badge text-bg-warning">Excellent</span></td>
-                    </tr>
-                    <tr data-tarih="2027-08-13">
-                      <th scope="row">Perseid</th>
-                      <td class="text-nowrap">night of 12–13 August</td>
-                      <td class="rakam">110</td>
-                      <td class="rakam">84%</td>
-                      <td><span class="badge text-bg-primary">Fair</span></td>
-                    </tr>
-                    <tr data-tarih="2027-10-22">
-                      <th scope="row">Orionid</th>
-                      <td class="text-nowrap">night of 21–22 October</td>
-                      <td class="rakam">20</td>
-                      <td class="rakam">59%</td>
-                      <td><span class="badge text-bg-primary">Fair</span></td>
-                    </tr>
-                    <tr data-tarih="2027-11-18">
-                      <th scope="row">Leonid</th>
-                      <td class="text-nowrap">night of 17–18 November</td>
-                      <td class="rakam">15</td>
-                      <td class="rakam">82%</td>
-                      <td><span class="badge text-bg-secondary">Poor</span></td>
-                    </tr>
-                    <tr data-tarih="2027-12-15">
-                      <th scope="row">Geminid</th>
-                      <td class="text-nowrap">night of 14–15 December</td>
-                      <td class="rakam">150</td>
-                      <td class="rakam">98%</td>
-                      <td><span class="badge text-bg-secondary">Poor</span></td>
-                    </tr>
-                    <tr data-tarih="2027-12-23">
-                      <th scope="row">Ursid</th>
-                      <td class="text-nowrap">night of 22–23 December</td>
-                      <td class="rakam">10</td>
-                      <td class="rakam">23%</td>
-                      <td><span class="badge text-bg-warning">Good</span></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="meteorSatirlari"></tbody>
                 </table>
               </div>
               <p class="small text-body-secondary">
@@ -384,12 +337,7 @@
                 For faint stars and the Milky Way choose nights near new moon. The Moon’s craters stand out
                 best at half moon, not at full moon.
               </p>
-              <div
-                aria-label="New and full moon dates in 2027"
-                class="table-responsive"
-                role="region"
-                tabindex="0"
-              >
+              <div aria-label="New and full moon dates" class="table-responsive" role="region" tabindex="0">
                 <table class="table align-middle">
                   <thead>
                     <tr>
@@ -398,71 +346,10 @@
                       <th scope="col">Full moon</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">January</th>
-                      <td class="rakam">7</td>
-                      <td class="rakam">22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">February</th>
-                      <td class="rakam">6</td>
-                      <td class="rakam">21</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">March</th>
-                      <td class="rakam">8</td>
-                      <td class="rakam">22</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">April</th>
-                      <td class="rakam">7</td>
-                      <td class="rakam">21</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">May</th>
-                      <td class="rakam">6</td>
-                      <td class="rakam">20</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">June</th>
-                      <td class="rakam">4</td>
-                      <td class="rakam">19</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">July</th>
-                      <td class="rakam">4</td>
-                      <td class="rakam">18</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">August</th>
-                      <td class="rakam">2 and 31</td>
-                      <td class="rakam">17</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">September</th>
-                      <td class="rakam">30</td>
-                      <td class="rakam">16</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">October</th>
-                      <td class="rakam">29</td>
-                      <td class="rakam">15</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">November</th>
-                      <td class="rakam">28</td>
-                      <td class="rakam">14</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">December</th>
-                      <td class="rakam">27</td>
-                      <td class="rakam">13</td>
-                    </tr>
-                  </tbody>
+                  <tbody id="aySatirlari"></tbody>
                 </table>
               </div>
-              <p class="small text-body-secondary">New and full moon dates in 2027</p>
+              <p class="small text-body-secondary">New and full moon dates</p>
             </div>
             <div
               aria-labelledby="gezegenSekme"
@@ -477,7 +364,7 @@
                 role="region"
                 tabindex="0"
               >
-                <table class="table align-middle" data-takvim="">
+                <table class="table align-middle">
                   <thead>
                     <tr>
                       <th scope="col">Date</th>
@@ -485,61 +372,42 @@
                       <th scope="col">What happens?</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr data-tarih="2027-01-03">
-                      <th scope="row">3 January</th>
-                      <td>Venus</td>
-                      <td>
-                        At its greatest apparent distance from the Sun in the morning sky. Very bright in the
-                        south-east before sunrise.
-                      </td>
-                    </tr>
-                    <tr data-tarih="2027-02-03">
-                      <th scope="row">3 February</th>
-                      <td>Mercury</td>
-                      <td>
-                        One of its best days in the evening sky. Look at the western horizon after sunset.
-                      </td>
-                    </tr>
-                    <tr data-tarih="2027-02-11">
-                      <th scope="row">11 February</th>
-                      <td>Jupiter</td>
-                      <td>At opposition: in the sky all night and at its brightest this year. In Leo.</td>
-                    </tr>
-                    <tr data-tarih="2027-02-19">
-                      <th scope="row">19 February</th>
-                      <td>Mars</td>
-                      <td>
-                        At opposition and, like Jupiter, in Leo. Its orange colour shows without a telescope.
-                      </td>
-                    </tr>
-                    <tr data-tarih="2027-05-28">
-                      <th scope="row">28 May</th>
-                      <td>Mercury</td>
-                      <td>Again at its greatest apparent distance from the Sun in the evening sky.</td>
-                    </tr>
-                    <tr data-tarih="2027-09-28">
-                      <th scope="row">28 September</th>
-                      <td>Neptune</td>
-                      <td>At opposition, in Pisces. Not visible to the naked eye; needs a telescope.</td>
-                    </tr>
-                    <tr data-tarih="2027-10-18">
-                      <th scope="row">18 October</th>
-                      <td>Saturn</td>
-                      <td>At opposition, in Pisces. A small telescope is enough for the rings.</td>
-                    </tr>
-                    <tr data-tarih="2027-11-30">
-                      <th scope="row">30 November</th>
-                      <td>Uranus</td>
-                      <td>At opposition, in Taurus. In binoculars it is a faint, greenish dot.</td>
-                    </tr>
-                  </tbody>
+                  <tbody id="gezegenSatirlari"></tbody>
                 </table>
               </div>
               <p class="small text-body-secondary">
                 At opposition a planet is exactly opposite the Sun as seen from the Earth. A few weeks before
                 and after are good for viewing too.
               </p>
+            </div>
+            <div
+              aria-labelledby="tutulmalarSekme"
+              class="tab-pane fade"
+              id="tutulmalar"
+              role="tabpanel"
+              tabindex="0"
+            >
+              <div id="tutulmaTablosu">
+                <div
+                  aria-label="Solar and lunar eclipses visible from Türkiye"
+                  class="table-responsive"
+                  role="region"
+                  tabindex="0"
+                >
+                  <table class="table align-middle">
+                    <thead>
+                      <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Eclipse</th>
+                        <th scope="col">What happens?</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tutulmaSatirlari"></tbody>
+                  </table>
+                </div>
+                <p class="small text-body-secondary">Solar and lunar eclipses visible from Türkiye</p>
+              </div>
+              <p class="metin d-none" id="tutulmaYok">No eclipse is visible from Türkiye this year.</p>
             </div>
           </div>
         </div>
@@ -579,7 +447,7 @@
             </p>
           </div>
         </div>
-        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© Yıldız Defteri</p>
       </div>
     </footer>
     <!-- Gözlem defteri (offcanvas) -->
@@ -661,7 +529,10 @@
       </div>
     </div>
     <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
-    <script src="../js/takvim.js?v=140b6558"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/gok-hesap.js?v=09199fdf"></script>
+    <script src="../js/olay-hesap.js?v=68bfcf70"></script>
+    <script src="../js/takvim.js?v=53adb4fa"></script>
     <script src="../js/defter.js?v=a3e34fec"></script>
   </body>
 </html>

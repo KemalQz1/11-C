@@ -10,25 +10,6 @@ const EN_SON_GUN = Number(sistemGunu.max);
 const ISIK_HIZI = 299792.458; // km/sn
 let sistemOynuyor = false;
 
-const TAKIMYILDIZLARI = {
-  Psc: c`Balıklar`,
-  Ari: c`Koç`,
-  Tau: c`Boğa`,
-  Gem: c`İkizler`,
-  Cnc: c`Yengeç`,
-  Leo: c`Aslan`,
-  Vir: c`Başak`,
-  Lib: c`Terazi`,
-  Sco: c`Akrep`,
-  Oph: c`Yılancı`,
-  Sgr: c`Yay`,
-  Cap: c`Oğlak`,
-  Aqr: c`Kova`,
-  Cet: c`Balina`,
-  Ori: c`Avcı`,
-  Sex: c`Altılık`,
-};
-
 /* ---------- Yukarıdan bakılan Güneş Sistemi ---------- */
 function sistemiCiz() {
   const an = new Date(BUGUN.getTime() + sistemGunu.valueAsNumber * GUN_SURESI);
