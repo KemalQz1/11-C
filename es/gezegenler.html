@@ -1,0 +1,1211 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>¿Dónde están ahora los planetas? | Yıldız Defteri</title>
+    <meta
+      content="Dónde están hoy los ocho planetas, y cuándo y hacia dónde verlos esta noche desde tu provincia."
+      name="description"
+    />
+    <meta content="¿Dónde están ahora los planetas? | Yıldız Defteri" property="og:title" />
+    <meta
+      content="Dónde están hoy los ocho planetas, y cuándo y hacia dónde verlos esta noche desde tu provincia."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="es_ES" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/es.js?v=f8ea12b9"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/gezegenler.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/gezegenler.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/gezegenler.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/gezegenler.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/gezegenler.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Ir al contenido</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Menú principal" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Abrir o cerrar el menú"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Esta noche</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Cielo</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="gezegenler.html">Planetas</a>
+              </li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Brújula</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Calendario</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Eclipse</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galería</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Fuentes</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Tema"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Tema</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Día</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Noche</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Luz roja (para observar)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Idioma"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Idioma</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../gezegenler.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      lang="en"
+                      hreflang="en"
+                      data-dil="en"
+                      href="../en/gezegenler.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      lang="ru"
+                      hreflang="ru"
+                      data-dil="ru"
+                      href="../ru/gezegenler.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Otros idiomas…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Mi diario"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Mi diario</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <svg aria-hidden="true" class="position-absolute" height="0" width="0">
+        <defs>
+          <clippath id="g-kes"><circle r="50"></circle></clippath>
+          <radialgradient cx=".36" cy=".32" id="r-Mercury" r=".78">
+            <stop offset="0" stop-color="#d8ccbf"></stop>
+            <stop offset=".45" stop-color="#a9998a"></stop>
+            <stop offset="1" stop-color="#5f564e"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Venus" r=".78">
+            <stop offset="0" stop-color="#fff5da"></stop>
+            <stop offset=".45" stop-color="#e6cf9c"></stop>
+            <stop offset="1" stop-color="#96794a"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Earth" r=".78">
+            <stop offset="0" stop-color="#a6d4f5"></stop>
+            <stop offset=".45" stop-color="#3f7fc4"></stop>
+            <stop offset="1" stop-color="#173a6b"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Mars" r=".78">
+            <stop offset="0" stop-color="#f0a279"></stop>
+            <stop offset=".45" stop-color="#c8623a"></stop>
+            <stop offset="1" stop-color="#6d2c17"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Jupiter" r=".78">
+            <stop offset="0" stop-color="#f6e2c4"></stop>
+            <stop offset=".45" stop-color="#d6ad7f"></stop>
+            <stop offset="1" stop-color="#7c5737"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Saturn" r=".78">
+            <stop offset="0" stop-color="#f8eabf"></stop>
+            <stop offset=".45" stop-color="#dcc184"></stop>
+            <stop offset="1" stop-color="#83683a"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Uranus" r=".78">
+            <stop offset="0" stop-color="#d9f5f4"></stop>
+            <stop offset=".45" stop-color="#97d5d8"></stop>
+            <stop offset="1" stop-color="#447f86"></stop>
+          </radialgradient>
+          <radialgradient cx=".36" cy=".32" id="r-Neptune" r=".78">
+            <stop offset="0" stop-color="#b0c8ff"></stop>
+            <stop offset=".45" stop-color="#5a83e0"></stop>
+            <stop offset="1" stop-color="#22408c"></stop>
+          </radialgradient>
+          <g id="g-Mercury">
+            <circle fill="url(#r-Mercury)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <circle cx="-18" cy="-14" fill="#4d453e" opacity=".35" r="8"></circle>
+              <circle cx="12" cy="-26" fill="#4d453e" opacity=".35" r="5"></circle>
+              <circle cx="22" cy="6" fill="#4d453e" opacity=".35" r="9"></circle>
+              <circle cx="-8" cy="18" fill="#4d453e" opacity=".35" r="6"></circle>
+              <circle cx="-30" cy="10" fill="#4d453e" opacity=".35" r="4"></circle>
+              <circle cx="4" cy="34" fill="#4d453e" opacity=".35" r="5"></circle>
+              <circle cx="2" cy="-4" fill="#4d453e" opacity=".35" r="3"></circle>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+          <g id="g-Venus">
+            <circle fill="url(#r-Venus)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <path
+                d="M-55 -28C-20 -37 15 -19 55 -31"
+                fill="none"
+                opacity=".3"
+                stroke="#fff8e6"
+                stroke-width="7"
+              ></path>
+              <path
+                d="M-55 -8C-20 -17 15 1 55 -11"
+                fill="none"
+                opacity=".3"
+                stroke="#fff8e6"
+                stroke-width="5"
+              ></path>
+              <path
+                d="M-55 12C-20 3 15 21 55 9"
+                fill="none"
+                opacity=".3"
+                stroke="#fff8e6"
+                stroke-width="8"
+              ></path>
+              <path
+                d="M-55 32C-20 23 15 41 55 29"
+                fill="none"
+                opacity=".3"
+                stroke="#fff8e6"
+                stroke-width="5"
+              ></path>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+          <g id="g-Earth">
+            <circle fill="url(#r-Earth)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <path
+                d="M-38-22C-26-38-6-36-4-26S-18-12-16-2-28 8-32-2-44-14-38-22ZM-14 10C-4 6 4 14 0 24S-10 44-14 36-20 14-14 10ZM10-30C24-38 42-24 44-10S34 6 28 2 22 22 16 18 14-2 8-8 2-26 10-30Z"
+                fill="#5fa463"
+              ></path>
+              <path
+                d="M-50-6C-20-14 0 2 50-12M-46 24C-16 16 14 30 48 20"
+                fill="none"
+                opacity=".5"
+                stroke="#fff"
+                stroke-width="5"
+              ></path>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+          <g id="g-Mars">
+            <circle fill="url(#r-Mars)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <ellipse cy="-48" fill="#fff" opacity=".85" rx="17" ry="7"></ellipse>
+              <path
+                d="M-44 4C-26-8-10 8 8 0S36 6 46-4L44 14C24 22 8 10-8 18S-34 16-44 4Z"
+                fill="#6d2c17"
+                opacity=".45"
+              ></path>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+          <g id="g-Jupiter">
+            <circle fill="url(#r-Jupiter)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <rect fill="#a8754c" height="7" opacity=".55" width="104" x="-52" y="-38"></rect>
+              <rect fill="#9b5f38" height="11" opacity=".55" width="104" x="-52" y="-20"></rect>
+              <rect fill="#a3683f" height="12" opacity=".55" width="104" x="-52" y="4"></rect>
+              <rect fill="#b98a5e" height="5" opacity=".55" width="104" x="-52" y="24"></rect>
+              <rect fill="#94684a" height="8" opacity=".55" width="104" x="-52" y="36"></rect>
+              <ellipse cx="17" cy="19" fill="#b9482b" rx="11" ry="6.5"></ellipse>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+          <g id="g-Saturn">
+            <g transform="rotate(-14)">
+              <path
+                d="M-72 0A72 19.4 0 0 1 72 0"
+                fill="none"
+                opacity=".92"
+                stroke="#b99a5f"
+                stroke-width="9"
+              ></path>
+              <path
+                d="M-86 0A86 23.2 0 0 1 86 0"
+                fill="none"
+                opacity=".92"
+                stroke="#e6d09a"
+                stroke-width="12"
+              ></path>
+              <path
+                d="M-102 0A102 27.5 0 0 1 102 0"
+                fill="none"
+                opacity=".92"
+                stroke="#c5a970"
+                stroke-width="8"
+              ></path>
+              <circle fill="url(#r-Saturn)" r="50"></circle>
+              <g clip-path="url(#g-kes)">
+                <rect fill="#a88748" height="6" opacity=".38" width="104" x="-52" y="-32"></rect>
+                <rect fill="#a88748" height="8" opacity=".38" width="104" x="-52" y="-12"></rect>
+                <rect fill="#a88748" height="5" opacity=".38" width="104" x="-52" y="10"></rect>
+                <rect fill="#a88748" height="7" opacity=".38" width="104" x="-52" y="28"></rect>
+                <circle
+                  cx="-22"
+                  cy="-24"
+                  fill="none"
+                  opacity=".34"
+                  r="92"
+                  stroke="#050b16"
+                  stroke-width="40"
+                ></circle>
+              </g>
+              <path
+                d="M-72 0A72 19.4 0 0 0 72 0"
+                fill="none"
+                opacity=".92"
+                stroke="#b99a5f"
+                stroke-width="9"
+              ></path>
+              <path
+                d="M-86 0A86 23.2 0 0 0 86 0"
+                fill="none"
+                opacity=".92"
+                stroke="#e6d09a"
+                stroke-width="12"
+              ></path>
+              <path
+                d="M-102 0A102 27.5 0 0 0 102 0"
+                fill="none"
+                opacity=".92"
+                stroke="#c5a970"
+                stroke-width="8"
+              ></path>
+            </g>
+          </g>
+          <g id="g-Uranus">
+            <circle fill="url(#r-Uranus)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <ellipse cx="-14" cy="-16" fill="#fff" opacity=".18" rx="26" ry="20"></ellipse>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+          <g id="g-Neptune">
+            <circle fill="url(#r-Neptune)" r="50"></circle>
+            <g clip-path="url(#g-kes)">
+              <ellipse cx="-12" cy="8" fill="#16306f" opacity=".55" rx="13" ry="6"></ellipse>
+              <path
+                d="M-30-14C-14-20 2-12 18-18M4 24C14 20 24 24 34 20"
+                fill="none"
+                opacity=".55"
+                stroke="#fff"
+                stroke-width="3"
+              ></path>
+              <circle
+                cx="-22"
+                cy="-24"
+                fill="none"
+                opacity=".34"
+                r="92"
+                stroke="#050b16"
+                stroke-width="40"
+              ></circle>
+            </g>
+          </g>
+        </defs>
+      </svg>
+      <section
+        aria-labelledby="gezBaslik"
+        class="position-relative text-body gece-zemin"
+        data-bs-theme="dark"
+      >
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan manzara-sakin"
+          height="1000"
+          src="../img/manzara-hakkinda.webp"
+          width="2400"
+        />
+        <div class="container position-relative pt-4 pt-lg-5 manzara-pay">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4 mb-3" id="gezBaslik">¿Dónde están ahora los planetas?</h1>
+              <p class="lead metin">
+                Miras el sistema solar desde arriba. La dirección de los planetas es real; la distancia entre
+                órbitas está comprimida para que quepa.
+              </p>
+              <p class="mb-1">Fecha: <strong class="rakam" id="sistemTarih"></strong></p>
+              <label class="visually-hidden" for="sistemGun">Fecha mostrada</label
+              ><input
+                class="form-range mb-3"
+                id="sistemGun"
+                max="730"
+                min="0"
+                step="1"
+                type="range"
+                value="0"
+              />
+              <button aria-pressed="false" class="btn btn-primary btn-lg" id="sistemOynat" type="button">
+                <i aria-hidden="true" class="bi bi-play-fill"></i> <span>Avanzar el tiempo</span>
+              </button>
+            </div>
+            <div class="col-lg-6">
+              <svg
+                aria-label="Posición de los ocho planetas alrededor del Sol en la fecha elegida"
+                class="sistem-cizimi gezegen-resmi d-block mx-auto"
+                id="sistemCizimi"
+                role="img"
+                viewbox="-152 -152 304 304"
+              >
+                <circle class="sistem-yorunge" r="22"></circle>
+                <circle class="sistem-yorunge" r="36"></circle>
+                <circle class="sistem-yorunge" r="50"></circle>
+                <circle class="sistem-yorunge" r="64"></circle>
+                <circle class="sistem-yorunge" r="83"></circle>
+                <circle class="sistem-yorunge" r="103"></circle>
+                <circle class="sistem-yorunge" r="121"></circle>
+                <circle class="sistem-yorunge" r="138"></circle>
+                <circle fill="#ffd257" r="9"></circle>
+                <g data-gezegen="Mercury" data-yorunge="22">
+                  <use href="#g-Mercury" transform="translate(0.0 0.0) scale(0.0680)"></use>
+                  <text y="-6.4">Mercurio</text>
+                </g>
+                <g data-gezegen="Venus" data-yorunge="36">
+                  <use href="#g-Venus" transform="translate(0.0 0.0) scale(0.0920)"></use>
+                  <text y="-7.6">Venus</text>
+                </g>
+                <g data-gezegen="Earth" data-yorunge="50">
+                  <use href="#g-Earth" transform="translate(0.0 0.0) scale(0.0960)"></use>
+                  <text y="-7.8">Tierra</text>
+                </g>
+                <g data-gezegen="Mars" data-yorunge="64">
+                  <use href="#g-Mars" transform="translate(0.0 0.0) scale(0.0780)"></use>
+                  <text y="-6.9">Marte</text>
+                </g>
+                <g data-gezegen="Jupiter" data-yorunge="83">
+                  <use href="#g-Jupiter" transform="translate(0.0 0.0) scale(0.1600)"></use>
+                  <text y="-11.0">Júpiter</text>
+                </g>
+                <g data-gezegen="Saturn" data-yorunge="103">
+                  <use href="#g-Saturn" transform="translate(0.0 0.0) scale(0.1200)"></use>
+                  <text y="-9.0">Saturno</text>
+                </g>
+                <g data-gezegen="Uranus" data-yorunge="121">
+                  <use href="#g-Uranus" transform="translate(0.0 0.0) scale(0.1080)"></use>
+                  <text y="-8.4">Urano</text>
+                </g>
+                <g data-gezegen="Neptune" data-yorunge="138">
+                  <use href="#g-Neptune" transform="translate(0.0 0.0) scale(0.1080)"></use>
+                  <text y="-8.4">Neptuno</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="listeBaslik" class="py-5">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <h2 id="listeBaslik">Planetas en el cielo de <span id="gezegenIlEki">Ankara</span></h2>
+              <p class="metin mb-0">
+                Cinco se ven a simple vista. Para Urano hacen falta prismáticos y para Neptuno, un telescopio.
+              </p>
+            </div>
+            <div>
+              <label class="form-label" for="gezegenSehir">Provincia</label
+              ><select class="form-select form-select-lg dar-secim" id="gezegenSehir">
+                <option value="adana">Adana</option>
+                <option value="adiyaman">Adıyaman</option>
+                <option value="afyonkarahisar">Afyonkarahisar</option>
+                <option value="agri">Ağrı</option>
+                <option value="aksaray">Aksaray</option>
+                <option value="amasya">Amasya</option>
+                <option selected="" value="ankara">Ankara</option>
+                <option value="antalya">Antalya</option>
+                <option value="ardahan">Ardahan</option>
+                <option value="artvin">Artvin</option>
+                <option value="aydin">Aydın</option>
+                <option value="balikesir">Balıkesir</option>
+                <option value="bartin">Bartın</option>
+                <option value="batman">Batman</option>
+                <option value="bayburt">Bayburt</option>
+                <option value="bilecik">Bilecik</option>
+                <option value="bingol">Bingöl</option>
+                <option value="bitlis">Bitlis</option>
+                <option value="bolu">Bolu</option>
+                <option value="burdur">Burdur</option>
+                <option value="bursa">Bursa</option>
+                <option value="canakkale">Çanakkale</option>
+                <option value="cankiri">Çankırı</option>
+                <option value="corum">Çorum</option>
+                <option value="denizli">Denizli</option>
+                <option value="diyarbakir">Diyarbakır</option>
+                <option value="duzce">Düzce</option>
+                <option value="edirne">Edirne</option>
+                <option value="elazig">Elazığ</option>
+                <option value="erzincan">Erzincan</option>
+                <option value="erzurum">Erzurum</option>
+                <option value="eskisehir">Eskişehir</option>
+                <option value="gaziantep">Gaziantep</option>
+                <option value="giresun">Giresun</option>
+                <option value="gumushane">Gümüşhane</option>
+                <option value="hakkari">Hakkâri</option>
+                <option value="hatay">Hatay</option>
+                <option value="igdir">Iğdır</option>
+                <option value="isparta">Isparta</option>
+                <option value="istanbul">İstanbul</option>
+                <option value="izmir">İzmir</option>
+                <option value="kahramanmaras">Kahramanmaraş</option>
+                <option value="karabuk">Karabük</option>
+                <option value="karaman">Karaman</option>
+                <option value="kars">Kars</option>
+                <option value="kastamonu">Kastamonu</option>
+                <option value="kayseri">Kayseri</option>
+                <option value="kilis">Kilis</option>
+                <option value="kirikkale">Kırıkkale</option>
+                <option value="kirklareli">Kırklareli</option>
+                <option value="kirsehir">Kırşehir</option>
+                <option value="kocaeli">Kocaeli</option>
+                <option value="konya">Konya</option>
+                <option value="kutahya">Kütahya</option>
+                <option value="malatya">Malatya</option>
+                <option value="manisa">Manisa</option>
+                <option value="mardin">Mardin</option>
+                <option value="mersin">Mersin</option>
+                <option value="mugla">Muğla</option>
+                <option value="mus">Muş</option>
+                <option value="nevsehir">Nevşehir</option>
+                <option value="nigde">Niğde</option>
+                <option value="ordu">Ordu</option>
+                <option value="osmaniye">Osmaniye</option>
+                <option value="rize">Rize</option>
+                <option value="sakarya">Sakarya</option>
+                <option value="samsun">Samsun</option>
+                <option value="siirt">Siirt</option>
+                <option value="sinop">Sinop</option>
+                <option value="sivas">Sivas</option>
+                <option value="sanliurfa">Şanlıurfa</option>
+                <option value="sirnak">Şırnak</option>
+                <option value="tekirdag">Tekirdağ</option>
+                <option value="tokat">Tokat</option>
+                <option value="trabzon">Trabzon</option>
+                <option value="tunceli">Tunceli</option>
+                <option value="usak">Uşak</option>
+                <option value="van">Van</option>
+                <option value="yalova">Yalova</option>
+                <option value="yozgat">Yozgat</option>
+                <option value="zonguldak">Zonguldak</option>
+              </select>
+            </div>
+          </div>
+          <article
+            class="gezegen-satiri border-bottom py-4 py-lg-5"
+            data-gezegen-satiri="Mercury"
+            id="mercury"
+          >
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Mercurio" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Mercury" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Mercurio</h3>
+                  <span class="badge text-bg-warning">A simple vista, pero bajo</span>
+                </div>
+                <p class="metin">
+                  El planeta más pequeño y más cercano al Sol. Solo se ve justo después del atardecer o justo
+                  antes del amanecer, cerca del horizonte.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=Mercurio">Mostrar en el cielo</a>
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">4.879 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">38 % de la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">88 días</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">59 días</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="gezegen-satiri border-bottom py-4 py-lg-5" data-gezegen-satiri="Venus" id="venus">
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Venus" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Venus" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Venus</h3>
+                  <span class="badge text-bg-warning">A simple vista, muy fácil</span>
+                </div>
+                <p class="metin">
+                  El «lucero del alba» es en realidad Venus. Después de la Luna es lo más brillante de la
+                  noche. Su día dura más que su año.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=Venus">Mostrar en el cielo</a>
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">12.104 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">95 % de la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">225 días</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">243 días</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="gezegen-satiri border-bottom py-4 py-lg-5" id="earth">
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Tierra" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Earth" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Tierra</h3>
+                  <span class="badge text-bg-primary">Bajo tus pies</span>
+                </div>
+                <p class="metin">
+                  El planeta que pisas ahora mismo. El único que conocemos con agua líquida en la superficie.
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">12.756 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">La propia Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">365 días</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">24 horas</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="gezegen-satiri border-bottom py-4 py-lg-5" data-gezegen-satiri="Mars" id="mars">
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Marte" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Mars" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Marte</h3>
+                  <span class="badge text-bg-warning">A simple vista</span>
+                </div>
+                <p class="metin">
+                  Su color naranja viene del óxido de hierro de la superficie. Brilla mucho cuando está cerca
+                  de la Tierra y se apaga al alejarse.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=Marte">Mostrar en el cielo</a>
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">6.792 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">53 % de la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">687 días</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">24,6 horas</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article
+            class="gezegen-satiri border-bottom py-4 py-lg-5"
+            data-gezegen-satiri="Jupiter"
+            id="jupiter"
+          >
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Júpiter" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Jupiter" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Júpiter</h3>
+                  <span class="badge text-bg-warning">A simple vista, muy fácil</span>
+                </div>
+                <p class="metin">
+                  El planeta más grande. Dentro cabrían más de 1300 Tierras. Con unos prismáticos bien quietos
+                  verás sus cuatro lunas grandes como puntos en fila.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=J%C3%BApiter"
+                    >Mostrar en el cielo</a
+                  >
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">142.984 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">11,2 veces la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">11,9 años</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">9,9 horas</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="gezegen-satiri border-bottom py-4 py-lg-5" data-gezegen-satiri="Saturn" id="saturn">
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Saturno" class="gezegen-resmi" role="img" viewbox="-110 -56 220 112">
+                  <use href="#g-Saturn" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Saturno</h3>
+                  <span class="badge text-bg-warning">A simple vista; anillos con telescopio</span>
+                </div>
+                <p class="metin">
+                  Sus anillos son trozos de hielo y roca. A simple vista parece una estrella brillante y
+                  amarillenta.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=Saturno">Mostrar en el cielo</a>
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">120.536 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">9,4 veces la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">29,4 años</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">10,7 horas</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article class="gezegen-satiri border-bottom py-4 py-lg-5" data-gezegen-satiri="Uranus" id="uranus">
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Urano" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Uranus" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Urano</h3>
+                  <span class="badge text-bg-secondary">Con prismáticos</span>
+                </div>
+                <p class="metin">
+                  Gira tumbado de lado. Cada polo tiene 42 años de luz y luego 42 años de oscuridad.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=Urano">Mostrar en el cielo</a>
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">51.118 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">4 veces la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">84 años</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">17,2 horas</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+          <article
+            class="gezegen-satiri border-bottom py-4 py-lg-5"
+            data-gezegen-satiri="Neptune"
+            id="neptune"
+          >
+            <div class="row g-4 align-items-center">
+              <div class="col-5 col-md-3 text-center">
+                <svg aria-label="Dibujo: Neptuno" class="gezegen-resmi" role="img" viewbox="-56 -56 112 112">
+                  <use href="#g-Neptune" transform="translate(0.0 0.0) scale(1.0000)"></use>
+                </svg>
+              </div>
+              <div class="col-md-9">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <h3 class="mb-0">Neptuno</h3>
+                  <span class="badge text-bg-secondary">Con telescopio</span>
+                </div>
+                <p class="metin">
+                  El planeta más lejano del Sol. Se encontró en 1846, después de calcular su posición sobre el
+                  papel.
+                </p>
+                <p class="metin mb-1"><strong>Esta noche:</strong> <span data-alan="gece"></span></p>
+                <p class="metin mb-3">
+                  <span data-alan="simdi"></span>
+                  <a class="d-none" data-alan="git" href="gokyuzu.html?hedef=Neptuno">Mostrar en el cielo</a>
+                </p>
+                <dl class="row row-cols-2 row-cols-lg-3 g-3 mb-0">
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Diámetro</dt>
+                    <dd class="mb-0 fw-bold">49.528 km</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Tamaño</dt>
+                    <dd class="mb-0 fw-bold">3,9 veces la Tierra</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Su año</dt>
+                    <dd class="mb-0 fw-bold">165 años</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Una rotación</dt>
+                    <dd class="mb-0 fw-bold">16,1 horas</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Distancia ahora</dt>
+                    <dd class="mb-0 fw-bold" data-alan="uzaklik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Lo que tarda su luz en llegar</dt>
+                    <dd class="mb-0 fw-bold" data-alan="isik">–</dd>
+                  </div>
+                  <div class="col">
+                    <dt class="fw-normal small text-body-secondary">Constelación en la que está</dt>
+                    <dd class="mb-0 fw-bold" data-alan="takimyildiz">–</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="boyBaslik" class="py-5 text-body gece-zemin" data-bs-theme="dark">
+        <div class="container">
+          <h2 id="boyBaslik">Si los pusiéramos juntos</h2>
+          <p class="metin">Los tamaños están a escala. Las distancias entre los planetas, no.</p>
+          <div
+            aria-label="Comparación del tamaño de los planetas"
+            class="overflow-x-auto"
+            role="region"
+            tabindex="0"
+          >
+            <svg
+              aria-label="Ocho planetas a escala: el mayor es Júpiter y el menor, Mercurio"
+              class="boy-seridi gezegen-resmi w-100"
+              role="img"
+              viewbox="0 0 839 206"
+            >
+              <use href="#g-Mercury" transform="translate(38.0 92.0) scale(0.0512)"></use>
+              <text x="38.0" y="196">Mercurio</text>
+              <use href="#g-Venus" transform="translate(100.0 92.0) scale(0.1270)"></use>
+              <text x="100.0" y="196">Venus</text>
+              <use href="#g-Earth" transform="translate(162.0 92.0) scale(0.1338)"></use>
+              <text x="162.0" y="196">Tierra</text>
+              <use href="#g-Mars" transform="translate(224.0 92.0) scale(0.0713)"></use>
+              <text x="224.0" y="196">Marte</text>
+              <use href="#g-Jupiter" transform="translate(337.0 92.0) scale(1.5000)"></use>
+              <text x="337.0" y="196">Júpiter</text>
+              <use href="#g-Saturn" transform="translate(558.8 92.0) scale(1.2645)"></use>
+              <text x="558.8" y="196">Saturno</text>
+              <use href="#g-Uranus" transform="translate(732.4 92.0) scale(0.5363)"></use>
+              <text x="732.4" y="196">Urano</text>
+              <use href="#g-Neptune" transform="translate(799.2 92.0) scale(0.5196)"></use>
+              <text x="799.2" y="196">Neptuno</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Guía del cielo sin telescopio para las 81 provincias de Turquía. Gratis, sin registro y sin
+              publicidad.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Páginas</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="gece.html">Esta noche</a></li>
+              <li><a href="gokyuzu.html">Cielo</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planetas</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Brújula</a></li>
+              <li><a href="takvim.html">Calendario</a></li>
+              <li><a href="tutulma.html">Eclipse</a></li>
+              <li><a href="galeri.html">Galería</a></li>
+              <li><a href="kaynaklar.html">Fuentes</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Fuentes</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">¿De dónde salen los datos?</a><br />Pronóstico del tiempo:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Mi diario de observación</h2>
+        <button
+          aria-label="Cerrar el diario"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Tu diario está vacío. Busca una constelación esta noche y
+          <a href="index.html#kayit">escribe tu primera entrada</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Entrada borrada.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Deshacer</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Elige un idioma</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar ventana"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../gezegenler.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/gezegenler.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/gezegenler.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/gezegenler.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/gezegenler.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/gezegenler.js?v=ae455803"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

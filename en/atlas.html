@@ -1,0 +1,1581 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Atlas | Yıldız Defteri</title>
+    <meta
+      content="20 constellations and the Pleiades you can see from Türkiye without a telescope, with charts and ways to find them."
+      name="description"
+    />
+    <meta content="Atlas | Yıldız Defteri" property="og:title" />
+    <meta
+      content="20 constellations and the Pleiades you can see from Türkiye without a telescope, with charts and ways to find them."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="en_GB" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/en.js?v=58e5aa01"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/atlas.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/atlas.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/atlas.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/atlas.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/atlas.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Skip to content</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Main menu" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Open or close the menu"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Tonight</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Sky</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="atlas.html">Atlas</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planets</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Compass</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Calendar</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Eclipse</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Sources</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Theme"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Theme</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Day</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Night</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Red light (for stargazing)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Language"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Language</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../atlas.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="en"
+                      hreflang="en"
+                      data-dil="en"
+                      href="../en/atlas.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/atlas.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Other languages…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; My log"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> My log</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1000"
+          src="../img/manzara-atlas.webp"
+          width="2400"
+        />
+        <div class="container position-relative sayfa-basi">
+          <h1 class="display-4 mb-3">20 constellations and the Pleiades, no telescope needed</h1>
+          <p class="lead metin mb-0">
+            20 constellations and one star cluster worth knowing, all visible from Türkiye. Each has a chart,
+            a way to find it and the best time to look.
+          </p>
+        </div>
+      </section>
+      <section aria-label="List of constellations" class="pb-5">
+        <div class="container">
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-lg-4">
+              <label class="form-label" for="atlasArama">Search for a constellation or star</label
+              ><input
+                class="form-control"
+                id="atlasArama"
+                placeholder="Example: Orion, Sirius, Baten Kaitos"
+                type="search"
+              />
+            </div>
+            <div class="col-lg-8">
+              <fieldset>
+                <legend class="fs-6 mb-2">Best season to see it</legend>
+                <div class="d-flex flex-wrap gap-2">
+                  <input
+                    checked=""
+                    class="btn-check"
+                    id="mevsimHepsi"
+                    name="mevsim"
+                    type="radio"
+                    value="hepsi"
+                  /><label class="btn btn-outline-primary" for="mevsimHepsi">All</label
+                  ><input class="btn-check" id="mevsimKis" name="mevsim" type="radio" value="kis" /><label
+                    class="btn btn-outline-primary"
+                    for="mevsimKis"
+                    >Winter</label
+                  ><input
+                    class="btn-check"
+                    id="mevsimIlkbahar"
+                    name="mevsim"
+                    type="radio"
+                    value="ilkbahar"
+                  /><label class="btn btn-outline-primary" for="mevsimIlkbahar">Spring</label
+                  ><input class="btn-check" id="mevsimYaz" name="mevsim" type="radio" value="yaz" /><label
+                    class="btn btn-outline-primary"
+                    for="mevsimYaz"
+                    >Summer</label
+                  ><input
+                    class="btn-check"
+                    id="mevsimSonbahar"
+                    name="mevsim"
+                    type="radio"
+                    value="sonbahar"
+                  /><label class="btn btn-outline-primary" for="mevsimSonbahar">Autumn</label
+                  ><input
+                    class="btn-check"
+                    id="mevsimTumyil"
+                    name="mevsim"
+                    type="radio"
+                    value="tumyil"
+                  /><label class="btn btn-outline-primary" for="mevsimTumyil">All year</label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <p class="text-body-secondary" id="atlasSonuc" role="status">21 results</p>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Orion"
+                data-bilgi="The hazy patch just below the belt is the Orion Nebula. New stars are being born there, and from a dark place you can see it without a telescope."
+                data-bulma="In the south, look for three evenly spaced stars in a line: Orion’s Belt. The orange star above is Betelgeuse, the blue-white one below is Rigel."
+                data-dik="3"
+                data-latince="Orion"
+                data-parlak="Rigel"
+                data-sag="84"
+                data-takimyildiz="orion"
+                data-yildizlar="Rigel, Betelgeuse, Bellatrix"
+                data-zaman="Evenings, December to March"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Orion"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Orion <small class="text-body-secondary fw-normal" lang="la">Orion</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    With its belt of three stars in a row, the easiest shape in the sky to recognise.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Rigel, Betelgeuse, Bellatrix
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Orion</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Taurus"
+                data-bilgi="Most people count six stars in the Pleiades. How many you see tells you about both your eyes and how dark your sky is."
+                data-bulma="Extend Orion’s Belt up and to the right. The first bright orange star is Aldebaran; the tiny cluster a little further on is the Pleiades."
+                data-dik="17"
+                data-latince="Taurus"
+                data-parlak="Aldebaran"
+                data-sag="67"
+                data-takimyildiz="boga"
+                data-yildizlar="Aldebaran, Elnath"
+                data-zaman="Evenings, November to March"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Taurus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Taurus <small class="text-body-secondary fw-normal" lang="la">Taurus</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Its orange eye is Aldebaran, and the Pleiades cluster sits on its back.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Aldebaran, Elnath
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Taurus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Gemini"
+                data-bilgi="The Geminid meteors of mid-December seem to spread from a point near Castor."
+                data-bulma="Extend the line from Rigel to Betelgeuse by about twice its length. The two bright stars side by side are the twins’ heads."
+                data-dik="24"
+                data-latince="Gemini"
+                data-parlak="Pollux"
+                data-sag="109"
+                data-takimyildiz="ikizler"
+                data-yildizlar="Pollux, Castor"
+                data-zaman="Evenings, January to April"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Gemini"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Gemini <small class="text-body-secondary fw-normal" lang="la">Gemini</small>
+                  </h2>
+                  <p class="card-text mb-2">Two stars of almost equal brightness: Castor and Pollux.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Pollux, Castor
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Gemini</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Canis Major"
+                data-bilgi="Sirius is only 8.6 light years away. Near the horizon the atmosphere bends its light, so it twinkles in many colours."
+                data-bulma="Extend Orion’s Belt down and to the left. The very bright white star at the end is Sirius."
+                data-dik="-23"
+                data-latince="Canis Major"
+                data-parlak="Sirius"
+                data-sag="105"
+                data-takimyildiz="buyuk-kopek"
+                data-yildizlar="Sirius, Adhara, Wezen"
+                data-zaman="Evenings, January to March"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Canis Major"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-kopek.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-kopek-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Canis Major <small class="text-body-secondary fw-normal" lang="la">Canis Major</small>
+                  </h2>
+                  <p class="card-text mb-2">Home of Sirius, the brightest star in the night sky.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Sirius, Adhara, Wezen
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Canis Major</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Lepus"
+                data-bilgi="The name Arneb means “hare” in Arabic. In old drawings Orion’s dogs chase this hare."
+                data-bulma="Find Rigel in Orion and look just below it. The two brightest stars, Arneb and Nihal, sit one above the other."
+                data-dik="-19"
+                data-latince="Lepus"
+                data-parlak="Arneb"
+                data-sag="83"
+                data-takimyildiz="tavsan"
+                data-yildizlar="Arneb, Nihal"
+                data-zaman="Evenings, January to March"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Lepus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/tavsan.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/tavsan-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Lepus <small class="text-body-secondary fw-normal" lang="la">Lepus</small>
+                  </h2>
+                  <p class="card-text mb-2">A small constellation hiding at Orion’s feet.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Arneb, Nihal
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Lepus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Auriga"
+                data-bilgi="Capella looks like one star but is really four: two large yellow stars and two small red dwarfs."
+                data-bulma="Look well above Orion, towards the top of the sky. The very bright, yellowish star is Capella."
+                data-dik="41"
+                data-latince="Auriga"
+                data-parlak="Capella"
+                data-sag="83"
+                data-takimyildiz="arabaci"
+                data-yildizlar="Capella, Menkalinan"
+                data-zaman="Evenings, November to April"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Auriga"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/arabaci.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/arabaci-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Auriga <small class="text-body-secondary fw-normal" lang="la">Auriga</small>
+                  </h2>
+                  <p class="card-text mb-2">A large pentagon almost overhead on winter nights.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Capella, Menkalinan
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Auriga</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Pleiades"
+                data-bilgi="The cluster has more than a thousand stars, all born from the same cloud. They are about 440 light years away. A lovely target for binoculars."
+                data-bulma="Go from Orion’s Belt to Aldebaran and keep going. The tight group that looks like a tiny dipper is the Pleiades."
+                data-dik="24.1"
+                data-latince="Pleiades"
+                data-parlak="Alcyone"
+                data-sag="56.9"
+                data-takimyildiz="ulker"
+                data-yildizlar="Alcyone, Atlas, Electra, Maia"
+                data-zaman="Evenings, November to March"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Pleiades"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ulker.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ulker-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Pleiades <small class="text-body-secondary fw-normal" lang="la">Pleiades</small>
+                  </h2>
+                  <p class="card-text mb-2">Not a constellation but a star cluster on the back of Taurus.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alcyone, Atlas, Electra, Maia
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Pleiades</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Leo"
+                data-bilgi="Regulus lies very close to the Sun’s yearly path. That is why the Moon often passes near it."
+                data-bulma="Below the bowl of the Big Dipper, towards the south, look for a backwards question mark. Its dot is Regulus."
+                data-dik="17"
+                data-latince="Leo"
+                data-parlak="Regulus"
+                data-sag="160"
+                data-takimyildiz="aslan"
+                data-yildizlar="Regulus, Denebola, Algieba"
+                data-zaman="Evenings, March to June"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Leo"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/aslan.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/aslan-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Spring</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Leo <small class="text-body-secondary fw-normal" lang="la">Leo</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    With a mane like a backwards question mark, it announces spring.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Regulus, Denebola, Algieba
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Leo</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Boötes"
+                data-bilgi="Arcturus is the brightest star north of the celestial equator, about 37 light years from us."
+                data-bulma="Extend the curve of the Big Dipper’s handle. The first very bright, orange-tinted star you meet is Arcturus."
+                data-dik="28"
+                data-latince="Boötes"
+                data-parlak="Arcturus"
+                data-sag="218"
+                data-takimyildiz="coban"
+                data-yildizlar="Arcturus, Izar"
+                data-zaman="Evenings, April to August"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Boötes"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/coban.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/coban-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Spring</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Boötes <small class="text-body-secondary fw-normal" lang="la">Boötes</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Shaped like a kite. At its tail is Arcturus, the brightest star of spring.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Arcturus, Izar
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Boötes</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Virgo"
+                data-bilgi="In this direction lies the Virgo Cluster, more than a thousand galaxies together. You need a telescope to see it."
+                data-bulma="Follow the curve from the Big Dipper’s handle to Arcturus and carry on. The blue-white star at the end of the arc is Spica."
+                data-dik="-2"
+                data-latince="Virgo"
+                data-parlak="Spica"
+                data-sag="200"
+                data-takimyildiz="basak"
+                data-yildizlar="Spica, Porrima"
+                data-zaman="Evenings, April to July"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Virgo"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/basak.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/basak-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Spring</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Virgo <small class="text-body-secondary fw-normal" lang="la">Virgo</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Wide and faint, but its one bright star, Spica, is easy to find.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Spica, Porrima
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Virgo</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Hydra"
+                data-bilgi="Alphard means “the solitary one” in Arabic. The whole snake takes hours to rise."
+                data-bulma="Look to the lower right of Regulus in Leo. The lone orange star in an empty patch is Alphard."
+                data-dik="-12"
+                data-latince="Hydra"
+                data-parlak="Alphard"
+                data-sag="150"
+                data-takimyildiz="su-yilani"
+                data-yildizlar="Alphard"
+                data-zaman="Evenings, March to May"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Hydra"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/su-yilani.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/su-yilani-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Spring</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Hydra <small class="text-body-secondary fw-normal" lang="la">Hydra</small>
+                  </h2>
+                  <p class="card-text mb-2">The largest of the 88 constellations. Long but faint.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alphard
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Hydra</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="yaz">
+              <article
+                class="card h-100"
+                data-ad="Lyra"
+                data-bilgi="The Earth’s axis slowly changes direction, so in about 12,000 years Vega will be close to the position of the pole star."
+                data-bulma="On a summer night look straight up. The brightest star you see is most likely Vega, one corner of the Summer Triangle."
+                data-dik="36"
+                data-latince="Lyra"
+                data-parlak="Vega"
+                data-sag="284"
+                data-takimyildiz="calgi"
+                data-yildizlar="Vega, Sheliak"
+                data-zaman="Evenings, June to November"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Lyra"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/calgi.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/calgi-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Summer</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Lyra <small class="text-body-secondary fw-normal" lang="la">Lyra</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    A small parallelogram next to Vega, the brightest star of summer.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Vega, Sheliak
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Lyra</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="yaz">
+              <article
+                class="card h-100"
+                data-ad="Cygnus"
+                data-bilgi="Deneb’s light travels for more than a thousand years to reach us. Even so, it is one of the twenty brightest stars in the sky."
+                data-bulma="Find bright Deneb, east of Vega. That is the bird’s tail. Its neck stretches south along the Milky Way."
+                data-dik="41"
+                data-latince="Cygnus"
+                data-parlak="Deneb"
+                data-sag="306"
+                data-takimyildiz="kugu"
+                data-yildizlar="Deneb, Albireo, Sadr"
+                data-zaman="Evenings, July to December"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Cygnus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kugu.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kugu-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Summer</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Cygnus <small class="text-body-secondary fw-normal" lang="la">Cygnus</small>
+                  </h2>
+                  <p class="card-text mb-2">A large cross-shaped bird flying along the Milky Way.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Deneb, Albireo, Sadr
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Cygnus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="yaz">
+              <article
+                class="card h-100"
+                data-ad="Scorpius"
+                data-bilgi="From Türkiye it always stays low. The further south you go, the easier it is to see its tail: Antalya is luckier than Trabzon."
+                data-bulma="In July look at the southern horizon. From reddish Antares follow the stars that curl left and down."
+                data-dik="-31"
+                data-latince="Scorpius"
+                data-parlak="Antares"
+                data-sag="253"
+                data-takimyildiz="akrep"
+                data-yildizlar="Antares, Shaula"
+                data-zaman="Evenings, June to August"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Scorpius"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/akrep.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/akrep-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Summer</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Scorpius <small class="text-body-secondary fw-normal" lang="la">Scorpius</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    With red Antares for a heart and a hooked tail, it really looks like its name.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Antares, Shaula
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Scorpius</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Pegasus"
+                data-bilgi="The upper left corner of the square really belongs to neighbouring Andromeda. The star is called Alpheratz."
+                data-bulma="In October face south and look up. Search for a large, almost empty square with a star at each corner."
+                data-dik="19"
+                data-latince="Pegasus"
+                data-parlak="Enif"
+                data-sag="345"
+                data-takimyildiz="kanatli-at"
+                data-yildizlar="Enif, Scheat, Markab"
+                data-zaman="Evenings, September to January"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Pegasus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kanatli-at.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kanatli-at-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Autumn</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Pegasus <small class="text-body-secondary fw-normal" lang="la">Pegasus</small>
+                  </h2>
+                  <p class="card-text mb-2">The giant square in the middle of the autumn sky.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Enif, Scheat, Markab
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Pegasus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Andromeda"
+                data-bilgi="The galaxy’s light has been travelling for about 2.5 million years. When it set out, Homo sapiens did not exist yet."
+                data-bulma="Start at the upper left corner of the Square of Pegasus, move two bright stars along, then turn upwards. The faint, long smudge is the Andromeda Galaxy."
+                data-dik="36"
+                data-latince="Andromeda"
+                data-parlak="Alpheratz"
+                data-sag="10"
+                data-takimyildiz="andromeda"
+                data-yildizlar="Alpheratz, Mirach, Almach"
+                data-zaman="Evenings, October to February"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Andromeda"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/andromeda.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/andromeda-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Autumn</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Andromeda <small class="text-body-secondary fw-normal" lang="la">Andromeda</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    One of the most distant things you can see without a telescope is here.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alpheratz, Mirach, Almach
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Andromeda</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Perseus"
+                data-bilgi="Algol noticeably fades for a few hours about every 2.9 days, because two stars pass in front of each other."
+                data-bulma="Look between the W of Cassiopeia and the Pleiades in Taurus. The brightest star is Mirfak."
+                data-dik="44"
+                data-latince="Perseus"
+                data-parlak="Mirfak"
+                data-sag="53"
+                data-takimyildiz="kahraman"
+                data-yildizlar="Mirfak, Algol"
+                data-zaman="Evenings, November to March"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Perseus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kahraman.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kahraman-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Autumn</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Perseus <small class="text-body-secondary fw-normal" lang="la">Perseus</small>
+                  </h2>
+                  <p class="card-text mb-2">The constellation the Perseid meteors spread from in August.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Mirfak, Algol
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Perseus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Cetus"
+                data-bilgi="Baten Kaitos means “the whale’s belly” in Arabic. Mira, in the same constellation, brightens about every 11 months and then fades from view."
+                data-bulma="Extend the left side of the Square of Pegasus down to the south. The fairly bright star you meet is Diphda. Baten Kaitos is to its upper left."
+                data-dik="-8"
+                data-latince="Cetus"
+                data-parlak="Diphda"
+                data-sag="25"
+                data-takimyildiz="balina"
+                data-yildizlar="Diphda, Baten Kaitos, Menkar, Mira"
+                data-zaman="Evenings, November to January"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Cetus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/balina.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/balina-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Autumn</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Cetus <small class="text-body-secondary fw-normal" lang="la">Cetus</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Wide and faint. Diphda and Baten Kaitos are in this constellation.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Diphda, Baten Kaitos, Menkar, Mira
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Cetus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="tumyil">
+              <article
+                class="card h-100"
+                data-ad="Ursa Major"
+                data-bilgi="Join Merak and Dubhe on the outer edge of the bowl, extend the line five times and you reach Polaris."
+                data-bulma="Face north. The dipper is overhead in spring and close to the horizon in autumn."
+                data-dik="56"
+                data-latince="Ursa Major"
+                data-parlak="Alioth"
+                data-sag="170"
+                data-takimyildiz="buyuk-ayi"
+                data-yildizlar="Alioth, Dubhe, Merak"
+                data-zaman="All year, best in spring"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Ursa Major"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-ayi.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-ayi-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">All year</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Ursa Major <small class="text-body-secondary fw-normal" lang="la">Ursa Major</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Its seven bright stars form the Big Dipper of the northern sky.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alioth, Dubhe, Merak
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Ursa Major</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="tumyil">
+              <article
+                class="card h-100"
+                data-ad="Ursa Minor"
+                data-bilgi="The height of Polaris above the horizon is almost equal to your latitude: about 40 degrees in Ankara."
+                data-bulma="Extend the Merak–Dubhe line five times. When you have found Polaris you are facing north."
+                data-dik="78"
+                data-latince="Ursa Minor"
+                data-parlak="Polaris"
+                data-sag="235"
+                data-takimyildiz="kucuk-ayi"
+                data-yildizlar="Polaris, Kochab"
+                data-zaman="All year"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Ursa Minor"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kucuk-ayi.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kucuk-ayi-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">All year</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Ursa Minor <small class="text-body-secondary fw-normal" lang="la">Ursa Minor</small>
+                  </h2>
+                  <p class="card-text mb-2">At the tip of its tail is Polaris, which stays put all night.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Polaris, Kochab
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Ursa Minor</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="tumyil">
+              <article
+                class="card h-100"
+                data-ad="Cassiopeia"
+                data-bilgi="When the Big Dipper sinks to the horizon, Cassiopeia climbs overhead. When one is low, you can find north with the other."
+                data-bulma="Cross from the Big Dipper to the other side of Polaris. The zigzag of five stars is Cassiopeia."
+                data-dik="60"
+                data-latince="Cassiopeia"
+                data-parlak="Schedar"
+                data-sag="15"
+                data-takimyildiz="kralice"
+                data-yildizlar="Schedar, Caph"
+                data-zaman="All year, best in autumn"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Star chart of Cassiopeia"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kralice.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kralice-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">All year</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible this evening</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Cassiopeia <small class="text-body-secondary fw-normal" lang="la">Cassiopeia</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Five stars in the shape of a W or an M, depending on the season.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Schedar, Caph
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    See details<span class="visually-hidden">: Cassiopeia</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="alert alert-info d-none" id="atlasBos">
+            Nothing matches this search. Try the star’s name in Latin letters.
+            <button class="btn btn-sm btn-primary ms-2" id="atlasTemizle" type="button">Clear filters</button>
+          </div>
+          <nav aria-label="Atlas pages" class="mt-4">
+            <ul class="pagination justify-content-center" id="atlasSayfalar"></ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              A telescope-free guide to the sky for all 81 provinces of Türkiye. Free, no sign-up, no ads.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Pages</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="gece.html">Tonight</a></li>
+              <li><a href="gokyuzu.html">Sky</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planets</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Compass</a></li>
+              <li><a href="takvim.html">Calendar</a></li>
+              <li><a href="tutulma.html">Eclipse</a></li>
+              <li><a href="galeri.html">Gallery</a></li>
+              <li><a href="kaynaklar.html">Sources</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Sources</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Where does the data come from?</a><br />Weather forecast:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">My observing log</h2>
+        <button
+          aria-label="Close the log"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Your log is empty. Find a constellation tonight, then
+          <a href="index.html#kayit">write your first entry</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Entry deleted.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Undo</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Choose a language</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close window"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../atlas.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/atlas.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/atlas.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/atlas.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/atlas.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Takımyıldız ayrıntı penceresi: içeriği js/takimyildiz.js doldurur -->
+    <div
+      aria-hidden="true"
+      aria-labelledby="takimyildizBaslik"
+      class="modal fade"
+      id="takimyildizModal"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="takimyildizBaslik">
+              <span data-alan="ad">Constellation</span>
+              <small class="text-body-secondary fw-normal" data-alan="latince" lang="la"></small>
+            </h2>
+            <button
+              aria-label="Close window"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Chart of Orion with the names of its main stars"
+                    class="gorsel-kirp"
+                    height="750"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <h3 class="h5">How do I find it?</h3>
+                <p data-alan="bulma"></p>
+                <h3 class="h5">Did you know?</h3>
+                <p data-alan="bilgi"></p>
+                <dl class="mb-0">
+                  <dt>Brightest star</dt>
+                  <dd data-alan="parlak"></dd>
+                  <dt>Best time to see it</dt>
+                  <dd class="mb-0" data-alan="zaman"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-bs-dismiss="modal" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/takimyildiz.js?v=8b74fc74"></script>
+    <script src="../js/atlas.js?v=33cc42d8"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

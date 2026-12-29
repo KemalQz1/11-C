@@ -9,11 +9,7 @@ const HAVA_OMRU = 60 * DAKIKA;
 const GECE_SAATI = 12; // 18.00'den 06.00'ya
 
 const kisitla = (deger, en_az = 0, en_cok = 1) => Math.min(en_cok, Math.max(en_az, deger));
-const puanYaz = (puan) => puan.toFixed(1).replace(".", ",");
-const saatYaz = (tarih) =>
-  tarih
-    .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
-    .replace(":", ".");
+const puanYaz = (puan) => sayiMetni(puan, 1);
 
 /** Sunucudan gelen her sayı denetlenir; beklenmeyen bir şey varsa o değer yok sayılır. */
 function sayiListesi(liste, enAz, enCok) {
@@ -41,7 +37,7 @@ async function havaGetir(anahtar, sorgu) {
     credentials: "omit",
     signal: AbortSignal.timeout?.(10000),
   });
-  if (!yanit.ok) throw new Error(`Hava tahmini alınamadı: ${yanit.status}`);
+  if (!yanit.ok) throw new Error(`Hava yaniti: ${yanit.status}`);
   const veri = await yanit.json();
   try {
     const taze = Object.entries(kayitlar).filter(([, kayit]) => simdi - kayit?.an < HAVA_OMRU);
@@ -78,7 +74,7 @@ async function ilinHavasi(sehir, kod) {
     timeformat: "unixtime",
   });
   const tablo = havaTablosu(veri);
-  if (tablo.size === 0) throw new Error("Hava tahmini boş geldi");
+  if (tablo.size === 0) throw new Error("Hava yaniti bos");
   return tablo;
 }
 
@@ -127,22 +123,22 @@ function geceyiPuanla(sehir, geceBasi, hava) {
 const puanBasamagi = (puan) => Math.min(4, Math.floor(puan / 2));
 
 function karar(puan) {
-  if (puan >= 7.5) return "Kesinlikle çık";
-  if (puan >= 5.5) return "Çıkmaya değer";
-  if (puan >= 3) return "Bulut aralarını kolla";
-  return "Bu gece evde kal";
+  if (puan >= 7.5) return c`Kesinlikle çık`;
+  if (puan >= 5.5) return c`Çıkmaya değer`;
+  if (puan >= 3) return c`Bulut aralarını kolla`;
+  return c`Bu gece evde kal`;
 }
 
 /** Kararın nedenini tek cümleyle anlatır. */
 function neden({ enIyi, puan }) {
-  if (!enIyi) return "Bu gece bitmek üzere. Yarın gecenin puanına bak.";
+  if (!enIyi) return c`Bu gece bitmek üzere. Yarın gecenin puanına bak.`;
   const ayVar = enIyi.ayYuksekligi > 0 && enIyi.ayOrani > 0.4;
   if (enIyi.bulut === undefined) {
-    return ayVar ? "Ay parlak, sönük yıldızlar zor seçilir." : "Ay ışığı az, gök karanlık olacak.";
+    return ayVar ? c`Ay parlak, sönük yıldızlar zor seçilir.` : c`Ay ışığı az, gök karanlık olacak.`;
   }
-  const bulut = `bulut %${Math.round(enIyi.bulut)}`;
-  if (enIyi.yagis > 50) return `Yağış bekleniyor, ${bulut}.`;
-  if (puan < 3) return `Gök büyük ölçüde kapalı: ${bulut}.`;
-  if (ayVar) return `Gökte ${bulut}, ama Ay parlak. Gezegenlere ve parlak yıldızlara bak.`;
-  return `Gökte ${bulut} ve Ay ışığı az. Sönük yıldızlar için de uygun.`;
+  const bulut = c`bulut %${Math.round(enIyi.bulut)}`;
+  if (enIyi.yagis > 50) return c`Yağış bekleniyor, ${bulut}.`;
+  if (puan < 3) return c`Gök büyük ölçüde kapalı: ${bulut}.`;
+  if (ayVar) return c`Gökte ${bulut}, ama Ay parlak. Gezegenlere ve parlak yıldızlara bak.`;
+  return c`Gökte ${bulut} ve Ay ışığı az. Sönük yıldızlar için de uygun.`;
 }

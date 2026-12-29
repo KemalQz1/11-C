@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-bs-theme="light">
+<html lang="tr" data-bs-theme="light" data-cevrildi="evet">
   <head>
     <meta charset="utf-8" />
     <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya yalnızca hava tahmini için bağlanılır -->
@@ -26,8 +26,13 @@
     <link rel="icon" href="img/simge.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/bootstrap.min.css?v=06395d93" />
     <link rel="stylesheet" href="css/bootstrap-icons.min.css?v=af946c71" />
-    <link rel="stylesheet" href="css/stil.css?v=31b16520" />
-    <script src="js/tema.js?v=70bcec8c"></script>
+    <link rel="stylesheet" href="css/stil.css?v=e7b5ca4d" />
+    <script src="js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/gece.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/gece.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/gece.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/gece.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/gece.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -74,8 +79,9 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Tema"
                 >
-                  <i class="bi bi-circle-half" aria-hidden="true"></i> Tema
+                  <i class="bi bi-circle-half" aria-hidden="true"></i> <span class="dar-ekranda">Tema</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-xl-end">
                   <li><button class="dropdown-item" type="button" data-tema-sec="gunduz">Gündüz</button></li>
@@ -87,14 +93,61 @@
                   </li>
                 </ul>
               </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Dil"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Dil</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="tr"
+                      hreflang="tr"
+                      data-dil="tr"
+                      href="gece.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="en/gece.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="ru/gece.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Diğer diller…
+                    </button>
+                  </li>
+                </ul>
+              </div>
               <button
                 class="btn btn-primary"
                 type="button"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#defterMenu"
                 aria-controls="defterMenu"
+                aria-label="Defterim"
               >
-                <i class="bi bi-journal-text" aria-hidden="true"></i> Defterim
+                <i class="bi bi-journal-text" aria-hidden="true"></i>
+                <span class="dar-ekranda">Defterim</span>
                 <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
               </button>
             </div>
@@ -561,14 +614,64 @@
         </div>
       </div>
     </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Dil seç</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Pencereyi kapat"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr class="table-active">
+                  <th scope="row"><a lang="tr" hreflang="tr" data-dil="tr" href="gece.html">Türkçe</a></th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="en/gece.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="ru/gece.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="de/gece.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="es/gece.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="js/bootstrap.bundle.min.js?v=ba6170d4"></script>
     <script src="js/astronomy.browser.min.js?v=f41139a8"></script>
-    <script src="js/iller.js?v=53082523"></script>
-    <script src="js/gok-hesap.js?v=b6de6b15"></script>
-    <script src="js/cisimler.js?v=f41402af"></script>
-    <script src="js/gece-puani.js?v=90631be7"></script>
-    <script src="js/gece.js?v=b22d4430"></script>
-    <script src="js/defter.js?v=9d7f7a7a"></script>
+    <script src="js/iller.js?v=1aacfa49"></script>
+    <script src="js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="js/cisimler.js?v=f5dab2f9"></script>
+    <script src="js/gece-puani.js?v=8b5e315a"></script>
+    <script src="js/gece.js?v=2e514751"></script>
+    <script src="js/konum.js?v=a3cda2f2"></script>
+    <script src="js/defter.js?v=a3e34fec"></script>
   </body>
 </html>

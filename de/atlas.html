@@ -1,0 +1,1583 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Atlas | Yıldız Defteri</title>
+    <meta
+      content="20 Sternbilder und die Plejaden, aus der Türkei ohne Teleskop zu sehen, mit Karten und Suchhilfen."
+      name="description"
+    />
+    <meta content="Atlas | Yıldız Defteri" property="og:title" />
+    <meta
+      content="20 Sternbilder und die Plejaden, aus der Türkei ohne Teleskop zu sehen, mit Karten und Suchhilfen."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="de_DE" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/de.js?v=9132a30e"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/atlas.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/atlas.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/atlas.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/atlas.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/atlas.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Zum Inhalt springen</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Hauptmenü" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Menü öffnen oder schließen"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Start</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Heute Nacht</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Himmel</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="atlas.html">Atlas</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planeten</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Kompass</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Kalender</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Finsternis</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galerie</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Quellen</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Design"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Design</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Tag</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Nacht</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Rotlicht (zum Beobachten)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Sprache"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Sprache</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../atlas.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/atlas.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/atlas.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Weitere Sprachen…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Logbuch"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Logbuch</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1000"
+          src="../img/manzara-atlas.webp"
+          width="2400"
+        />
+        <div class="container position-relative sayfa-basi">
+          <h1 class="display-4 mb-3">20 Sternbilder und die Plejaden, ohne Teleskop</h1>
+          <p class="lead metin mb-0">
+            20 Sternbilder und ein Sternhaufen, die sich lohnen, alle aus der Türkei sichtbar. Jeweils mit
+            Karte, Suchhilfe und bester Zeit.
+          </p>
+        </div>
+      </section>
+      <section aria-label="Liste der Sternbilder" class="pb-5">
+        <div class="container">
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-lg-4">
+              <label class="form-label" for="atlasArama">Sternbild oder Stern suchen</label
+              ><input
+                class="form-control"
+                id="atlasArama"
+                placeholder="Beispiel: Orion, Sirius, Baten Kaitos"
+                type="search"
+              />
+            </div>
+            <div class="col-lg-8">
+              <fieldset>
+                <legend class="fs-6 mb-2">Beste Jahreszeit</legend>
+                <div class="d-flex flex-wrap gap-2">
+                  <input
+                    checked=""
+                    class="btn-check"
+                    id="mevsimHepsi"
+                    name="mevsim"
+                    type="radio"
+                    value="hepsi"
+                  /><label class="btn btn-outline-primary" for="mevsimHepsi">Alle</label
+                  ><input class="btn-check" id="mevsimKis" name="mevsim" type="radio" value="kis" /><label
+                    class="btn btn-outline-primary"
+                    for="mevsimKis"
+                    >Winter</label
+                  ><input
+                    class="btn-check"
+                    id="mevsimIlkbahar"
+                    name="mevsim"
+                    type="radio"
+                    value="ilkbahar"
+                  /><label class="btn btn-outline-primary" for="mevsimIlkbahar">Frühling</label
+                  ><input class="btn-check" id="mevsimYaz" name="mevsim" type="radio" value="yaz" /><label
+                    class="btn btn-outline-primary"
+                    for="mevsimYaz"
+                    >Sommer</label
+                  ><input
+                    class="btn-check"
+                    id="mevsimSonbahar"
+                    name="mevsim"
+                    type="radio"
+                    value="sonbahar"
+                  /><label class="btn btn-outline-primary" for="mevsimSonbahar">Herbst</label
+                  ><input
+                    class="btn-check"
+                    id="mevsimTumyil"
+                    name="mevsim"
+                    type="radio"
+                    value="tumyil"
+                  /><label class="btn btn-outline-primary" for="mevsimTumyil">Ganzjährig</label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <p class="text-body-secondary" id="atlasSonuc" role="status">21 Ergebnisse</p>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Orion"
+                data-bilgi="Der neblige Fleck unter dem Gürtel ist der Orionnebel. Dort entstehen neue Sterne, und an einem dunklen Ort sieht man ihn ohne Teleskop."
+                data-bulma="Suche im Süden drei Sterne in gleichem Abstand in einer Reihe: den Gürtel des Orion. Der orange Stern darüber ist Beteigeuze, der blauweiße darunter Rigel."
+                data-dik="3"
+                data-latince="Orion"
+                data-parlak="Rigel"
+                data-sag="84"
+                data-takimyildiz="orion"
+                data-yildizlar="Rigel, Betelgeuse, Bellatrix"
+                data-zaman="Abends, Dezember bis März"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Orion"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Orion <small class="text-body-secondary fw-normal" lang="la">Orion</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Mit dem Gürtel aus drei Sternen das am leichtesten erkennbare Bild am Himmel.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Rigel, Betelgeuse, Bellatrix
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Orion</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Stier"
+                data-bilgi="Die meisten Menschen zählen sechs Sterne in den Plejaden. Wie viele du siehst, verrät etwas über deine Augen und die Dunkelheit des Himmels."
+                data-bulma="Verlängere den Gürtel des Orion nach rechts oben. Der erste helle orange Stern ist Aldebaran, etwas weiter folgt der winzige Haufen der Plejaden."
+                data-dik="17"
+                data-latince="Taurus"
+                data-parlak="Aldebaran"
+                data-sag="67"
+                data-takimyildiz="boga"
+                data-yildizlar="Aldebaran, Elnath"
+                data-zaman="Abends, November bis März"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Stier"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Stier <small class="text-body-secondary fw-normal" lang="la">Taurus</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Sein oranges Auge ist Aldebaran, auf seinem Rücken sitzen die Plejaden.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Aldebaran, Elnath
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Stier</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Zwillinge"
+                data-bilgi="Die Geminiden Mitte Dezember scheinen von einem Punkt nahe Castor auszugehen."
+                data-bulma="Verlängere die Linie von Rigel zu Beteigeuze etwa um das Doppelte. Die zwei hellen Sterne nebeneinander sind die Köpfe der Zwillinge."
+                data-dik="24"
+                data-latince="Gemini"
+                data-parlak="Pollux"
+                data-sag="109"
+                data-takimyildiz="ikizler"
+                data-yildizlar="Pollux, Castor"
+                data-zaman="Abends, Januar bis April"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Zwillinge"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Zwillinge <small class="text-body-secondary fw-normal" lang="la">Gemini</small>
+                  </h2>
+                  <p class="card-text mb-2">Zwei fast gleich helle Sterne: Castor und Pollux.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Pollux, Castor
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Zwillinge</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Großer Hund"
+                data-bilgi="Sirius ist nur 8,6 Lichtjahre entfernt. Nahe am Horizont bricht die Luft sein Licht, deshalb funkelt er in vielen Farben."
+                data-bulma="Verlängere den Gürtel des Orion nach links unten. Der sehr helle weiße Stern am Ende ist Sirius."
+                data-dik="-23"
+                data-latince="Canis Major"
+                data-parlak="Sirius"
+                data-sag="105"
+                data-takimyildiz="buyuk-kopek"
+                data-yildizlar="Sirius, Adhara, Wezen"
+                data-zaman="Abends, Januar bis März"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Großer Hund"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-kopek.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-kopek-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Großer Hund <small class="text-body-secondary fw-normal" lang="la">Canis Major</small>
+                  </h2>
+                  <p class="card-text mb-2">Hier steht Sirius, der hellste Stern am Nachthimmel.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Sirius, Adhara, Wezen
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Großer Hund</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Hase"
+                data-bilgi="Arneb heißt auf Arabisch „Hase“. Auf alten Zeichnungen jagen Orions Hunde diesen Hasen."
+                data-bulma="Finde Rigel im Orion und schau direkt darunter. Die zwei hellsten Sterne, Arneb und Nihal, stehen übereinander."
+                data-dik="-19"
+                data-latince="Lepus"
+                data-parlak="Arneb"
+                data-sag="83"
+                data-takimyildiz="tavsan"
+                data-yildizlar="Arneb, Nihal"
+                data-zaman="Abends, Januar bis März"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Hase"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/tavsan.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/tavsan-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Hase <small class="text-body-secondary fw-normal" lang="la">Lepus</small>
+                  </h2>
+                  <p class="card-text mb-2">Ein kleines Sternbild, das sich zu Füßen des Orion versteckt.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Arneb, Nihal
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Hase</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Fuhrmann"
+                data-bilgi="Capella wirkt wie ein Stern, besteht aber aus vier: zwei großen gelben Sternen und zwei kleinen roten Zwergen."
+                data-bulma="Schau weit über den Orion, Richtung Zenit. Der sehr helle, gelbliche Stern ist Capella."
+                data-dik="41"
+                data-latince="Auriga"
+                data-parlak="Capella"
+                data-sag="83"
+                data-takimyildiz="arabaci"
+                data-yildizlar="Capella, Menkalinan"
+                data-zaman="Abends, November bis April"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Fuhrmann"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/arabaci.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/arabaci-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Fuhrmann <small class="text-body-secondary fw-normal" lang="la">Auriga</small>
+                  </h2>
+                  <p class="card-text mb-2">Ein großes Fünfeck, in Winternächten fast genau über dir.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Capella, Menkalinan
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Fuhrmann</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="kis">
+              <article
+                class="card h-100"
+                data-ad="Plejaden"
+                data-bilgi="Der Haufen hat über tausend Sterne, alle aus derselben Wolke entstanden. Sie sind etwa 440 Lichtjahre entfernt. Ein schönes Ziel fürs Fernglas."
+                data-bulma="Geh vom Gürtel des Orion zu Aldebaran und weiter. Die enge Gruppe, die einem winzigen Wagen gleicht, sind die Plejaden."
+                data-dik="24.1"
+                data-latince="Pleiades"
+                data-parlak="Alcyone"
+                data-sag="56.9"
+                data-takimyildiz="ulker"
+                data-yildizlar="Alcyone, Atlas, Electra, Maia"
+                data-zaman="Abends, November bis März"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Plejaden"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ulker.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ulker-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Winter</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Plejaden <small class="text-body-secondary fw-normal" lang="la">Pleiades</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Kein Sternbild, sondern ein Sternhaufen auf dem Rücken des Stiers.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alcyone, Atlas, Electra, Maia
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Plejaden</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Löwe"
+                data-bilgi="Regulus liegt sehr nah an der Jahresbahn der Sonne. Deshalb zieht der Mond oft an ihm vorbei."
+                data-bulma="Suche unter dem Kasten des Großen Wagens, Richtung Süden, ein gespiegeltes Fragezeichen. Sein Punkt ist Regulus."
+                data-dik="17"
+                data-latince="Leo"
+                data-parlak="Regulus"
+                data-sag="160"
+                data-takimyildiz="aslan"
+                data-yildizlar="Regulus, Denebola, Algieba"
+                data-zaman="Abends, März bis Juni"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Löwe"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/aslan.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/aslan-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Frühling</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Löwe <small class="text-body-secondary fw-normal" lang="la">Leo</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Mit einer Mähne wie ein gespiegeltes Fragezeichen kündigt er den Frühling an.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Regulus, Denebola, Algieba
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Löwe</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Bärenhüter"
+                data-bilgi="Arktur ist der hellste Stern nördlich des Himmelsäquators, etwa 37 Lichtjahre entfernt."
+                data-bulma="Verlängere den Bogen der Wagendeichsel. Der erste sehr helle, orange Stern ist Arktur."
+                data-dik="28"
+                data-latince="Boötes"
+                data-parlak="Arcturus"
+                data-sag="218"
+                data-takimyildiz="coban"
+                data-yildizlar="Arcturus, Izar"
+                data-zaman="Abends, April bis August"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Bärenhüter"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/coban.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/coban-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Frühling</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Bärenhüter <small class="text-body-secondary fw-normal" lang="la">Boötes</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Geformt wie ein Drachen. Am Schwanz steht Arktur, der hellste Stern des Frühlings.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Arcturus, Izar
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Bärenhüter</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Jungfrau"
+                data-bilgi="In dieser Richtung liegt der Virgohaufen mit über tausend Galaxien. Um ihn zu sehen, braucht man ein Teleskop."
+                data-bulma="Folge dem Bogen von der Wagendeichsel über Arktur hinaus. Der blauweiße Stern am Ende ist Spica."
+                data-dik="-2"
+                data-latince="Virgo"
+                data-parlak="Spica"
+                data-sag="200"
+                data-takimyildiz="basak"
+                data-yildizlar="Spica, Porrima"
+                data-zaman="Abends, April bis Juli"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Jungfrau"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/basak.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/basak-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Frühling</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Jungfrau <small class="text-body-secondary fw-normal" lang="la">Virgo</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Groß und schwach, aber ihr einziger heller Stern Spica ist leicht zu finden.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Spica, Porrima
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Jungfrau</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="ilkbahar">
+              <article
+                class="card h-100"
+                data-ad="Wasserschlange"
+                data-bilgi="Alphard heißt auf Arabisch „der Einsame“. Bis die ganze Schlange aufgegangen ist, vergehen Stunden."
+                data-bulma="Schau rechts unter Regulus im Löwen. Der einsame orange Stern in leerer Umgebung ist Alphard."
+                data-dik="-12"
+                data-latince="Hydra"
+                data-parlak="Alphard"
+                data-sag="150"
+                data-takimyildiz="su-yilani"
+                data-yildizlar="Alphard"
+                data-zaman="Abends, März bis Mai"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Wasserschlange"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/su-yilani.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/su-yilani-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Frühling</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Wasserschlange <small class="text-body-secondary fw-normal" lang="la">Hydra</small>
+                  </h2>
+                  <p class="card-text mb-2">Das größte der 88 Sternbilder. Lang, aber schwach.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alphard
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Wasserschlange</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="yaz">
+              <article
+                class="card h-100"
+                data-ad="Leier"
+                data-bilgi="Die Erdachse ändert langsam ihre Richtung. In etwa 12.000 Jahren steht Wega deshalb nahe am Platz des Polarsterns."
+                data-bulma="Schau in einer Sommernacht genau nach oben. Der hellste Stern ist sehr wahrscheinlich Wega, eine Ecke des Sommerdreiecks."
+                data-dik="36"
+                data-latince="Lyra"
+                data-parlak="Vega"
+                data-sag="284"
+                data-takimyildiz="calgi"
+                data-yildizlar="Vega, Sheliak"
+                data-zaman="Abends, Juni bis November"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Leier"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/calgi.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/calgi-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Sommer</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Leier <small class="text-body-secondary fw-normal" lang="la">Lyra</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Ein kleines Parallelogramm neben Wega, dem hellsten Stern des Sommers.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Vega, Sheliak
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Leier</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="yaz">
+              <article
+                class="card h-100"
+                data-ad="Schwan"
+                data-bilgi="Denebs Licht braucht über tausend Jahre zu uns. Trotzdem gehört er zu den zwanzig hellsten Sternen am Himmel."
+                data-bulma="Finde den hellen Deneb östlich von Wega. Das ist der Schwanz des Vogels. Der Hals zieht sich entlang der Milchstraße nach Süden."
+                data-dik="41"
+                data-latince="Cygnus"
+                data-parlak="Deneb"
+                data-sag="306"
+                data-takimyildiz="kugu"
+                data-yildizlar="Deneb, Albireo, Sadr"
+                data-zaman="Abends, Juli bis Dezember"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Schwan"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kugu.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kugu-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Sommer</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Schwan <small class="text-body-secondary fw-normal" lang="la">Cygnus</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Ein großer kreuzförmiger Vogel, der die Milchstraße entlangfliegt.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Deneb, Albireo, Sadr
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Schwan</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="yaz">
+              <article
+                class="card h-100"
+                data-ad="Skorpion"
+                data-bilgi="In der Türkei steht er immer tief. Je weiter südlich, desto besser sieht man den Schwanz: Antalya hat es besser als Trabzon."
+                data-bulma="Schau im Juli zum Südhorizont. Folge vom rötlichen Antares den Sternen, die sich nach links unten krümmen."
+                data-dik="-31"
+                data-latince="Scorpius"
+                data-parlak="Antares"
+                data-sag="253"
+                data-takimyildiz="akrep"
+                data-yildizlar="Antares, Shaula"
+                data-zaman="Abends, Juni bis August"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Skorpion"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/akrep.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/akrep-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Sommer</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Skorpion <small class="text-body-secondary fw-normal" lang="la">Scorpius</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Mit dem roten Antares als Herz und dem Hakenschwanz sieht er wirklich wie ein Skorpion
+                    aus.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Antares, Shaula
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Skorpion</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Pegasus"
+                data-bilgi="Die linke obere Ecke gehört eigentlich zur Nachbarin Andromeda. Der Stern heißt Alpheratz."
+                data-bulma="Blicke im Oktober nach Süden und nach oben. Suche ein großes, fast leeres Quadrat mit einem Stern an jeder Ecke."
+                data-dik="19"
+                data-latince="Pegasus"
+                data-parlak="Enif"
+                data-sag="345"
+                data-takimyildiz="kanatli-at"
+                data-yildizlar="Enif, Scheat, Markab"
+                data-zaman="Abends, September bis Januar"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Pegasus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kanatli-at.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kanatli-at-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Herbst</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Pegasus <small class="text-body-secondary fw-normal" lang="la">Pegasus</small>
+                  </h2>
+                  <p class="card-text mb-2">Das riesige Quadrat mitten am Herbsthimmel.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Enif, Scheat, Markab
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Pegasus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Andromeda"
+                data-bilgi="Das Licht der Galaxie ist seit etwa 2,5 Millionen Jahren unterwegs. Als es aufbrach, gab es den Homo sapiens noch nicht."
+                data-bulma="Beginne an der linken oberen Ecke des Pegasusquadrats, geh zwei helle Sterne weiter und dann nach oben. Der schwache, längliche Fleck ist die Andromedagalaxie."
+                data-dik="36"
+                data-latince="Andromeda"
+                data-parlak="Alpheratz"
+                data-sag="10"
+                data-takimyildiz="andromeda"
+                data-yildizlar="Alpheratz, Mirach, Almach"
+                data-zaman="Abends, Oktober bis Februar"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Andromeda"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/andromeda.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/andromeda-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Herbst</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Andromeda <small class="text-body-secondary fw-normal" lang="la">Andromeda</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Hier liegt eines der fernsten Dinge, die man ohne Teleskop sehen kann.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alpheratz, Mirach, Almach
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Andromeda</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Perseus"
+                data-bilgi="Algol wird etwa alle 2,9 Tage für einige Stunden deutlich schwächer, weil zwei Sterne voreinander vorbeiziehen."
+                data-bulma="Schau zwischen das W der Kassiopeia und die Plejaden im Stier. Der hellste Stern ist Mirfak."
+                data-dik="44"
+                data-latince="Perseus"
+                data-parlak="Mirfak"
+                data-sag="53"
+                data-takimyildiz="kahraman"
+                data-yildizlar="Mirfak, Algol"
+                data-zaman="Abends, November bis März"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Perseus"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kahraman.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kahraman-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Herbst</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Perseus <small class="text-body-secondary fw-normal" lang="la">Perseus</small>
+                  </h2>
+                  <p class="card-text mb-2">Aus diesem Sternbild strömen im August die Perseiden.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Mirfak, Algol
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Perseus</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="sonbahar">
+              <article
+                class="card h-100"
+                data-ad="Walfisch"
+                data-bilgi="Baten Kaitos heißt auf Arabisch „Bauch des Wals“. Mira im selben Sternbild leuchtet etwa alle 11 Monate auf und verschwindet dann wieder."
+                data-bulma="Verlängere die linke Seite des Pegasusquadrats nach unten, Richtung Süden. Der recht helle Stern ist Diphda. Baten Kaitos steht links darüber."
+                data-dik="-8"
+                data-latince="Cetus"
+                data-parlak="Diphda"
+                data-sag="25"
+                data-takimyildiz="balina"
+                data-yildizlar="Diphda, Baten Kaitos, Menkar, Mira"
+                data-zaman="Abends, November bis Januar"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Walfisch"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/balina.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/balina-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Herbst</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Walfisch <small class="text-body-secondary fw-normal" lang="la">Cetus</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    Groß und schwach. Diphda und Baten Kaitos gehören zu diesem Sternbild.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Diphda, Baten Kaitos, Menkar, Mira
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Walfisch</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="tumyil">
+              <article
+                class="card h-100"
+                data-ad="Großer Bär"
+                data-bilgi="Verbinde Merak und Dubhe am Rand des Kastens und verlängere die Linie fünfmal, dann bist du beim Polarstern."
+                data-bulma="Blicke nach Norden. Im Frühling steht der Wagen hoch oben, im Herbst nahe am Horizont."
+                data-dik="56"
+                data-latince="Ursa Major"
+                data-parlak="Alioth"
+                data-sag="170"
+                data-takimyildiz="buyuk-ayi"
+                data-yildizlar="Alioth, Dubhe, Merak"
+                data-zaman="Ganzjährig, am besten im Frühling"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Großer Bär"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-ayi.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/buyuk-ayi-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Ganzjährig</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Großer Bär <small class="text-body-secondary fw-normal" lang="la">Ursa Major</small>
+                  </h2>
+                  <p class="card-text mb-2">Seine sieben hellen Sterne bilden den Großen Wagen.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Alioth, Dubhe, Merak
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Großer Bär</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="tumyil">
+              <article
+                class="card h-100"
+                data-ad="Kleiner Bär"
+                data-bilgi="Die Höhe des Polarsterns über dem Horizont entspricht fast deiner geografischen Breite: in Ankara etwa 40 Grad."
+                data-bulma="Verlängere die Linie Merak–Dubhe fünfmal. Hast du den Polarstern gefunden, blickst du nach Norden."
+                data-dik="78"
+                data-latince="Ursa Minor"
+                data-parlak="Polarstern"
+                data-sag="235"
+                data-takimyildiz="kucuk-ayi"
+                data-yildizlar="Polarstern, Kochab"
+                data-zaman="Ganzjährig"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Kleiner Bär"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kucuk-ayi.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kucuk-ayi-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Ganzjährig</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Kleiner Bär <small class="text-body-secondary fw-normal" lang="la">Ursa Minor</small>
+                  </h2>
+                  <p class="card-text mb-2">
+                    An seiner Schwanzspitze steht der Polarstern, der sich die ganze Nacht nicht bewegt.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Polarstern, Kochab
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Kleiner Bär</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col" data-mevsim="tumyil">
+              <article
+                class="card h-100"
+                data-ad="Kassiopeia"
+                data-bilgi="Sinkt der Große Wagen zum Horizont, steigt Kassiopeia nach oben. Steht eines tief, findest du Norden mit dem anderen."
+                data-bulma="Geh vom Großen Wagen über den Polarstern hinweg auf die andere Seite. Der Zickzack aus fünf Sternen ist Kassiopeia."
+                data-dik="60"
+                data-latince="Cassiopeia"
+                data-parlak="Schedar"
+                data-sag="15"
+                data-takimyildiz="kralice"
+                data-yildizlar="Schedar, Caph"
+                data-zaman="Ganzjährig, am besten im Herbst"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Sternkarte: Kassiopeia"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kralice.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/kralice-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Ganzjährig</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Heute Abend sichtbar</span>
+                  </div>
+                  <h2 class="card-title h4 mb-1">
+                    Kassiopeia <small class="text-body-secondary fw-normal" lang="la">Cassiopeia</small>
+                  </h2>
+                  <p class="card-text mb-2">Fünf Sterne in Form eines W oder M, je nach Jahreszeit.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Schedar, Caph
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Details ansehen<span class="visually-hidden">: Kassiopeia</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="alert alert-info d-none" id="atlasBos">
+            Nichts gefunden. Versuche einen anderen Namen.
+            <button class="btn btn-sm btn-primary ms-2" id="atlasTemizle" type="button">
+              Filter zurücksetzen
+            </button>
+          </div>
+          <nav aria-label="Atlasseiten" class="mt-4">
+            <ul class="pagination justify-content-center" id="atlasSayfalar"></ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Himmelsführer ohne Teleskop für alle 81 Provinzen der Türkei. Kostenlos, ohne Anmeldung, ohne
+              Werbung.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Seiten</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Start</a></li>
+              <li><a href="gece.html">Heute Nacht</a></li>
+              <li><a href="gokyuzu.html">Himmel</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planeten</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Kompass</a></li>
+              <li><a href="takvim.html">Kalender</a></li>
+              <li><a href="tutulma.html">Finsternis</a></li>
+              <li><a href="galeri.html">Galerie</a></li>
+              <li><a href="kaynaklar.html">Quellen</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Quellen</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Woher kommen die Daten?</a><br />Wettervorhersage:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Mein Beobachtungsbuch</h2>
+        <button
+          aria-label="Logbuch schließen"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Dein Logbuch ist leer. Finde heute Nacht ein Sternbild und
+          <a href="index.html#kayit">schreibe deinen ersten Eintrag</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Eintrag gelöscht.<button class="btn btn-sm btn-primary" id="geriAl" type="button">
+            Rückgängig
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Sprache wählen</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fenster schließen"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../atlas.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/atlas.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/atlas.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/atlas.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/atlas.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Takımyıldız ayrıntı penceresi: içeriği js/takimyildiz.js doldurur -->
+    <div
+      aria-hidden="true"
+      aria-labelledby="takimyildizBaslik"
+      class="modal fade"
+      id="takimyildizModal"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="takimyildizBaslik">
+              <span data-alan="ad">Sternbild</span>
+              <small class="text-body-secondary fw-normal" data-alan="latince" lang="la"></small>
+            </h2>
+            <button
+              aria-label="Fenster schließen"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Orion: Karte mit den Namen der wichtigsten Sterne"
+                    class="gorsel-kirp"
+                    height="750"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <h3 class="h5">Wie finde ich es?</h3>
+                <p data-alan="bulma"></p>
+                <h3 class="h5">Wusstest du schon?</h3>
+                <p data-alan="bilgi"></p>
+                <dl class="mb-0">
+                  <dt>Hellster Stern</dt>
+                  <dd data-alan="parlak"></dd>
+                  <dt>Am besten zu sehen</dt>
+                  <dd class="mb-0" data-alan="zaman"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-bs-dismiss="modal" type="button">Schließen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/takimyildiz.js?v=8b74fc74"></script>
+    <script src="../js/atlas.js?v=33cc42d8"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

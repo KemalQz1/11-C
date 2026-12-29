@@ -18,6 +18,21 @@
   font-display: swap;
   unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
 }
+/* Rusça sayfalar için Kiril harfleri; yalnızca gerektiğinde indirilir. */
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/noto-sans-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 @font-face {
   font-family: "Atkinson Hyperlegible";
   src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
@@ -651,6 +666,39 @@ canvas:focus-visible {
   background-color: #1f0302;
 }
 
+/* ---------- Üst menü: dokuz sayfa dizüstü ekranına sığsın ---------- */
+.navbar :is(.nav-link, .navbar-brand, .btn) {
+  white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  .navbar-expand-xl .navbar-nav .nav-link {
+    padding-inline: 0.4rem;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navbar .dar-ekranda {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  .navbar:lang(ru) .dar-ekranda {
+    display: none;
+  }
+}
+
+/* ---------- Konum ve dil ---------- */
+.konum-dugmesi {
+  max-width: 100%;
+  white-space: normal;
+}
+.konum-mesaji {
+  display: block;
+  margin-top: 0.4rem;
+}
+.gok-ust .konum-dugmesi {
+  background-color: rgba(11, 21, 41, 0.85);
+}
+
 /* ---------- Gezegenler ---------- */
 .sistem-cizimi {
   width: min(100%, 34rem);
@@ -697,4 +745,8 @@ canvas:focus-visible {
     transition: none !important;
     animation: none !important;
   }
+}
+
+body {
+  overflow-x: clip;
 }

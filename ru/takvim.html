@@ -1,0 +1,662 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Календарь 2027 | Yıldız Defteri</title>
+    <meta
+      content="Солнечное затмение, метеорные потоки, фазы Луны и планеты в 2027 году."
+      name="description"
+    />
+    <meta content="Календарь 2027 | Yıldız Defteri" property="og:title" />
+    <meta
+      content="Солнечное затмение, метеорные потоки, фазы Луны и планеты в 2027 году."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="ru_RU" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/ru.js?v=8be0b512"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/takvim.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/takvim.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/takvim.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/takvim.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/takvim.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Перейти к содержанию</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Главное меню" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Открыть или закрыть меню"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Этой ночью</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Небо</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Атлас</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Планеты</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Компас</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="takvim.html">Календарь</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Затмение</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Галерея</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Источники</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Тема"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Тема</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">День</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Ночь</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Красный свет (для наблюдений)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Язык"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Язык</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../takvim.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/takvim.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="ru"
+                      hreflang="ru"
+                      data-dil="ru"
+                      href="../ru/takvim.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Другие языки…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Дневник"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Дневник</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1000"
+          src="../img/manzara-takvim.webp"
+          width="2400"
+        />
+        <div class="container position-relative sayfa-basi">
+          <h1 class="display-4 mb-3">Что будет на небе в 2027 году?</h1>
+          <p class="lead metin mb-0">
+            Даты и время указаны для Турции. Главное событие года — второго августа, около полудня.
+          </p>
+          <p class="mt-3 mb-0 d-none" id="geriSayim">
+            Дней до солнечного затмения: <strong class="fs-2 rakam" id="kalanGun"></strong>
+          </p>
+        </div>
+      </section>
+      <!-- Tutulma -->
+      <section aria-labelledby="tutulmaBaslik" class="pb-5" id="tutulma">
+        <div class="container">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <h2 id="tutulmaBaslik">2 августа: солнечное затмение</h2>
+              <p class="metin">
+                По всей Турции оно будет частным. Чем дальше на юго-запад, тем больше закрытая часть.
+              </p>
+              <a class="btn btn-primary btn-lg" href="tutulma.html">Время и анимация для вашей провинции</a>
+            </div>
+            <div class="col-lg-6">
+              <div class="row g-3">
+                <div class="col-4">
+                  <figure class="mb-0">
+                    <img
+                      alt="İzmir: закрыто около 71% Солнца"
+                      class="img-fluid rounded"
+                      height="480"
+                      src="../img/tutulma-izmir.svg"
+                      width="480"
+                    />
+                    <figcaption class="mt-2"><strong>İzmir</strong><br />71%</figcaption>
+                  </figure>
+                </div>
+                <div class="col-4">
+                  <figure class="mb-0">
+                    <img
+                      alt="Ankara: закрыто около 57% Солнца"
+                      class="img-fluid rounded"
+                      height="480"
+                      src="../img/tutulma-ankara.svg"
+                      width="480"
+                    />
+                    <figcaption class="mt-2"><strong>Ankara</strong><br />57%</figcaption>
+                  </figure>
+                </div>
+                <div class="col-4">
+                  <figure class="mb-0">
+                    <img
+                      alt="Trabzon: закрыто около 42% Солнца"
+                      class="img-fluid rounded"
+                      height="480"
+                      src="../img/tutulma-trabzon.svg"
+                      width="480"
+                    />
+                    <figcaption class="mt-2"><strong>Trabzon</strong><br />42%</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Sekmeli takvim -->
+      <section aria-labelledby="yilBaslik" class="py-5 bg-body-tertiary border-top">
+        <div class="container">
+          <h2 class="mb-3" id="yilBaslik">Весь год</h2>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                aria-controls="meteor"
+                aria-selected="true"
+                class="nav-link active"
+                data-bs-target="#meteor"
+                data-bs-toggle="tab"
+                id="meteorSekme"
+                role="tab"
+                type="button"
+              >
+                Метеоры
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                aria-controls="ay"
+                aria-selected="false"
+                class="nav-link"
+                data-bs-target="#ay"
+                data-bs-toggle="tab"
+                id="aySekme"
+                role="tab"
+                type="button"
+              >
+                Фазы Луны
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                aria-controls="gezegen"
+                aria-selected="false"
+                class="nav-link"
+                data-bs-target="#gezegen"
+                data-bs-toggle="tab"
+                id="gezegenSekme"
+                role="tab"
+                type="button"
+              >
+                Планеты
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content pt-4">
+            <div
+              aria-labelledby="meteorSekme"
+              class="tab-pane fade show active"
+              id="meteor"
+              role="tabpanel"
+              tabindex="0"
+            >
+              <p class="metin">
+                Чем ярче Луна, тем меньше видно метеоров. Лучшие часы обычно после полуночи.
+              </p>
+              <div
+                aria-label="Число в час — это верхний предел при идеальной темноте, когда источник потока прямо над головой. На деле вы увидите меньше."
+                class="table-responsive"
+                role="region"
+                tabindex="0"
+              >
+                <table class="table align-middle" data-takvim="">
+                  <thead>
+                    <tr>
+                      <th scope="col">Поток</th>
+                      <th scope="col">Лучшее время</th>
+                      <th scope="col">Максимум в час</th>
+                      <th scope="col">Свет Луны</th>
+                      <th scope="col">Условия</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-tarih="2027-01-04">
+                      <th scope="row">Квадрантиды</th>
+                      <td class="text-nowrap">ночь 3–4 января</td>
+                      <td class="rakam">80</td>
+                      <td class="rakam">12%</td>
+                      <td><span class="badge text-bg-warning">Отличные</span></td>
+                    </tr>
+                    <tr data-tarih="2027-04-23">
+                      <th scope="row">Лириды</th>
+                      <td class="text-nowrap">ночь 22–23 апреля</td>
+                      <td class="rakam">18</td>
+                      <td class="rakam">95%</td>
+                      <td><span class="badge text-bg-secondary">Плохие</span></td>
+                    </tr>
+                    <tr data-tarih="2027-05-06">
+                      <th scope="row">Эта-Аквариды</th>
+                      <td class="text-nowrap">6 мая, перед рассветом</td>
+                      <td class="rakam">50</td>
+                      <td class="rakam">0%</td>
+                      <td><span class="badge text-bg-warning">Отличные</span></td>
+                    </tr>
+                    <tr data-tarih="2027-07-31">
+                      <th scope="row">Южные Дельта-Аквариды</th>
+                      <td class="text-nowrap">ночь 30–31 июля</td>
+                      <td class="rakam">25</td>
+                      <td class="rakam">9%</td>
+                      <td><span class="badge text-bg-warning">Отличные</span></td>
+                    </tr>
+                    <tr data-tarih="2027-08-13">
+                      <th scope="row">Персеиды</th>
+                      <td class="text-nowrap">ночь 12–13 августа</td>
+                      <td class="rakam">110</td>
+                      <td class="rakam">84%</td>
+                      <td><span class="badge text-bg-primary">Средние</span></td>
+                    </tr>
+                    <tr data-tarih="2027-10-22">
+                      <th scope="row">Ориониды</th>
+                      <td class="text-nowrap">ночь 21–22 октября</td>
+                      <td class="rakam">20</td>
+                      <td class="rakam">59%</td>
+                      <td><span class="badge text-bg-primary">Средние</span></td>
+                    </tr>
+                    <tr data-tarih="2027-11-18">
+                      <th scope="row">Леониды</th>
+                      <td class="text-nowrap">ночь 17–18 ноября</td>
+                      <td class="rakam">15</td>
+                      <td class="rakam">82%</td>
+                      <td><span class="badge text-bg-secondary">Плохие</span></td>
+                    </tr>
+                    <tr data-tarih="2027-12-15">
+                      <th scope="row">Геминиды</th>
+                      <td class="text-nowrap">ночь 14–15 декабря</td>
+                      <td class="rakam">150</td>
+                      <td class="rakam">98%</td>
+                      <td><span class="badge text-bg-secondary">Плохие</span></td>
+                    </tr>
+                    <tr data-tarih="2027-12-23">
+                      <th scope="row">Урсиды</th>
+                      <td class="text-nowrap">ночь 22–23 декабря</td>
+                      <td class="rakam">10</td>
+                      <td class="rakam">23%</td>
+                      <td><span class="badge text-bg-warning">Хорошие</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small text-body-secondary">
+                Число в час — это верхний предел при идеальной темноте, когда источник потока прямо над
+                головой. На деле вы увидите меньше.
+              </p>
+            </div>
+            <div aria-labelledby="aySekme" class="tab-pane fade" id="ay" role="tabpanel" tabindex="0">
+              <p class="metin">
+                Для слабых звёзд и Млечного Пути выбирайте ночи около новолуния. Кратеры Луны лучше видны не в
+                полнолуние, а когда освещена половина.
+              </p>
+              <div
+                aria-label="Новолуния и полнолуния 2027 года"
+                class="table-responsive"
+                role="region"
+                tabindex="0"
+              >
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Луна</th>
+                      <th scope="col">Новолуние</th>
+                      <th scope="col">Полнолуние</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Январь</th>
+                      <td class="rakam">7</td>
+                      <td class="rakam">22</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Февраль</th>
+                      <td class="rakam">6</td>
+                      <td class="rakam">21</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Март</th>
+                      <td class="rakam">8</td>
+                      <td class="rakam">22</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Апрель</th>
+                      <td class="rakam">7</td>
+                      <td class="rakam">21</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Май</th>
+                      <td class="rakam">6</td>
+                      <td class="rakam">20</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Июнь</th>
+                      <td class="rakam">4</td>
+                      <td class="rakam">19</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Июль</th>
+                      <td class="rakam">4</td>
+                      <td class="rakam">18</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Август</th>
+                      <td class="rakam">2 и 31</td>
+                      <td class="rakam">17</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Сентябрь</th>
+                      <td class="rakam">30</td>
+                      <td class="rakam">16</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Октябрь</th>
+                      <td class="rakam">29</td>
+                      <td class="rakam">15</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Ноябрь</th>
+                      <td class="rakam">28</td>
+                      <td class="rakam">14</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Декабрь</th>
+                      <td class="rakam">27</td>
+                      <td class="rakam">13</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small text-body-secondary">Новолуния и полнолуния 2027 года</p>
+            </div>
+            <div
+              aria-labelledby="gezegenSekme"
+              class="tab-pane fade"
+              id="gezegen"
+              role="tabpanel"
+              tabindex="0"
+            >
+              <div
+                aria-label="В противостоянии планета находится точно напротив Солнца, если смотреть с Земли. Несколько недель до и после тоже подходят для наблюдений."
+                class="table-responsive"
+                role="region"
+                tabindex="0"
+              >
+                <table class="table align-middle" data-takvim="">
+                  <thead>
+                    <tr>
+                      <th scope="col">Дата</th>
+                      <th scope="col">Планета</th>
+                      <th scope="col">Что произойдёт?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-tarih="2027-01-03">
+                      <th scope="row">3 января</th>
+                      <td>Венера</td>
+                      <td>
+                        На наибольшем видимом удалении от Солнца на утреннем небе. Очень яркая на юго-востоке
+                        перед восходом.
+                      </td>
+                    </tr>
+                    <tr data-tarih="2027-02-03">
+                      <th scope="row">3 февраля</th>
+                      <td>Меркурий</td>
+                      <td>
+                        Одни из лучших дней на вечернем небе. Смотрите на западный горизонт после заката.
+                      </td>
+                    </tr>
+                    <tr data-tarih="2027-02-11">
+                      <th scope="row">11 февраля</th>
+                      <td>Юпитер</td>
+                      <td>В противостоянии: всю ночь на небе и ярче всего в году. Во Льве.</td>
+                    </tr>
+                    <tr data-tarih="2027-02-19">
+                      <th scope="row">19 февраля</th>
+                      <td>Марс</td>
+                      <td>В противостоянии и, как Юпитер, во Льве. Оранжевый цвет виден без телескопа.</td>
+                    </tr>
+                    <tr data-tarih="2027-05-28">
+                      <th scope="row">28 мая</th>
+                      <td>Меркурий</td>
+                      <td>Снова на наибольшем видимом удалении от Солнца на вечернем небе.</td>
+                    </tr>
+                    <tr data-tarih="2027-09-28">
+                      <th scope="row">28 сентября</th>
+                      <td>Нептун</td>
+                      <td>В противостоянии, в Рыбах. Глазом не виден, нужен телескоп.</td>
+                    </tr>
+                    <tr data-tarih="2027-10-18">
+                      <th scope="row">18 октября</th>
+                      <td>Сатурн</td>
+                      <td>В противостоянии, в Рыбах. Чтобы увидеть кольца, хватит небольшого телескопа.</td>
+                    </tr>
+                    <tr data-tarih="2027-11-30">
+                      <th scope="row">30 ноября</th>
+                      <td>Уран</td>
+                      <td>В противостоянии, в Тельце. В бинокль виден как слабая зеленоватая точка.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small text-body-secondary">
+                В противостоянии планета находится точно напротив Солнца, если смотреть с Земли. Несколько
+                недель до и после тоже подходят для наблюдений.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Путеводитель по небу без телескопа для всех 81 провинции Турции. Бесплатно, без регистрации и
+              рекламы.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Страницы</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="gece.html">Этой ночью</a></li>
+              <li><a href="gokyuzu.html">Небо</a></li>
+              <li><a href="atlas.html">Атлас</a></li>
+              <li><a href="gezegenler.html">Планеты</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Компас</a></li>
+              <li><a href="takvim.html">Календарь</a></li>
+              <li><a href="tutulma.html">Затмение</a></li>
+              <li><a href="galeri.html">Галерея</a></li>
+              <li><a href="kaynaklar.html">Источники</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Источники</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Откуда берутся данные?</a><br />Прогноз погоды:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Мой дневник наблюдений</h2>
+        <button
+          aria-label="Закрыть дневник"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Дневник пуст. Найдите сегодня созвездие и <a href="index.html#kayit">сделайте первую запись</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Запись удалена.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Вернуть</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Выберите язык</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Закрыть окно"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../takvim.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/takvim.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/takvim.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/takvim.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/takvim.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/takvim.js?v=140b6558"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

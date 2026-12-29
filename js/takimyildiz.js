@@ -21,8 +21,8 @@ document.getElementById("takimyildizModal").addEventListener("show.bs.modal", (o
     pencere.querySelector(`[data-alan="${alan}"]`).textContent = metin;
   };
   const resim = pencere.querySelector("img");
-  resim.src = `img/${kart.dataset.takimyildiz}-isimli.webp`;
-  resim.alt = `${kart.dataset.ad} haritası, başlıca yıldızların adlarıyla`;
+  resim.src = `${KOK}img/${kart.dataset.takimyildiz}-isimli.webp`;
+  resim.alt = c`${kart.dataset.ad} haritası, başlıca yıldızların adlarıyla`;
   yaz("ad", kart.dataset.ad);
   yaz("latince", kart.dataset.latince);
   yaz("bulma", kart.dataset.bulma);

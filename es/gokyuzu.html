@@ -1,0 +1,477 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Explorar el cielo | Yıldız Defteri</title>
+    <meta
+      content="Arrastra el cielo tal como está ahora o apunta con la cámara del móvil y verás el nombre de las estrellas."
+      name="description"
+    />
+    <meta content="Explorar el cielo | Yıldız Defteri" property="og:title" />
+    <meta
+      content="Arrastra el cielo tal como está ahora o apunta con la cámara del móvil y verás el nombre de las estrellas."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="es_ES" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/es.js?v=f8ea12b9"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/gokyuzu.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/gokyuzu.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/gokyuzu.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/gokyuzu.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/gokyuzu.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Ir al contenido</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Menú principal" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Abrir o cerrar el menú"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Esta noche</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="gokyuzu.html">Cielo</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planetas</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Brújula</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Calendario</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Eclipse</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galería</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Fuentes</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Tema"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Tema</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Día</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Noche</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Luz roja (para observar)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Idioma"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Idioma</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../gokyuzu.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/gokyuzu.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/gokyuzu.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Otros idiomas…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Mi diario"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Mi diario</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section
+        aria-label="Vista del cielo"
+        class="gok-sahnesi position-relative text-body"
+        data-bs-theme="dark"
+        id="gokSahnesi"
+      >
+        <video
+          aria-hidden="true"
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp"
+          id="kameraGoruntusu"
+          muted=""
+          playsinline=""
+        ></video>
+        <canvas
+          aria-label="Cielo que se puede arrastrar. También gira con las flechas; el objeto del centro se nombra abajo."
+          class="position-absolute top-0 start-0 w-100 h-100"
+          id="gokTuvali"
+          role="img"
+          tabindex="0"
+        ></canvas>
+        <div class="position-absolute top-0 start-0 end-0 p-3 gok-ust">
+          <div class="d-flex flex-wrap gap-2 align-items-start">
+            <div>
+              <label class="visually-hidden" for="gokHedef">¿Qué buscamos?</label
+              ><select class="form-select" id="gokHedef"></select>
+            </div>
+            <div>
+              <label class="visually-hidden" for="gokSehir">Provincia</label
+              ><select class="form-select" id="gokSehir">
+                <option value="adana">Adana</option>
+                <option value="adiyaman">Adıyaman</option>
+                <option value="afyonkarahisar">Afyonkarahisar</option>
+                <option value="agri">Ağrı</option>
+                <option value="aksaray">Aksaray</option>
+                <option value="amasya">Amasya</option>
+                <option selected="" value="ankara">Ankara</option>
+                <option value="antalya">Antalya</option>
+                <option value="ardahan">Ardahan</option>
+                <option value="artvin">Artvin</option>
+                <option value="aydin">Aydın</option>
+                <option value="balikesir">Balıkesir</option>
+                <option value="bartin">Bartın</option>
+                <option value="batman">Batman</option>
+                <option value="bayburt">Bayburt</option>
+                <option value="bilecik">Bilecik</option>
+                <option value="bingol">Bingöl</option>
+                <option value="bitlis">Bitlis</option>
+                <option value="bolu">Bolu</option>
+                <option value="burdur">Burdur</option>
+                <option value="bursa">Bursa</option>
+                <option value="canakkale">Çanakkale</option>
+                <option value="cankiri">Çankırı</option>
+                <option value="corum">Çorum</option>
+                <option value="denizli">Denizli</option>
+                <option value="diyarbakir">Diyarbakır</option>
+                <option value="duzce">Düzce</option>
+                <option value="edirne">Edirne</option>
+                <option value="elazig">Elazığ</option>
+                <option value="erzincan">Erzincan</option>
+                <option value="erzurum">Erzurum</option>
+                <option value="eskisehir">Eskişehir</option>
+                <option value="gaziantep">Gaziantep</option>
+                <option value="giresun">Giresun</option>
+                <option value="gumushane">Gümüşhane</option>
+                <option value="hakkari">Hakkâri</option>
+                <option value="hatay">Hatay</option>
+                <option value="igdir">Iğdır</option>
+                <option value="isparta">Isparta</option>
+                <option value="istanbul">İstanbul</option>
+                <option value="izmir">İzmir</option>
+                <option value="kahramanmaras">Kahramanmaraş</option>
+                <option value="karabuk">Karabük</option>
+                <option value="karaman">Karaman</option>
+                <option value="kars">Kars</option>
+                <option value="kastamonu">Kastamonu</option>
+                <option value="kayseri">Kayseri</option>
+                <option value="kilis">Kilis</option>
+                <option value="kirikkale">Kırıkkale</option>
+                <option value="kirklareli">Kırklareli</option>
+                <option value="kirsehir">Kırşehir</option>
+                <option value="kocaeli">Kocaeli</option>
+                <option value="konya">Konya</option>
+                <option value="kutahya">Kütahya</option>
+                <option value="malatya">Malatya</option>
+                <option value="manisa">Manisa</option>
+                <option value="mardin">Mardin</option>
+                <option value="mersin">Mersin</option>
+                <option value="mugla">Muğla</option>
+                <option value="mus">Muş</option>
+                <option value="nevsehir">Nevşehir</option>
+                <option value="nigde">Niğde</option>
+                <option value="ordu">Ordu</option>
+                <option value="osmaniye">Osmaniye</option>
+                <option value="rize">Rize</option>
+                <option value="sakarya">Sakarya</option>
+                <option value="samsun">Samsun</option>
+                <option value="siirt">Siirt</option>
+                <option value="sinop">Sinop</option>
+                <option value="sivas">Sivas</option>
+                <option value="sanliurfa">Şanlıurfa</option>
+                <option value="sirnak">Şırnak</option>
+                <option value="tekirdag">Tekirdağ</option>
+                <option value="tokat">Tokat</option>
+                <option value="trabzon">Trabzon</option>
+                <option value="tunceli">Tunceli</option>
+                <option value="usak">Uşak</option>
+                <option value="van">Van</option>
+                <option value="yalova">Yalova</option>
+                <option value="yozgat">Yozgat</option>
+                <option value="zonguldak">Zonguldak</option>
+              </select>
+            </div>
+            <div class="btn-group ms-auto yalniz-masaustu">
+              <button
+                aria-label="Acercar"
+                class="btn btn-outline-primary gok-dugme"
+                data-yakin="0.8"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-plus-lg"></i></button
+              ><button
+                aria-label="Alejar"
+                class="btn btn-outline-primary gok-dugme"
+                data-yakin="1.25"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-dash-lg"></i>
+              </button>
+            </div>
+          </div>
+          <p class="gok-etiket mt-2 mb-0 d-none" id="gokMesaj" role="status"></p>
+          <div class="alert alert-info mt-2 mb-0 d-none" id="gokAyar">
+            Este navegador no sabe dónde está el norte. Apunta la cámara trasera a este objeto en el cielo:
+            <strong id="gokAyarCismi">Luna</strong>. Después pulsa el botón.
+            <button class="btn btn-sm btn-primary" id="gokAyarla" type="button">Ya apunté, ajustar</button>
+          </div>
+        </div>
+        <div class="position-absolute bottom-0 start-0 end-0 p-3 text-center gok-alt">
+          <p aria-live="polite" class="h5 mb-1 gok-yazi" id="gokYonlendirme"></p>
+          <p class="mb-2 gok-yazi" id="gokOrta"></p>
+          <div class="yalniz-mobil">
+            <div class="d-flex flex-wrap justify-content-center gap-2" id="gokBaslat">
+              <button class="btn btn-primary btn-lg" id="kameraAc" type="button">
+                <i aria-hidden="true" class="bi bi-camera-fill"></i> Mirar con la cámara</button
+              ><button class="btn btn-outline-primary btn-lg gok-dugme" id="sensorAc" type="button">
+                Mirar sin cámara
+              </button>
+            </div>
+            <button class="btn btn-outline-primary btn-lg gok-dugme d-none" id="gokBitir" type="button">
+              Terminar
+            </button>
+          </div>
+          <p class="mb-0 yalniz-masaustu gok-yazi">
+            Arrastra el cielo con el ratón. Desde el móvil también puedes mirar con la cámara.
+          </p>
+        </div>
+      </section>
+      <section aria-labelledby="gokBaslik" class="py-5">
+        <div class="container">
+          <h1 class="mb-3" id="gokBaslik">Explora el cielo de ahora mismo</h1>
+          <p class="alert alert-warning d-none" id="gokGunduz">
+            Ahora es de día. Las estrellas están en su sitio, pero no se ven.
+            <strong>No mires al Sol</strong> ni apuntes la cámara hacia él.
+          </p>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <p class="metin">
+                En pantalla hay 1456 estrellas, siete planetas y la Luna, tal como están en este minuto sobre
+                tu provincia. Para Urano hacen falta prismáticos y para Neptuno, un telescopio. Elige un
+                objetivo y la flecha amarilla te llevará.
+              </p>
+              <p class="metin mb-0">
+                Por debajo de la línea está lo que queda bajo el horizonte; esas estrellas no se ven ahora.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h2 class="h5">Mirar con la cámara del móvil</h2>
+              <ol class="metin mb-3">
+                <li class="mb-2">Toca «Mirar con la cámara» y permite el movimiento y la cámara.</li>
+                <li class="mb-2">
+                  Mantén el móvil horizontal unos segundos y luego levántalo hacia el cielo.
+                </li>
+                <li>
+                  Si los nombres no coinciden con las estrellas, desliza la pantalla hacia un lado para
+                  alinearlos.
+                </li>
+              </ol>
+              <p class="metin mb-0">
+                Las cámaras de los móviles no suelen mostrar las estrellas débiles, pero los nombres siguen en
+                su sitio. La imagen no se graba ni sale de tu móvil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Guía del cielo sin telescopio para las 81 provincias de Turquía. Gratis, sin registro y sin
+              publicidad.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Páginas</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="gece.html">Esta noche</a></li>
+              <li><a href="gokyuzu.html">Cielo</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planetas</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Brújula</a></li>
+              <li><a href="takvim.html">Calendario</a></li>
+              <li><a href="tutulma.html">Eclipse</a></li>
+              <li><a href="galeri.html">Galería</a></li>
+              <li><a href="kaynaklar.html">Fuentes</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Fuentes</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">¿De dónde salen los datos?</a><br />Pronóstico del tiempo:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Mi diario de observación</h2>
+        <button
+          aria-label="Cerrar el diario"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Tu diario está vacío. Busca una constelación esta noche y
+          <a href="index.html#kayit">escribe tu primera entrada</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Entrada borrada.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Deshacer</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Elige un idioma</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar ventana"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../gokyuzu.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/gokyuzu.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/gokyuzu.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/gokyuzu.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/gokyuzu.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/yildiz-verisi.js?v=2954b8b5"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/cisimler.js?v=f5dab2f9"></script>
+    <script src="../js/sensor.js?v=8970f70a"></script>
+    <script src="../js/gokyuzu.js?v=196b48a5"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

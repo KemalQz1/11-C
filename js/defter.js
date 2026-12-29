@@ -58,12 +58,12 @@ function defteriCiz() {
   const kayitlar = kayitlariOku().sort((a, b) => b.tarih.localeCompare(a.tarih));
   const ogeler = kayitlar.map((kayit) => {
     const oge = eleman("li", "list-group-item bg-transparent px-0 py-3");
-    const tarih = new Date(`${kayit.tarih}T12:00:00`).toLocaleDateString("tr-TR", { dateStyle: "long" });
+    const tarih = new Date(`${kayit.tarih}T12:00:00`).toLocaleDateString(DIL_KODU, { dateStyle: "long" });
     const ust = eleman("div", "d-flex justify-content-between align-items-start gap-2");
     ust.append(eleman("h3", "h6 mb-1", kayit.takimyildiz));
-    const sil = eleman("button", "btn btn-sm btn-outline-primary", "Sil");
+    const sil = eleman("button", "btn btn-sm btn-outline-primary", c`Sil`);
     sil.type = "button";
-    sil.setAttribute("aria-label", `${kayit.takimyildiz}, ${tarih} kaydını sil`);
+    sil.setAttribute("aria-label", c`${kayit.takimyildiz}, ${tarih} kaydını sil`);
     sil.addEventListener("click", () => kaydiSil(kayit.id));
     ust.append(sil);
     oge.append(
@@ -71,7 +71,7 @@ function defteriCiz() {
       eleman(
         "p",
         "small text-body-secondary mb-1",
-        `${tarih}, ${kayit.sehir}. Gökyüzü ${kayit.kosul}. Yazan: ${kayit.ad}`,
+        c`${tarih}, ${kayit.sehir}. Gökyüzü ${kayit.kosul}. Yazan: ${kayit.ad}`,
       ),
       eleman("p", "mb-0 text-break", kayit.not),
     );
@@ -104,7 +104,7 @@ function formMesaji(tur, metin) {
   const kapat = eleman("button", "btn-close");
   kapat.type = "button";
   kapat.dataset.bsDismiss = "alert";
-  kapat.setAttribute("aria-label", "Mesajı kapat");
+  kapat.setAttribute("aria-label", c`Mesajı kapat`);
   uyari.append(kapat);
   document.getElementById("formMesaji").replaceChildren(uyari);
 }
@@ -117,7 +117,7 @@ if (kayitFormu) {
 
   // Yalnızca boşluktan oluşan metin geçerli sayılmasın
   const boslukDenetle = (alan, enAz) => {
-    alan.setCustomValidity(alan.value.trim().length < enAz ? "Eksik" : "");
+    alan.setCustomValidity(alan.value.trim().length < enAz ? c`Eksik` : "");
   };
   const adAlani = document.getElementById("kayitAd");
   const metinleriDenetle = () => {
@@ -137,19 +137,19 @@ if (kayitFormu) {
     if (kayitlariOku().length >= EN_COK_KAYIT) {
       formMesaji(
         "warning",
-        `Defterin doldu (${EN_COK_KAYIT} kayıt). Yenisini yazmak için eski bir kaydı sil.`,
+        c`Defterin doldu (${EN_COK_KAYIT} kayıt). Yenisini yazmak için eski bir kaydı sil.`,
       );
       return;
     }
     const veri = Object.fromEntries(new FormData(kayitFormu));
     const yeniKayit = { ...veri, ad: veri.ad.trim(), not: veri.not.trim(), id: Date.now() };
     if (!kayitlariYaz([...kayitlariOku(), yeniKayit])) {
-      formMesaji("danger", "Tarayıcın kayda izin vermiyor. Gizli pencereden çıkıp yeniden dene.");
+      formMesaji("danger", c`Tarayıcın kayda izin vermiyor. Gizli pencereden çıkıp yeniden dene.`);
       return;
     }
     kayitFormu.reset();
     kayitFormu.classList.remove("was-validated");
-    formMesaji("success", "Gözlemin deftere yazıldı. Üst menüdeki Defterim düğmesinden okuyabilirsin.");
+    formMesaji("success", c`Gözlemin deftere yazıldı. Üst menüdeki Defterim düğmesinden okuyabilirsin.`);
     defteriCiz();
   });
 }

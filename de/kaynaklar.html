@@ -1,0 +1,358 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Quellen | Yıldız Defteri</title>
+    <meta
+      content="Quellen der Stern-, Planeten-, Wetter- und Kartendaten von Yıldız Defteri."
+      name="description"
+    />
+    <meta content="Quellen | Yıldız Defteri" property="og:title" />
+    <meta
+      content="Quellen der Stern-, Planeten-, Wetter- und Kartendaten von Yıldız Defteri."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="de_DE" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/de.js?v=9132a30e"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/kaynaklar.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/kaynaklar.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/kaynaklar.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/kaynaklar.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/kaynaklar.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Zum Inhalt springen</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Hauptmenü" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Menü öffnen oder schließen"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Start</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Heute Nacht</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Himmel</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planeten</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Kompass</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Kalender</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Finsternis</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galerie</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="kaynaklar.html">Quellen</a>
+              </li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Design"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Design</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Tag</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Nacht</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Rotlicht (zum Beobachten)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Sprache"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Sprache</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../kaynaklar.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/kaynaklar.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/kaynaklar.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Weitere Sprachen…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Logbuch"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Logbuch</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1000"
+          src="../img/manzara-hakkinda.webp"
+          width="2400"
+        />
+        <div class="container position-relative sayfa-basi">
+          <h1 class="display-4 mb-3">Woher kommen die Daten?</h1>
+          <p class="lead metin mb-0">Die Quellen hinter Sternen, Karten und Vorhersagen dieser Seite.</p>
+        </div>
+      </section>
+      <section class="pb-5">
+        <div class="container">
+          <div class="row gx-4 gx-lg-5 gy-5">
+            <div class="col-lg-6">
+              <h2>Woher weiß die Karte, wo die Sterne sind?</h2>
+              <ol class="metin mb-0">
+                <li class="mb-2">
+                  Jeder Stern hat am Himmel eine Adresse, die sich kaum ändert. Die Seite liest Adressen und
+                  Helligkeit von 1456 Sternen aus einem fertigen Katalog.
+                </li>
+                <li class="mb-2">
+                  Weil sich die Erde dreht, liegt dieselbe Adresse jede Stunde in einer anderen Richtung. Aus
+                  Breite, Länge und Uhrzeit berechnet JavaScript die Richtung des Sterns und seine Höhe über
+                  dem Horizont.
+                </li>
+                <li>
+                  Sterne unter dem Horizont fallen weg, die übrigen werden auf die runde Karte gezeichnet.
+                  Hellere Sterne bekommen größere Punkte.
+                </li>
+              </ol>
+            </div>
+            <div class="col-lg-6">
+              <h2 id="kaynaklar">Quellen</h2>
+              <ul class="metin mb-0">
+                <li class="mb-2">
+                  Sterne, Sternbildlinien und Milchstraße:
+                  <a href="https://github.com/ofrohn/d3-celestial" rel="noopener noreferrer">d3-celestial</a>,
+                  Olaf Frohn (BSD-Lizenz)
+                </li>
+                <li class="mb-2">
+                  Berechnung von Planeten, Mond und Finsternissen:
+                  <a href="https://github.com/cosinekitty/astronomy" rel="noopener noreferrer"
+                    >Astronomy Engine</a
+                  >, Don Cross (MIT-Lizenz)
+                </li>
+                <li class="mb-2">
+                  Koordinaten der 81 Provinzhauptstädte:
+                  <a href="https://www.geonames.org/" rel="noopener noreferrer">GeoNames</a> (CC BY 4.0)
+                </li>
+                <li class="mb-2">
+                  Vorhersage für Wolken, Temperatur und Regen:
+                  <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0)
+                </li>
+                <li class="mb-2">
+                  Karte der Türkei:
+                  <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer">Natural Earth</a>
+                  (gemeinfrei)
+                </li>
+                <li class="mb-2">
+                  Augenschutz bei Finsternissen:
+                  <a href="https://science.nasa.gov/eclipses/safety/" rel="noopener noreferrer">NASA</a>
+                </li>
+                <li class="mb-2">
+                  Termine und Raten der Meteorströme:
+                  <a href="https://www.imo.net/meteor-shower-calendar-2027/" rel="noopener noreferrer"
+                    >International Meteor Organization, Kalender 2027</a
+                  >
+                </li>
+                <li class="mb-2">
+                  Oberfläche:
+                  <a href="https://getbootstrap.com/" rel="noopener noreferrer">Bootstrap 5.3</a> und
+                  Bootstrap Icons (MIT-Lizenz)
+                </li>
+                <li>Schriften: Jost und Atkinson Hyperlegible (offene Lizenz)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Himmelsführer ohne Teleskop für alle 81 Provinzen der Türkei. Kostenlos, ohne Anmeldung, ohne
+              Werbung.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Seiten</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Start</a></li>
+              <li><a href="gece.html">Heute Nacht</a></li>
+              <li><a href="gokyuzu.html">Himmel</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planeten</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Kompass</a></li>
+              <li><a href="takvim.html">Kalender</a></li>
+              <li><a href="tutulma.html">Finsternis</a></li>
+              <li><a href="galeri.html">Galerie</a></li>
+              <li><a href="kaynaklar.html">Quellen</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Quellen</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Woher kommen die Daten?</a><br />Wettervorhersage:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Mein Beobachtungsbuch</h2>
+        <button
+          aria-label="Logbuch schließen"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Dein Logbuch ist leer. Finde heute Nacht ein Sternbild und
+          <a href="index.html#kayit">schreibe deinen ersten Eintrag</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Eintrag gelöscht.<button class="btn btn-sm btn-primary" id="geriAl" type="button">
+            Rückgängig
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Sprache wählen</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fenster schließen"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../kaynaklar.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/kaynaklar.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/kaynaklar.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/kaynaklar.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/kaynaklar.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

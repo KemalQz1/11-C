@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-bs-theme="light">
+<html lang="tr" data-bs-theme="light" data-cevrildi="evet">
   <head>
     <meta charset="utf-8" />
     <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya yalnızca hava tahmini için bağlanılır -->
@@ -26,8 +26,13 @@
     <link rel="icon" href="img/simge.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/bootstrap.min.css?v=06395d93" />
     <link rel="stylesheet" href="css/bootstrap-icons.min.css?v=af946c71" />
-    <link rel="stylesheet" href="css/stil.css?v=31b16520" />
-    <script src="js/tema.js?v=70bcec8c"></script>
+    <link rel="stylesheet" href="css/stil.css?v=e7b5ca4d" />
+    <script src="js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/index.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/index.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/index.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/index.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/index.html" />
   </head>
   <body>
     <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
@@ -74,8 +79,9 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Tema"
                 >
-                  <i class="bi bi-circle-half" aria-hidden="true"></i> Tema
+                  <i class="bi bi-circle-half" aria-hidden="true"></i> <span class="dar-ekranda">Tema</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-xl-end">
                   <li><button class="dropdown-item" type="button" data-tema-sec="gunduz">Gündüz</button></li>
@@ -87,14 +93,61 @@
                   </li>
                 </ul>
               </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Dil"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Dil</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="tr"
+                      hreflang="tr"
+                      data-dil="tr"
+                      href="index.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="en/index.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="ru/index.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Diğer diller…
+                    </button>
+                  </li>
+                </ul>
+              </div>
               <button
                 class="btn btn-primary"
                 type="button"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#defterMenu"
                 aria-controls="defterMenu"
+                aria-label="Defterim"
               >
-                <i class="bi bi-journal-text" aria-hidden="true"></i> Defterim
+                <i class="bi bi-journal-text" aria-hidden="true"></i>
+                <span class="dar-ekranda">Defterim</span>
                 <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
               </button>
             </div>
@@ -317,6 +370,282 @@
             </div>
           </dl>
           <p class="mt-3 mb-0" id="ilBilgisi"></p>
+        </div>
+      </section>
+
+      <!-- Yaklaşan gök olayları -->
+      <section class="py-5 d-none" id="olaylarBolumu" aria-labelledby="olayBaslik">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="olayBaslik">Yaklaşan gök olayları</h2>
+              <p class="metin mb-0">
+                Bu günlerde tekrar bakmak isteyebilirsin. Takvimine ekle, telefonun o akşam hatırlatsın.
+              </p>
+            </div>
+            <a class="btn btn-outline-primary" href="takvim.html">Yılın bütün olayları</a>
+          </div>
+          <ul class="row g-4 list-unstyled mb-0">
+            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Quadrantid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>3 – 4 Ocak gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 80. <span>Ay ışığı</span>: <span class="rakam">%12</span>.
+                  <span>Gözlem</span>: <span>Çok uygun</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Venüs</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>3 Ocak</span></p>
+                <p class="mb-3" data-aciklama>
+                  Sabah göğünde Güneş’ten en uzak görünen konumunda. Gün doğmadan önce güneydoğuda çok parlak.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Merkür</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>3 Şubat</span></p>
+                <p class="mb-3" data-aciklama>
+                  Akşam göğünde en uygun günlerinden biri. Gün battıktan sonra batı ufkuna bak.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-11">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Jüpiter</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>11 Şubat</span></p>
+                <p class="mb-3" data-aciklama>
+                  Karşı konumda: bütün gece gökyüzünde ve yılın en parlak hâlinde. Aslan’da.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-19">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Mars</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>19 Şubat</span></p>
+                <p class="mb-3" data-aciklama>
+                  Karşı konumda, Jüpiter gibi o da Aslan’da. Turuncu rengi teleskopsuz seçilir.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-04-22">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Lirid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>22 – 23 Nisan gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 18. <span>Ay ışığı</span>: <span class="rakam">%95</span>.
+                  <span>Gözlem</span>: <span>Zor</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-05-06">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Eta Aquariid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>6 Mayıs, şafaktan önce</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 50. <span>Ay ışığı</span>: <span class="rakam">%0</span>.
+                  <span>Gözlem</span>: <span>Çok uygun</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-05-28">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Merkür</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>28 Mayıs</span></p>
+                <p class="mb-3" data-aciklama>Akşam göğünde yeniden Güneş’ten en uzak görünen konumunda.</p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-07-30">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Güney Delta Aquariid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>30 – 31 Temmuz gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 25. <span>Ay ışığı</span>: <span class="rakam">%9</span>.
+                  <span>Gözlem</span>: <span>Çok uygun</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-08-02">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">2 Ağustos: Güneş tutulması</h3>
+                <p class="mb-2 text-body-secondary"><span>Tutulma</span>, <span>2 Ağustos</span></p>
+                <p class="mb-3" data-aciklama>
+                  81 ilin hepsinden parçalı görülecek. Tutulma gözlüğü gerekir.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-08-12">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Perseid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>12 – 13 Ağustos gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 110. <span>Ay ışığı</span>: <span class="rakam">%84</span>.
+                  <span>Gözlem</span>: <span>Orta</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-09-28">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Neptün</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>28 Eylül</span></p>
+                <p class="mb-3" data-aciklama>
+                  Karşı konumda, Balıklar’da. Çıplak gözle görünmez, teleskop gerekir.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-10-18">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Satürn</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>18 Ekim</span></p>
+                <p class="mb-3" data-aciklama>
+                  Karşı konumda, Balıklar’da. Halkaları için küçük bir teleskop yeter.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-10-21">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Orionid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>21 – 22 Ekim gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 20. <span>Ay ışığı</span>: <span class="rakam">%59</span>.
+                  <span>Gözlem</span>: <span>Orta</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-11-17">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Leonid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>17 – 18 Kasım gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 15. <span>Ay ışığı</span>: <span class="rakam">%82</span>.
+                  <span>Gözlem</span>: <span>Zor</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-11-30">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Uranüs</h3>
+                <p class="mb-2 text-body-secondary"><span>Gezegen</span>, <span>30 Kasım</span></p>
+                <p class="mb-3" data-aciklama>
+                  Karşı konumda, Boğa’da. Dürbünle soluk, yeşilimsi bir nokta olarak görünür.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-12-14">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Geminid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>14 – 15 Aralık gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 150. <span>Ay ışığı</span>: <span class="rakam">%98</span>.
+                  <span>Gözlem</span>: <span>Zor</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-12-22">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan></p>
+                <h3 class="h4 mb-1">Ursid</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Meteor yağmuru</span>, <span>22 – 23 Aralık gecesi</span>
+                </p>
+                <p class="mb-3" data-aciklama>
+                  <span>Saatte en çok</span>: 10. <span>Ay ışığı</span>: <span class="rakam">%23</span>.
+                  <span>Gözlem</span>: <span>Uygun</span>.
+                </p>
+                <button type="button" class="btn btn-outline-primary mt-auto align-self-start">
+                  <i class="bi bi-calendar-plus" aria-hidden="true"></i> Takvimime ekle
+                </button>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -614,7 +943,7 @@
                     <div class="accordion-body">
                       Yıldızlar titreşir, gezegenler genellikle sabit bir ışıkla parlar. Gezegenler ayrıca hep
                       aynı kuşakta, Güneş’in ve Ay’ın geçtiği yolun yakınında görünür. Emin olamazsan sayfanın
-                      başındaki haritaya bak: turuncu noktalar gezegenlerdir.
+                      başındaki haritaya bak; gezegenlerin adı orada yazar.
                     </div>
                   </div>
                 </div>
@@ -1008,6 +1337,55 @@
         </div>
       </div>
     </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Dil seç</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Pencereyi kapat"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr class="table-active">
+                  <th scope="row"><a lang="tr" hreflang="tr" data-dil="tr" href="index.html">Türkçe</a></th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="en/index.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="ru/index.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="de/index.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="es/index.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Takımyıldız ayrıntı penceresi: içeriği js/takimyildiz.js doldurur -->
     <div
       class="modal fade"
@@ -1066,13 +1444,16 @@
     <script src="js/bootstrap.bundle.min.js?v=ba6170d4"></script>
     <script src="js/astronomy.browser.min.js?v=f41139a8"></script>
     <script src="js/yildiz-verisi.js?v=2954b8b5"></script>
-    <script src="js/iller.js?v=53082523"></script>
-    <script src="js/gok-hesap.js?v=b6de6b15"></script>
-    <script src="js/cisimler.js?v=f41402af"></script>
-    <script src="js/takimyildiz.js?v=a17c2bbd"></script>
-    <script src="js/harita.js?v=daaa3911"></script>
-    <script src="js/gece-puani.js?v=90631be7"></script>
-    <script src="js/gece-ozet.js?v=ae50f154"></script>
-    <script src="js/defter.js?v=9d7f7a7a"></script>
+    <script src="js/iller.js?v=1aacfa49"></script>
+    <script src="js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="js/cisimler.js?v=f5dab2f9"></script>
+    <script src="js/takimyildiz.js?v=8b74fc74"></script>
+    <script src="js/harita.js?v=719cfdab"></script>
+    <script src="js/gece-puani.js?v=8b5e315a"></script>
+    <script src="js/gece-ozet.js?v=ed9ce09e"></script>
+    <script src="js/takvim-dosyasi.js?v=2f8dc35f"></script>
+    <script src="js/olaylar.js?v=51097f27"></script>
+    <script src="js/konum.js?v=a3cda2f2"></script>
+    <script src="js/defter.js?v=a3e34fec"></script>
   </body>
 </html>

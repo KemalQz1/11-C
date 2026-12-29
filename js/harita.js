@@ -67,7 +67,7 @@ function haritayiCiz(tarih, sehir, cisimler) {
   cizim.textAlign = "center";
   cizim.textBaseline = "middle";
   cizim.font = "600 17px Jost, sans-serif";
-  const yonHarfleri = { 0: "K", 90: "D", 180: "G", 270: "B" };
+  const yonHarfleri = { 0: c`K`, 90: c`D`, 180: c`G`, 270: c`B` };
   for (let aci = 0; aci < 360; aci += 10) {
     const x = -Math.sin(aci * DERECE);
     const y = -Math.cos(aci * DERECE);
@@ -169,7 +169,7 @@ function listeyiYaz(cisimler) {
       if (mobilCihaz) ad.href = `pusula.html?hedef=${encodeURIComponent(cisim.ad)}`;
       ad.textContent = cisim.ad;
       const yer = document.createElement("span");
-      yer.textContent = `${yonAdi(cisim.azimut)}, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
+      yer.textContent = c`${yonAdi(cisim.azimut)}, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
       satir.append(ad, yer);
       return satir;
     });
@@ -181,10 +181,8 @@ function guncelle() {
   const tarih = seciliAn();
   const cisimler = adliCisimler(tarih, sehir);
   const gunesYuksekligi = gokCismiKonumu("Sun", tarih, sehir).yukseklik;
-  const saat = tarih
-    .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
-    .replace(":", ".");
-  const gun = tarih.toLocaleDateString("tr-TR", {
+  const saat = saatMetni(tarih);
+  const gun = tarih.toLocaleDateString(DIL_KODU, {
     day: "numeric",
     month: "long",
     weekday: "long",
@@ -200,7 +198,7 @@ function guncelle() {
   saatSecimi.setAttribute("aria-valuetext", `${gun}, ${saat}`);
   tuval.setAttribute(
     "aria-label",
-    `${sehir.ad} için ${gun} saat ${saat} gökyüzü haritası. En parlak cisimler listede yazıyor.`,
+    c`${sehir.ad} için ${gun} saat ${saat} gökyüzü haritası. En parlak cisimler listede yazıyor.`,
   );
 }
 
@@ -210,12 +208,7 @@ function geceBilgisiniYaz() {
   const gozlemci = new Astronomy.Observer(sehir.enlem, sehir.boylam, 0);
   const ogle = new Date(geceBasi.getTime() - 6 * SAAT);
   const geceYarisi = new Date(geceBasi.getTime() + 6 * SAAT);
-  const saatYaz = (olay) =>
-    olay
-      ? olay.date
-          .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
-          .replace(":", ".")
-      : "–";
+  const saatYaz = (olay) => (olay ? saatMetni(olay.date) : "–");
   const yaz = (alan, metin) => {
     document.querySelector(`[data-gece="${alan}"]`).textContent = metin;
   };
@@ -224,25 +217,24 @@ function geceBilgisiniYaz() {
   yaz("dogum", saatYaz(Astronomy.SearchRiseSet("Sun", gozlemci, 1, geceYarisi, 1)));
 
   // Bu satırdaki her sayı seçilen ilin enlem ve boylamından gelir.
-  const virgullu = (sayi) => sayi.toFixed(2).replace(".", ",");
   document.getElementById("ilBilgisi").textContent =
-    `${sehir.ad}: ${virgullu(sehir.enlem)}° kuzey, ${virgullu(sehir.boylam)}° doğu. ` +
-    `Kutup Yıldızı burada ufuktan yaklaşık ${sehir.enlem.toFixed(1).replace(".", ",")}° yukarıda durur.`;
+    c`${sehir.ad}: ${sayiMetni(sehir.enlem, 2)}° kuzey, ${sayiMetni(sehir.boylam, 2)}° doğu. Kutup Yıldızı burada ufuktan yaklaşık ${sayiMetni(sehir.enlem, 1)}° yukarıda durur.`;
 
   // Evre açısı: 0 yeni ay, 90 ilk dördün, 180 dolunay, 270 son dördün
   const evre = Astronomy.MoonPhase(geceYarisi);
   const evreAdlari = [
-    "Yeni ay",
-    "Büyüyen hilal",
-    "İlk dördün",
-    "Büyüyen şişkin ay",
-    "Dolunay",
-    "Küçülen şişkin ay",
-    "Son dördün",
-    "Küçülen hilal",
+    c`Yeni ay`,
+    c`Büyüyen hilal`,
+    c`İlk dördün`,
+    c`Büyüyen şişkin ay`,
+    c`Dolunay`,
+    c`Küçülen şişkin ay`,
+    c`Son dördün`,
+    c`Küçülen hilal`,
   ];
-  yaz("ayAdi", `Ay: ${evreAdlari[Math.round(evre / 45) % 8].toLocaleLowerCase("tr-TR")}`);
-  yaz("ay", `%${Math.round(Astronomy.Illumination("Moon", geceYarisi).phase_fraction * 100)} aydınlık`);
+  const evreAdi = evreAdlari[Math.round(evre / 45) % 8];
+  yaz("ayAdi", c`Ay: ${DIL === "de" ? evreAdi : evreAdi.toLocaleLowerCase(DIL_KODU)}`); // Almancada adlar büyük harfle başlar
+  yaz("ay", c`%${Math.round(Astronomy.Illumination("Moon", geceYarisi).phase_fraction * 100)} aydınlık`);
   const buyuyor = evre < 180;
   const kosinus = Math.cos(evre * DERECE);
   const icKavis = Math.abs(kosinus) * 16;
@@ -257,7 +249,7 @@ function oynatmayiDurdur() {
   oynatmaAdimi = null;
   oynatDugmesi.setAttribute("aria-pressed", "false");
   oynatDugmesi.querySelector("i").className = "bi bi-play-fill";
-  oynatDugmesi.querySelector("span").textContent = "Geceyi oynat";
+  oynatDugmesi.querySelector("span").textContent = c`Geceyi oynat`;
   guncelle();
 }
 
@@ -266,7 +258,7 @@ function geceyiOynat() {
   oynatmaAdimi = saatSecimi.valueAsNumber >= SON_ADIM ? 0 : saatSecimi.valueAsNumber;
   oynatDugmesi.setAttribute("aria-pressed", "true");
   oynatDugmesi.querySelector("i").className = "bi bi-pause-fill";
-  oynatDugmesi.querySelector("span").textContent = "Durdur";
+  oynatDugmesi.querySelector("span").textContent = c`Durdur`;
   let oncekiKare = performance.now();
   const kare = (simdi) => {
     if (oynatmaAdimi === null) return;

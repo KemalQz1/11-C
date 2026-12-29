@@ -11,11 +11,6 @@ const ADIM = 200;
 let tutulma = null;
 let oynuyor = false;
 
-const saniyesizSaat = (tarih) =>
-  tarih
-    .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
-    .replace(":", ".");
-
 /** O anda Ay'ın Güneş'e göre yeri ve Güneş yüzeyinin örtülen oranı. */
 function tutulmaAni(tarih, sehir) {
   const gozlemci = new Astronomy.Observer(sehir.enlem, sehir.boylam, 0);
@@ -54,11 +49,11 @@ function kareyiGoster() {
   });
   document.getElementById("tutulmaKaranlik").setAttribute("opacity", (oran * 0.45).toFixed(3));
   const yuzde = Math.round(oran * 100);
-  document.getElementById("anSaat").textContent = saniyesizSaat(an);
-  document.getElementById("anOran").textContent = `%${yuzde}`;
+  document.getElementById("anSaat").textContent = saatMetni(an);
+  document.getElementById("anOran").textContent = yuzdeMetni(yuzde);
   document.getElementById("anYer").textContent =
-    `Güneş ${yonAdi(gunes.azimut)} yönünde, ufuktan ${Math.round(gunes.yukseklik)}° yukarıda.`;
-  tutulmaZamani.setAttribute("aria-valuetext", `Saat ${saniyesizSaat(an)}, yüzde ${yuzde} örtülü`);
+    c`Güneş ${yonAdi(gunes.azimut)} yönünde, ufuktan ${Math.round(gunes.yukseklik)}° yukarıda.`;
+  tutulmaZamani.setAttribute("aria-valuetext", c`Saat ${saatMetni(an)}, yüzde ${yuzde} örtülü`);
 }
 
 function iliGoster() {
@@ -82,7 +77,7 @@ function iliGoster() {
   document.getElementById("tutSon").textContent = son;
   document.getElementById("tutOran").textContent = oran;
   document.getElementById("tutulmaOzet").textContent =
-    `${sehir.ek} göğünde saat ${orta} olduğunda Güneş yüzeyinin yüzde ${oran.slice(1)} kadarı örtülecek.`;
+    c`${sehir.ek} göğünde saat ${orta} olduğunda Güneş yüzeyinin yüzde ${oran.replace(/[%\s]/g, "")} kadarı örtülecek.`;
   document.querySelector("tr.table-active")?.classList.remove("table-active");
   satir.classList.add("table-active");
   tutulmaHaritasi.querySelector(".secili")?.classList.remove("secili");
@@ -98,10 +93,10 @@ function geriSay() {
   document.getElementById("sayac").classList.toggle("d-none", kalan <= 0);
   const durum = document.getElementById("sayacDurum");
   if (kalan <= 0) {
-    durum.textContent = Date.now() < tutulma.bitis ? "Tutulma şu anda sürüyor!" : "Bu tutulma sona erdi.";
+    durum.textContent = Date.now() < tutulma.bitis ? c`Tutulma şu anda sürüyor!` : c`Bu tutulma sona erdi.`;
     return;
   }
-  durum.textContent = `${tutulma.sehir.ad} için tutulmanın başlamasına`;
+  durum.textContent = c`${tutulma.sehir.ad} için tutulmanın başlamasına`;
   const parcalar = {
     gun: Math.floor(kalan / 86400),
     saat: Math.floor(kalan / 3600) % 24,
@@ -118,7 +113,7 @@ function oynatmayiAyarla(acik) {
   oynuyor = acik;
   tutulmaOynat.setAttribute("aria-pressed", String(acik));
   tutulmaOynat.querySelector("i").className = `bi bi-${acik ? "pause" : "play"}-fill`;
-  tutulmaOynat.querySelector("span").textContent = acik ? "Durdur" : "Tutulmayı oynat";
+  tutulmaOynat.querySelector("span").textContent = acik ? c`Durdur` : c`Tutulmayı oynat`;
 }
 
 tutulmaOynat.addEventListener("click", () => {
@@ -147,32 +142,16 @@ tutulmaZamani.addEventListener("input", () => {
 
 /* ---------- Takvime ekle ve paylaş ---------- */
 document.getElementById("takvimeEkle").addEventListener("click", () => {
-  const damga = (tarih) => tarih.toISOString().replace(/[-:]|\.\d+/g, "");
   const oran = document.getElementById("tutOran").textContent;
-  const satirlar = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Yildiz Defteri//Tutulma//TR",
-    "BEGIN:VEVENT",
-    `UID:tutulma-2027-${tutulmaIli.value}@yildiz-defteri`,
-    `DTSTAMP:${damga(new Date())}`,
-    `DTSTART:${damga(tutulma.basla)}`,
-    `DTEND:${damga(tutulma.bitis)}`,
-    `SUMMARY:Güneş tutulması (${tutulma.sehir.ad})`,
-    `DESCRIPTION:En çok ${oran} örtülecek\\, saat ${saniyesizSaat(tutulma.orta)}. Tutulma gözlüğü olmadan bakma.`,
-    "BEGIN:VALARM",
-    "TRIGGER:-P7D",
-    "ACTION:DISPLAY",
-    "DESCRIPTION:Tutulma gözlüğünü hazırla",
-    "END:VALARM",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ];
-  const baglanti = document.createElement("a");
-  baglanti.href = URL.createObjectURL(new Blob([satirlar.join("\r\n")], { type: "text/calendar" }));
-  baglanti.download = `gunes-tutulmasi-${tutulmaIli.value}.ics`;
-  baglanti.click();
-  setTimeout(() => URL.revokeObjectURL(baglanti.href), 10000);
+  takvimDosyasiIndir({
+    kimlik: `gunes-tutulmasi-${tutulmaIli.value}`,
+    basla: tutulma.basla,
+    bitis: tutulma.bitis,
+    baslik: c`Güneş tutulması (${tutulma.sehir.ad})`,
+    aciklama: c`En çok ${oran} örtülecek, saat ${saatMetni(tutulma.orta)}. Tutulma gözlüğü olmadan bakma.`,
+    uyariZamani: "-P7D",
+    uyari: c`Tutulma gözlüğünü hazırla`,
+  });
 });
 
 document.getElementById("tutulmaPaylas").addEventListener("click", async (olay) => {
@@ -181,13 +160,13 @@ document.getElementById("tutulmaPaylas").addEventListener("click", async (olay) 
   const metin = document.getElementById("tutulmaOzet").textContent;
   try {
     if (navigator.share) {
-      await navigator.share({ title: "2 Ağustos 2027 Güneş tutulması", text: metin, url: adres });
+      await navigator.share({ title: c`2 Ağustos 2027 Güneş tutulması`, text: metin, url: adres });
     } else {
       await navigator.clipboard.writeText(`${metin} ${adres}`);
-      dugme.querySelector("span").textContent = "Bağlantı kopyalandı";
+      dugme.querySelector("span").textContent = c`Bağlantı kopyalandı`;
     }
   } catch (hata) {
-    if (hata.name !== "AbortError") dugme.querySelector("span").textContent = "Kopyalanamadı";
+    if (hata.name !== "AbortError") dugme.querySelector("span").textContent = c`Kopyalanamadı`;
   }
 });
 

@@ -37,9 +37,7 @@ function dogusSaati(ad) {
   for (let dakika = 10; dakika <= 24 * 60; dakika += 10) {
     const tarih = new Date(Date.now() + dakika * DAKIKA);
     if (tumCisimler(tarih, sehir).find((cisim) => cisim.ad === ad).yukseklik > 3) {
-      return tarih
-        .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
-        .replace(":", ".");
+      return saatMetni(tarih);
     }
   }
   return null;
@@ -73,13 +71,13 @@ function hedefBilgisiniYaz() {
   const hedef = seciliHedef();
   const bilgi = document.getElementById("hedefBilgi");
   if (hedef.yukseklik > 3) {
-    bilgi.textContent = `${hedef.ad} şu an ${yonAdi(hedef.azimut)} yönünde, ufuktan ${Math.round(hedef.yukseklik)}° yukarıda.`;
+    bilgi.textContent = c`${hedef.ad} şu an ${yonAdi(hedef.azimut)} yönünde, ufuktan ${Math.round(hedef.yukseklik)}° yukarıda.`;
     return;
   }
   const saat = dogusSaati(hedef.ad);
   bilgi.textContent = saat
-    ? `${hedef.ad} şu an görünmüyor, ufka çok yakın ya da altında. Saat ${saat} gibi yükselmiş olacak.`
-    : `${hedef.ad} bugün bu ilden görünmüyor.`;
+    ? c`${hedef.ad} şu an görünmüyor, ufka çok yakın ya da altında. Saat ${saat} gibi yükselmiş olacak.`
+    : c`${hedef.ad} bugün bu ilden görünmüyor.`;
 }
 
 function pusulayiCiz() {
@@ -100,8 +98,8 @@ function pusulayiCiz() {
 
   const hedef = seciliHedef();
   if (hedef.yukseklik <= 3) {
-    yaz(mesajKutusu, `${hedef.ad} şu an görünmüyor`);
-    yaz(altMesaj, "Listeden başka bir hedef seç.");
+    yaz(mesajKutusu, c`${hedef.ad} şu an görünmüyor`);
+    yaz(altMesaj, c`Listeden başka bir hedef seç.`);
     return;
   }
 
@@ -122,20 +120,20 @@ function pusulayiCiz() {
   document.getElementById("pusulaDurum").classList.toggle("isabet", isabet);
 
   if (isabet) {
-    yaz(mesajKutusu, `${hedef.ad} tam karşında!`);
-    yaz(altMesaj, "Telefonu indir ve aynı yere bak.");
+    yaz(mesajKutusu, c`${hedef.ad} tam karşında!`);
+    yaz(altMesaj, c`Telefonu indir ve aynı yere bak.`);
   } else if (Math.abs(donus) > 10 && hedef.yukseklik < 80) {
-    yaz(mesajKutusu, `${donus > 0 ? "Sağa" : "Sola"} dön`);
-    yaz(altMesaj, `Yaklaşık ${Math.round(Math.abs(donus) / 5) * 5}° kaldı.`);
+    yaz(mesajKutusu, donus > 0 ? c`Sağa dön` : c`Sola dön`);
+    yaz(altMesaj, c`Yaklaşık ${Math.round(Math.abs(donus) / 5) * 5}° kaldı.`);
   } else if (!kaldirildi) {
-    yaz(mesajKutusu, "Doğru yöndesin, telefonu kaldır");
+    yaz(mesajKutusu, c`Doğru yöndesin, telefonu kaldır`);
     yaz(
       altMesaj,
-      `Arka kamerayı göğe doğrult. ${hedef.ad} ufuktan ${Math.round(hedef.yukseklik)}° yukarıda.`,
+      c`Arka kamerayı göğe doğrult. ${hedef.ad} ufuktan ${Math.round(hedef.yukseklik)}° yukarıda.`,
     );
   } else {
-    yaz(mesajKutusu, kalkis > 0 ? "Biraz yukarı" : "Biraz aşağı");
-    yaz(altMesaj, `Yaklaşık ${Math.max(5, Math.round(Math.abs(kalkis) / 5) * 5)}° kaldı.`);
+    yaz(mesajKutusu, kalkis > 0 ? c`Biraz yukarı` : c`Biraz aşağı`);
+    yaz(altMesaj, c`Yaklaşık ${Math.max(5, Math.round(Math.abs(kalkis) / 5) * 5)}° kaldı.`);
   }
 }
 
@@ -155,15 +153,15 @@ function elleAyarIste() {
   const cisim = ayarCismi();
   if (!cisim) {
     yardimGoster(
-      "Bu tarayıcı kuzeyi bilmiyor",
-      "Bağlantıyı kopyalayıp telefonundaki başka bir tarayıcıda aç.",
+      c`Bu tarayıcı kuzeyi bilmiyor`,
+      c`Bağlantıyı kopyalayıp telefonundaki başka bir tarayıcıda aç.`,
     );
     return;
   }
-  yaz(mesajKutusu, "Bir kez ayarlayalım");
+  yaz(mesajKutusu, c`Bir kez ayarlayalım`);
   yaz(
     altMesaj,
-    `${cisim.ad} ${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda.`,
+    c`${cisim.ad} ${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda.`,
   );
   document.getElementById("ayarCismi").textContent = cisim.ad;
   ayarKutusu.classList.remove("d-none");
@@ -174,8 +172,8 @@ function elleAyarla() {
   const cisim = ayarCismi();
   if (!cisim || !yonSensoru.elleAyarla(cisim.azimut)) return;
   ayarKutusu.classList.add("d-none");
-  yaz(mesajKutusu, "Ayarlandı");
-  yaz(altMesaj, "Şimdi hedefini seç ve telefonun yönlendirmesini izle.");
+  yaz(mesajKutusu, c`Ayarlandı`);
+  yaz(altMesaj, c`Şimdi hedefini seç ve telefonun yönlendirmesini izle.`);
 }
 
 async function pusulayiBaslat() {
@@ -183,27 +181,27 @@ async function pusulayiBaslat() {
   const izin = await yonSensoru.izinIste();
   if (izin === "yok") {
     yardimGoster(
-      "Bu tarayıcı sensöre ulaşamıyor",
-      "Bağlantıyı kopyalayıp telefonundaki başka bir tarayıcıda aç.",
+      c`Bu tarayıcı sensöre ulaşamıyor`,
+      c`Bağlantıyı kopyalayıp telefonundaki başka bir tarayıcıda aç.`,
     );
     return;
   }
   if (izin === "izin") {
     yardimGoster(
-      "Pusula için izin gerekiyor",
-      "Bu sekmeyi kapatıp sayfayı yeniden aç, başlata dokun ve “İzin Ver”i seç. İzin penceresi çıkmıyorsa bağlantıyı başka bir tarayıcıda aç.",
+      c`Pusula için izin gerekiyor`,
+      c`Bu sekmeyi kapatıp sayfayı yeniden aç, başlata dokun ve “İzin Ver”i seç. İzin penceresi çıkmıyorsa bağlantıyı başka bir tarayıcıda aç.`,
     );
     return;
   }
   baslatDugmesi.classList.add("d-none");
-  yaz(mesajKutusu, "Sensör bekleniyor");
-  yaz(altMesaj, "Telefonu yatay tut.");
+  yaz(mesajKutusu, c`Sensör bekleniyor`);
+  yaz(altMesaj, c`Telefonu yatay tut.`);
   const sonuc = await yonSensoru.dinle(sensorOkundu);
   if (sonuc === "elle") elleAyarIste();
   if (sonuc === "sessiz") {
     yardimGoster(
-      "Pusula sensörü yanıt vermiyor",
-      "Tarayıcının site ayarlarında “Hareket sensörleri”ne izin ver ya da bağlantıyı başka bir tarayıcıda aç. Bazı telefonlarda pusula sensörü yoktur.",
+      c`Pusula sensörü yanıt vermiyor`,
+      c`Tarayıcının site ayarlarında “Hareket sensörleri”ne izin ver ya da bağlantıyı başka bir tarayıcıda aç. Bazı telefonlarda pusula sensörü yoktur.`,
     );
   }
 }
@@ -213,7 +211,7 @@ document.getElementById("baglantiKopyala").addEventListener("click", async (olay
   const adres = location.href;
   try {
     await navigator.clipboard.writeText(adres);
-    olay.target.textContent = "Kopyalandı";
+    olay.target.textContent = c`Kopyalandı`;
   } catch {
     olay.target.textContent = adres; // kopyalama engelliyse adres elle seçilebilsin
   }
@@ -231,18 +229,18 @@ function gokyuzunuTazele() {
   const gruplar = yukarida.map((cisim) => cisim.ad).join();
   if (gruplar !== sonGruplar) {
     sonGruplar = gruplar;
-    const istenen = hedefSecimi.value || new URLSearchParams(location.search).get("hedef");
+    const istenen = hedefSecimi.value || c(new URLSearchParams(location.search).get("hedef") ?? "");
     const grup = (etiket, liste) => {
       const oge = document.createElement("optgroup");
       oge.label = etiket;
       oge.append(
         ...liste.map(
-          (cisim) => new Option(cisim.arac ? `${cisim.ad} (${cisim.arac} gerekir)` : cisim.ad, cisim.ad),
+          (cisim) => new Option(cisim.arac ? c`${cisim.ad} (${cisim.arac} gerekir)` : cisim.ad, cisim.ad),
         ),
       );
       return oge;
     };
-    hedefSecimi.replaceChildren(grup("Şu an yukarıda", yukarida), grup("Şu an görünmüyor", asagida));
+    hedefSecimi.replaceChildren(grup(c`Şu an yukarıda`, yukarida), grup(c`Şu an görünmüyor`, asagida));
     const varsayilan = (yukarida[0] ?? cisimler[0]).ad;
     hedefSecimi.value = cisimler.some((cisim) => cisim.ad === istenen) ? istenen : varsayilan;
   }

@@ -39,20 +39,20 @@ const GEZEGENLER = [
 /** Listedeki bütün cisimlerin o anki yönü ve yüksekliği; ufkun altındakiler dahil. */
 function tumCisimler(tarih, sehir) {
   const yildizlar = PARLAK_YILDIZLAR.map(([ad, sagAciklik, dikAciklik, kadir]) => ({
-    ad,
+    ad: c(ad),
     kadir,
     tur: "yildiz",
     ...yildizKonumu(sagAciklik, dikAciklik, tarih, sehir),
   }));
   const gezegenler = GEZEGENLER.map(([ad, cisim, renk, arac]) => ({
-    ad,
+    ad: c(ad),
     renk,
-    arac,
+    arac: arac && c(arac),
     kadir: Astronomy.Illumination(cisim, tarih).mag,
     tur: "gezegen",
     ...gokCismiKonumu(cisim, tarih, sehir),
   }));
-  const ay = { ad: "Ay", kadir: -12, tur: "ay", ...gokCismiKonumu("Moon", tarih, sehir) };
+  const ay = { ad: c`Ay`, kadir: -12, tur: "ay", ...gokCismiKonumu("Moon", tarih, sehir) };
   return [ay, ...gezegenler, ...yildizlar];
 }
 

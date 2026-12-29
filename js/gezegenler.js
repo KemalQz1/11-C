@@ -11,22 +11,22 @@ const ISIK_HIZI = 299792.458; // km/sn
 let sistemOynuyor = false;
 
 const TAKIMYILDIZLARI = {
-  Psc: "Balıklar",
-  Ari: "Koç",
-  Tau: "Boğa",
-  Gem: "İkizler",
-  Cnc: "Yengeç",
-  Leo: "Aslan",
-  Vir: "Başak",
-  Lib: "Terazi",
-  Sco: "Akrep",
-  Oph: "Yılancı",
-  Sgr: "Yay",
-  Cap: "Oğlak",
-  Aqr: "Kova",
-  Cet: "Balina",
-  Ori: "Avcı",
-  Sex: "Altılık",
+  Psc: c`Balıklar`,
+  Ari: c`Koç`,
+  Tau: c`Boğa`,
+  Gem: c`İkizler`,
+  Cnc: c`Yengeç`,
+  Leo: c`Aslan`,
+  Vir: c`Başak`,
+  Lib: c`Terazi`,
+  Sco: c`Akrep`,
+  Oph: c`Yılancı`,
+  Sgr: c`Yay`,
+  Cap: c`Oğlak`,
+  Aqr: c`Kova`,
+  Cet: c`Balina`,
+  Ori: c`Avcı`,
+  Sex: c`Altılık`,
 };
 
 /* ---------- Yukarıdan bakılan Güneş Sistemi ---------- */
@@ -40,7 +40,7 @@ function sistemiCiz() {
       `translate(${(r * Math.cos(aci)).toFixed(2)} ${(-r * Math.sin(aci)).toFixed(2)})`,
     );
   });
-  const tarih = an.toLocaleDateString("tr-TR", {
+  const tarih = an.toLocaleDateString(DIL_KODU, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -54,7 +54,7 @@ function sistemOynatmaAyarla(acik) {
   sistemOynuyor = acik;
   sistemOynat.setAttribute("aria-pressed", String(acik));
   sistemOynat.querySelector("i").className = `bi bi-${acik ? "pause" : "play"}-fill`;
-  sistemOynat.querySelector("span").textContent = acik ? "Durdur" : "Zamanı ilerlet";
+  sistemOynat.querySelector("span").textContent = acik ? c`Durdur` : c`Zamanı ilerlet`;
 }
 
 sistemOynat.addEventListener("click", () => {
@@ -82,11 +82,6 @@ sistemGunu.addEventListener("input", () => {
 });
 
 /* ---------- Gezegenlerin bu geceki durumu ---------- */
-const gezegenSaati = (tarih) =>
-  tarih
-    .toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })
-    .replace(":", ".");
-
 /** Hava karanlıkken gezegenin en yüksekte olduğu an. 15.00'ten ertesi sabah 09.00'a kadar bakılır. */
 function enIyiAn(cisim, sehir, gunesler) {
   let enIyi = null;
@@ -100,11 +95,11 @@ function enIyiAn(cisim, sehir, gunesler) {
 
 function geceCumlesi(cisim, ad, sehir, gunesler) {
   if (Astronomy.AngleFromSun(cisim, BUGUN) < 10) {
-    return `${ad} bu günlerde gökte Güneş’e çok yakın, görünmez. Aramak için dürbünle Güneş’in yakınına bakma.`;
+    return c`${ad} bu günlerde gökte Güneş’e çok yakın, görünmez. Aramak için dürbünle Güneş’in yakınına bakma.`;
   }
   const an = enIyiAn(cisim, sehir, gunesler);
-  if (!an) return "Bu gecenin kalan karanlık saatlerinde ufkun altında ya da ufka çok yakın.";
-  return `En iyi saat ${gezegenSaati(an.an)}: ${yonAdi(an.azimut)} yönünde, ufuktan ${Math.round(an.yukseklik)}° yukarıda.`;
+  if (!an) return c`Bu gecenin kalan karanlık saatlerinde ufkun altında ya da ufka çok yakın.`;
+  return c`En iyi saat ${saatMetni(an.an)}: ${yonAdi(an.azimut)} yönünde, ufuktan ${Math.round(an.yukseklik)}° yukarıda.`;
 }
 
 function gezegenleriYaz() {
@@ -125,9 +120,8 @@ function gezegenleriYaz() {
     const ekvator = Astronomy.Equator(cisim, simdi, gozlemci, false, true);
     const km = ekvator.dist * Astronomy.KM_PER_AU;
     const dakika = km / ISIK_HIZI / 60;
-    const isik =
-      dakika < 60 ? `${Math.round(dakika)} dakika` : `${(dakika / 60).toFixed(1).replace(".", ",")} saat`;
-    yaz("uzaklik", `${Math.round(km / 1e6).toLocaleString("tr-TR")} milyon km`);
+    const isik = dakika < 60 ? c`${Math.round(dakika)} dakika` : c`${sayiMetni(dakika / 60, 1)} saat`;
+    yaz("uzaklik", c`${Math.round(km / 1e6).toLocaleString(DIL_KODU)} milyon km`);
     yaz("isik", isik);
     const yildiz = TAKIMYILDIZLARI[Astronomy.Constellation(ekvator.ra, ekvator.dec).symbol];
     yaz("takimyildiz", yildiz ?? "–");
@@ -138,8 +132,8 @@ function gezegenleriYaz() {
     yaz(
       "simdi",
       yukarida
-        ? `Şu an ${yonAdi(konum.azimut)} yönünde, ufuktan ${Math.round(konum.yukseklik)}° yukarıda.`
-        : "Şu an ufkun altında.",
+        ? c`Şu an ${yonAdi(konum.azimut)} yönünde, ufuktan ${Math.round(konum.yukseklik)}° yukarıda.`
+        : c`Şu an ufkun altında.`,
     );
     satir.querySelector("[data-alan=git]").classList.toggle("d-none", konum.yukseklik <= 3);
   });

@@ -1,0 +1,1461 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya yalnızca hava tahmini için bağlanılır -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.open-meteo.com; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Yıldız Defteri: что на небе этой ночью?</title>
+    <meta
+      content="Путеводитель по небу Турции без телескопа: живая карта звёзд, созвездия и дневник наблюдений."
+      name="description"
+    />
+    <meta content="Yıldız Defteri: что на небе этой ночью?" property="og:title" />
+    <meta
+      content="Путеводитель по небу Турции без телескопа: живая карта звёзд, созвездия и дневник наблюдений."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="ru_RU" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/ru.js?v=8be0b512"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/index.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/index.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/index.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/index.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/index.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Перейти к содержанию</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Главное меню" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Открыть или закрыть меню"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="index.html">Главная</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Этой ночью</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Небо</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Атлас</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Планеты</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Компас</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Календарь</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Затмение</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Галерея</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Источники</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Тема"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Тема</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">День</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Ночь</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Красный свет (для наблюдений)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Язык"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Язык</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../index.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/index.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="ru"
+                      hreflang="ru"
+                      data-dil="ru"
+                      href="../ru/index.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Другие языки…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Дневник"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Дневник</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <!-- Giriş: bu gecenin gökyüzü -->
+      <section
+        aria-labelledby="girisBaslik"
+        class="position-relative text-body gece-zemin"
+        data-bs-theme="dark"
+      >
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1800"
+          src="../img/manzara-ana.webp"
+          width="2000"
+        />
+        <!-- Duyuru -->
+        <div class="container position-relative pt-3">
+          <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
+            <strong>2 августа 2027 года будет солнечное затмение.</strong> В Турции оно будет частным.
+            <a class="alert-link" href="tutulma.html">Обратный отсчёт и время в вашей провинции</a
+            ><button
+              aria-label="Duyuruyu kapat"
+              class="btn-close"
+              data-bs-dismiss="alert"
+              type="button"
+            ></button>
+          </div>
+        </div>
+        <div class="container position-relative pt-4 pt-lg-5 manzara-pay">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-5">
+              <h1 class="display-4 mb-3 acilis-baslik" id="girisBaslik">
+                Что этой ночью на небе: <span id="sehirEki">Ankara</span>
+              </h1>
+              <p class="lead metin">
+                Мы оцениваем ночь по облакам, Луне и темноте. Провинцию можно сменить под картой.
+              </p>
+              <a
+                class="gece-ozet d-flex align-items-center gap-3 text-reset text-decoration-none border-top border-bottom py-3 mb-3"
+                href="gece.html"
+                ><span class="puan-kutusu puan-buyuk rakam" data-basamak="0" id="ozetPuan">–</span
+                ><span
+                  ><span class="visually-hidden">Оценка ночи из 10.</span
+                  ><strong class="d-block fs-5" id="ozetKarar">Смотрим на облака</strong
+                  ><span id="ozetNeden">Прогноз появится через несколько секунд.</span></span
+                ></a
+              >
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <a class="btn btn-primary btn-lg" href="gece.html">План на эту ночь</a
+                ><a class="btn btn-outline-primary btn-lg yalniz-mobil" href="gokyuzu.html"
+                  >Смотреть с камерой</a
+                ><a class="btn btn-outline-primary btn-lg yalniz-masaustu" href="gokyuzu.html"
+                  >Исследовать небо</a
+                >
+              </div>
+              <h2 class="h5 mb-1">Самое яркое в <span id="listeSaat">21:00</span></h2>
+              <ul class="list-group list-group-flush" id="parlakListe"></ul>
+            </div>
+            <div class="col-lg-7">
+              <canvas
+                aria-label="Карта неба"
+                class="gok-haritasi mx-auto"
+                id="gokHaritasi"
+                role="img"
+              ></canvas>
+              <noscript
+                ><p class="alert alert-info">
+                  Включите JavaScript в браузере, чтобы увидеть живую карту.
+                </p></noscript
+              >
+              <div class="row g-3 align-items-end justify-content-center mt-1">
+                <div class="col-sm-4">
+                  <label class="form-label" for="haritaSehir">Провинция</label
+                  ><select class="form-select" id="haritaSehir">
+                    <option value="adana">Adana</option>
+                    <option value="adiyaman">Adıyaman</option>
+                    <option value="afyonkarahisar">Afyonkarahisar</option>
+                    <option value="agri">Ağrı</option>
+                    <option value="aksaray">Aksaray</option>
+                    <option value="amasya">Amasya</option>
+                    <option selected="" value="ankara">Ankara</option>
+                    <option value="antalya">Antalya</option>
+                    <option value="ardahan">Ardahan</option>
+                    <option value="artvin">Artvin</option>
+                    <option value="aydin">Aydın</option>
+                    <option value="balikesir">Balıkesir</option>
+                    <option value="bartin">Bartın</option>
+                    <option value="batman">Batman</option>
+                    <option value="bayburt">Bayburt</option>
+                    <option value="bilecik">Bilecik</option>
+                    <option value="bingol">Bingöl</option>
+                    <option value="bitlis">Bitlis</option>
+                    <option value="bolu">Bolu</option>
+                    <option value="burdur">Burdur</option>
+                    <option value="bursa">Bursa</option>
+                    <option value="canakkale">Çanakkale</option>
+                    <option value="cankiri">Çankırı</option>
+                    <option value="corum">Çorum</option>
+                    <option value="denizli">Denizli</option>
+                    <option value="diyarbakir">Diyarbakır</option>
+                    <option value="duzce">Düzce</option>
+                    <option value="edirne">Edirne</option>
+                    <option value="elazig">Elazığ</option>
+                    <option value="erzincan">Erzincan</option>
+                    <option value="erzurum">Erzurum</option>
+                    <option value="eskisehir">Eskişehir</option>
+                    <option value="gaziantep">Gaziantep</option>
+                    <option value="giresun">Giresun</option>
+                    <option value="gumushane">Gümüşhane</option>
+                    <option value="hakkari">Hakkâri</option>
+                    <option value="hatay">Hatay</option>
+                    <option value="igdir">Iğdır</option>
+                    <option value="isparta">Isparta</option>
+                    <option value="istanbul">İstanbul</option>
+                    <option value="izmir">İzmir</option>
+                    <option value="kahramanmaras">Kahramanmaraş</option>
+                    <option value="karabuk">Karabük</option>
+                    <option value="karaman">Karaman</option>
+                    <option value="kars">Kars</option>
+                    <option value="kastamonu">Kastamonu</option>
+                    <option value="kayseri">Kayseri</option>
+                    <option value="kilis">Kilis</option>
+                    <option value="kirikkale">Kırıkkale</option>
+                    <option value="kirklareli">Kırklareli</option>
+                    <option value="kirsehir">Kırşehir</option>
+                    <option value="kocaeli">Kocaeli</option>
+                    <option value="konya">Konya</option>
+                    <option value="kutahya">Kütahya</option>
+                    <option value="malatya">Malatya</option>
+                    <option value="manisa">Manisa</option>
+                    <option value="mardin">Mardin</option>
+                    <option value="mersin">Mersin</option>
+                    <option value="mugla">Muğla</option>
+                    <option value="mus">Muş</option>
+                    <option value="nevsehir">Nevşehir</option>
+                    <option value="nigde">Niğde</option>
+                    <option value="ordu">Ordu</option>
+                    <option value="osmaniye">Osmaniye</option>
+                    <option value="rize">Rize</option>
+                    <option value="sakarya">Sakarya</option>
+                    <option value="samsun">Samsun</option>
+                    <option value="siirt">Siirt</option>
+                    <option value="sinop">Sinop</option>
+                    <option value="sivas">Sivas</option>
+                    <option value="sanliurfa">Şanlıurfa</option>
+                    <option value="sirnak">Şırnak</option>
+                    <option value="tekirdag">Tekirdağ</option>
+                    <option value="tokat">Tokat</option>
+                    <option value="trabzon">Trabzon</option>
+                    <option value="tunceli">Tunceli</option>
+                    <option value="usak">Uşak</option>
+                    <option value="van">Van</option>
+                    <option value="yalova">Yalova</option>
+                    <option value="yozgat">Yozgat</option>
+                    <option value="zonguldak">Zonguldak</option>
+                  </select>
+                </div>
+                <div class="col-sm-8">
+                  <label class="form-label" for="haritaSaat"
+                    >Время: <strong class="rakam" id="haritaZaman"></strong></label
+                  ><input
+                    class="form-range"
+                    id="haritaSaat"
+                    max="48"
+                    min="0"
+                    step="1"
+                    type="range"
+                    value="12"
+                  />
+                </div>
+                <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                  <button aria-pressed="false" class="btn btn-outline-primary" id="geceOynat" type="button">
+                    <i aria-hidden="true" class="bi bi-play-fill"></i> <span>Показать ночь</span>
+                  </button>
+                  <div class="form-check form-switch">
+                    <input
+                      checked=""
+                      class="form-check-input"
+                      id="haritaCizgi"
+                      role="switch"
+                      type="checkbox"
+                    /><label class="form-check-label" for="haritaCizgi">Линии созвездий</label>
+                  </div>
+                  <p class="mb-0 d-none" id="aydinlikNotu">
+                    В этот час ещё не совсем темно; слабые звёзды не видны.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Seçilen şehir için bu gecenin saatleri -->
+          <hr class="mt-4" />
+          <dl class="row row-cols-2 row-cols-lg-4 g-3 mb-0" id="geceBilgisi">
+            <div class="col">
+              <dt class="fw-normal">Закат</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="batim">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal">Полная темнота</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="karanlik">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal">Восход</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="dogum">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal" data-gece="ayAdi">Луна</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam d-flex align-items-center gap-2">
+                <svg aria-hidden="true" height="32" viewbox="-17 -17 34 34" width="32">
+                  <circle class="ay-golge" r="16"></circle>
+                  <path class="ay-isik" id="aySekli"></path></svg
+                ><span data-gece="ay">–</span>
+              </dd>
+            </div>
+          </dl>
+          <p class="mt-3 mb-0" id="ilBilgisi"></p>
+        </div>
+      </section>
+      <!-- Yaklaşan gök olayları -->
+      <section aria-labelledby="olayBaslik" class="py-5 d-none" id="olaylarBolumu">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="olayBaslik">Скоро на небе</h2>
+              <p class="metin mb-0">
+                Возможно, в эти дни вы захотите вернуться. Добавьте событие в календарь, и телефон напомнит
+                вечером.
+              </p>
+            </div>
+            <a class="btn btn-outline-primary" href="takvim.html">Все события года</a>
+          </div>
+          <ul class="row g-4 list-unstyled mb-0">
+            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Квадрантиды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 3–4 января</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 80. <span>Свет Луны</span>: <span class="rakam">12%</span>.
+                  <span>Условия</span>: <span>Отличные</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Венера</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>3 января</span></p>
+                <p class="mb-3" data-aciklama="">
+                  На наибольшем видимом удалении от Солнца на утреннем небе. Очень яркая на юго-востоке перед
+                  восходом.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Меркурий</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>3 февраля</span></p>
+                <p class="mb-3" data-aciklama="">
+                  Одни из лучших дней на вечернем небе. Смотрите на западный горизонт после заката.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-11">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Юпитер</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>11 февраля</span></p>
+                <p class="mb-3" data-aciklama="">
+                  В противостоянии: всю ночь на небе и ярче всего в году. Во Льве.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-19">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Марс</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>19 февраля</span></p>
+                <p class="mb-3" data-aciklama="">
+                  В противостоянии и, как Юпитер, во Льве. Оранжевый цвет виден без телескопа.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-04-22">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Лириды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 22–23 апреля</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 18. <span>Свет Луны</span>: <span class="rakam">95%</span>.
+                  <span>Условия</span>: <span>Плохие</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-05-06">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Эта-Аквариды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>6 мая, перед рассветом</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 50. <span>Свет Луны</span>: <span class="rakam">0%</span>.
+                  <span>Условия</span>: <span>Отличные</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-05-28">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Меркурий</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>28 мая</span></p>
+                <p class="mb-3" data-aciklama="">
+                  Снова на наибольшем видимом удалении от Солнца на вечернем небе.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-07-30">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Южные Дельта-Аквариды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 30–31 июля</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 25. <span>Свет Луны</span>: <span class="rakam">9%</span>.
+                  <span>Условия</span>: <span>Отличные</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-08-02">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">2 августа: солнечное затмение</h3>
+                <p class="mb-2 text-body-secondary"><span>Затмение</span>, <span>2 августа</span></p>
+                <p class="mb-3" data-aciklama="">
+                  Во всех 81 провинции затмение будет частным. Нужны специальные очки.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-08-12">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Персеиды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 12–13 августа</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 110. <span>Свет Луны</span>: <span class="rakam">84%</span>.
+                  <span>Условия</span>: <span>Средние</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-09-28">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Нептун</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>28 сентября</span></p>
+                <p class="mb-3" data-aciklama="">
+                  В противостоянии, в Рыбах. Глазом не виден, нужен телескоп.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-10-18">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Сатурн</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>18 октября</span></p>
+                <p class="mb-3" data-aciklama="">
+                  В противостоянии, в Рыбах. Чтобы увидеть кольца, хватит небольшого телескопа.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-10-21">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Ориониды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 21–22 октября</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 20. <span>Свет Луны</span>: <span class="rakam">59%</span>.
+                  <span>Условия</span>: <span>Средние</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-11-17">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Леониды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 17–18 ноября</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 15. <span>Свет Луны</span>: <span class="rakam">82%</span>.
+                  <span>Условия</span>: <span>Плохие</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-11-30">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Уран</h3>
+                <p class="mb-2 text-body-secondary"><span>Планета</span>, <span>30 ноября</span></p>
+                <p class="mb-3" data-aciklama="">
+                  В противостоянии, в Тельце. В бинокль виден как слабая зеленоватая точка.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-12-14">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Геминиды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 14–15 декабря</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 150. <span>Свет Луны</span>: <span class="rakam">98%</span>.
+                  <span>Условия</span>: <span>Плохие</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-12-22">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Урсиды</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Метеорный поток</span>, <span>ночь 22–23 декабря</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Максимум в час</span>: 10. <span>Свет Луны</span>: <span class="rakam">23%</span>.
+                  <span>Условия</span>: <span>Хорошие</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> В мой календарь
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Öne çıkan kartlar -->
+      <section aria-labelledby="kartBaslik" class="py-5">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="kartBaslik">Три первые цели зимнего неба</h2>
+              <p class="metin mb-0">Найдите Орион, а его звёзды приведут вас к двум другим.</p>
+            </div>
+            <a href="atlas.html">Все 20 созвездий атласа</a>
+          </div>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col">
+              <article
+                class="card h-100"
+                data-ad="Орион"
+                data-bilgi="Туманное пятно под поясом — туманность Ориона. Там рождаются новые звёзды, и в тёмном месте она видна без телескопа."
+                data-bulma="На юге найдите три звезды в ряд на равном расстоянии: это Пояс Ориона. Оранжевая звезда выше — Бетельгейзе, бело-голубая ниже — Ригель."
+                data-dik="3"
+                data-latince="Orion"
+                data-parlak="Ригель"
+                data-sag="84"
+                data-takimyildiz="orion"
+                data-yildizlar="Ригель, Бетельгейзе, Беллатрикс"
+                data-zaman="Вечером, декабрь – март"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Орион, карта звёзд"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Зима</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Видно этим вечером</span>
+                  </div>
+                  <h3 class="card-title h4 mb-1">
+                    Орион <small class="text-body-secondary fw-normal" lang="la">Orion</small>
+                  </h3>
+                  <p class="card-text mb-2">Пояс из трёх звёзд в ряд: самая узнаваемая фигура на небе.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Ригель, Бетельгейзе, Беллатрикс
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Подробнее<span class="visually-hidden">: Орион</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article
+                class="card h-100"
+                data-ad="Телец"
+                data-bilgi="Большинство людей насчитывают в Плеядах шесть звёзд. Сколько видите вы, зависит и от глаз, и от темноты неба."
+                data-bulma="Продолжите Пояс Ориона вправо вверх. Первая яркая оранжевая звезда — Альдебаран, чуть дальше крошечное скопление Плеяды."
+                data-dik="17"
+                data-latince="Taurus"
+                data-parlak="Альдебаран"
+                data-sag="67"
+                data-takimyildiz="boga"
+                data-yildizlar="Альдебаран, Эльнат"
+                data-zaman="Вечером, ноябрь – март"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Телец, карта звёзд"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Зима</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Видно этим вечером</span>
+                  </div>
+                  <h3 class="card-title h4 mb-1">
+                    Телец <small class="text-body-secondary fw-normal" lang="la">Taurus</small>
+                  </h3>
+                  <p class="card-text mb-2">
+                    Оранжевый глаз — Альдебаран, а на спине сидит скопление Плеяды.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Альдебаран, Эльнат
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Подробнее<span class="visually-hidden">: Телец</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article
+                class="card h-100"
+                data-ad="Близнецы"
+                data-bilgi="Метеоры Геминиды в середине декабря словно разлетаются из точки возле Кастора."
+                data-bulma="Продолжите линию от Ригеля к Бетельгейзе примерно вдвое. Две яркие звезды рядом — головы близнецов."
+                data-dik="24"
+                data-latince="Gemini"
+                data-parlak="Поллукс"
+                data-sag="109"
+                data-takimyildiz="ikizler"
+                data-yildizlar="Поллукс, Кастор"
+                data-zaman="Вечером, январь – апрель"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Близнецы, карта звёзд"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Зима</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Видно этим вечером</span>
+                  </div>
+                  <h3 class="card-title h4 mb-1">
+                    Близнецы <small class="text-body-secondary fw-normal" lang="la">Gemini</small>
+                  </h3>
+                  <p class="card-text mb-2">Две звезды почти одинаковой яркости: Кастор и Поллукс.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Поллукс, Кастор
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Подробнее<span class="visually-hidden">: Близнецы</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Galeriden seçmeler -->
+      <section aria-labelledby="seckiBaslik" class="py-5 bg-body-tertiary border-top border-bottom">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="seckiBaslik">Небо, построенное по данным</h2>
+              <p class="metin mb-0">Каждая из 10 картин построена по реальным положениям звёзд и планет.</p>
+            </div>
+            <a href="galeri.html">Открыть галерею</a>
+          </div>
+          <div class="row g-3">
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Круговые следы звёзд вокруг одной точки над холмами"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/01-yildiz-izleri.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Млечный Путь и Скорпион поднимаются за силуэтами скал"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/03-yaz-samanyolu.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Семь Солнц по дуге; средние почти закрыты Луной"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/05-gunes-tutulmasi.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Кривая, похожая на цветок с пятью лепестками: путь Венеры вокруг Земли"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/08-venus-dansi.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Etkileşimli bölüm: SSS -->
+      <section aria-labelledby="sssBaslik" class="py-5" id="sss">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <h2 id="sssBaslik">Перед первым наблюдением</h2>
+              <p class="metin">
+                Шесть вопросов, которые чаще всего задают новички. Оденьтесь тепло, уйдите от огней и не
+                спешите.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <div class="accordion" id="sssListe">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru1"
+                      aria-expanded="true"
+                      class="accordion-button"
+                      data-bs-target="#soru1"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      Нужно ли покупать телескоп?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse show" data-bs-parent="#sssListe" id="soru1">
+                    <div class="accordion-body">
+                      Нет. Все созвездия на сайте видны без него. Если хочется что-то купить, начните с
+                      бинокля: в нём лучше видны кратеры Луны, Плеяды и галактика Андромеды.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru2"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru2"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      Как отличить звезду от планеты?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru2">
+                    <div class="accordion-body">
+                      Звёзды мерцают, планеты обычно светят ровно. К тому же планеты всегда держатся одной
+                      полосы, рядом с путём Солнца и Луны. Если сомневаетесь, посмотрите на карту в начале
+                      страницы: планеты там подписаны.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru3"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru3"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      Почему восток на карте слева?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru3">
+                    <div class="accordion-body">
+                      На карту местности мы смотрим сверху, а на карту неба — снизу. Поднимите карту над
+                      головой буквой С к северу, и восток с западом встанут на место.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru4"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru4"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      Как быстро глаза привыкают к темноте?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru4">
+                    <div class="accordion-body">
+                      Примерно за 20–30 минут. Белый свет телефона может сбросить всё к началу. На улице
+                      выберите в меню «Тема» красный свет и убавьте яркость.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru5"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru5"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      Что видно из центра города?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru5">
+                    <div class="accordion-body">
+                      Луну, яркие планеты и самые яркие звёзды. Орион, ковш Большой Медведицы и Летний
+                      треугольник видны и в городе. Для Млечного Пути нужно тёмное место вдали от огней.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru6"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru6"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      Куда попадает то, что я пишу?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru6">
+                    <div class="accordion-body">
+                      Никуда. Сайт запрашивает только прогноз погоды и отправляет для этого лишь координаты
+                      выбранной провинции. Записи хранятся только в вашем браузере. На общем компьютере их
+                      можно удалить в разделе «Дневник».
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Gözlem kayıt formu -->
+      <section aria-labelledby="kayitBaslik" class="py-5 border-top" id="kayit">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <h2 id="kayitBaslik">Запишите наблюдение</h2>
+              <p class="metin">
+                Отметьте, что вы видели. Через несколько месяцев по своим записям вы увидите, как повернулось
+                небо.
+              </p>
+              <p class="small text-body-secondary metin">
+                Запись не отправляется на сервер, она остаётся в этом браузере.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <div aria-live="polite" id="formMesaji"></div>
+              <form class="row g-3" id="kayitFormu" novalidate="">
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitAd">Ваше имя</label
+                  ><input
+                    aria-describedby="kayitAdHata"
+                    autocomplete="name"
+                    class="form-control"
+                    id="kayitAd"
+                    maxlength="60"
+                    name="ad"
+                    required=""
+                    type="text"
+                  />
+                  <div class="invalid-feedback" id="kayitAdHata">Введите имя, не меньше двух букв.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitTarih">Дата наблюдения</label
+                  ><input
+                    aria-describedby="kayitTarihHata"
+                    class="form-control"
+                    id="kayitTarih"
+                    name="tarih"
+                    required=""
+                    type="date"
+                  />
+                  <div class="invalid-feedback" id="kayitTarihHata">Выберите сегодня или прошедший день.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitSehir">Где вы были?</label
+                  ><select
+                    aria-describedby="kayitSehirHata"
+                    class="form-select"
+                    id="kayitSehir"
+                    name="sehir"
+                    required=""
+                  >
+                    <option value="">Выберите провинцию</option>
+                    <option>Adana</option>
+                    <option>Adıyaman</option>
+                    <option>Afyonkarahisar</option>
+                    <option>Ağrı</option>
+                    <option>Aksaray</option>
+                    <option>Amasya</option>
+                    <option>Ankara</option>
+                    <option>Antalya</option>
+                    <option>Ardahan</option>
+                    <option>Artvin</option>
+                    <option>Aydın</option>
+                    <option>Balıkesir</option>
+                    <option>Bartın</option>
+                    <option>Batman</option>
+                    <option>Bayburt</option>
+                    <option>Bilecik</option>
+                    <option>Bingöl</option>
+                    <option>Bitlis</option>
+                    <option>Bolu</option>
+                    <option>Burdur</option>
+                    <option>Bursa</option>
+                    <option>Çanakkale</option>
+                    <option>Çankırı</option>
+                    <option>Çorum</option>
+                    <option>Denizli</option>
+                    <option>Diyarbakır</option>
+                    <option>Düzce</option>
+                    <option>Edirne</option>
+                    <option>Elazığ</option>
+                    <option>Erzincan</option>
+                    <option>Erzurum</option>
+                    <option>Eskişehir</option>
+                    <option>Gaziantep</option>
+                    <option>Giresun</option>
+                    <option>Gümüşhane</option>
+                    <option>Hakkâri</option>
+                    <option>Hatay</option>
+                    <option>Iğdır</option>
+                    <option>Isparta</option>
+                    <option>İstanbul</option>
+                    <option>İzmir</option>
+                    <option>Kahramanmaraş</option>
+                    <option>Karabük</option>
+                    <option>Karaman</option>
+                    <option>Kars</option>
+                    <option>Kastamonu</option>
+                    <option>Kayseri</option>
+                    <option>Kilis</option>
+                    <option>Kırıkkale</option>
+                    <option>Kırklareli</option>
+                    <option>Kırşehir</option>
+                    <option>Kocaeli</option>
+                    <option>Konya</option>
+                    <option>Kütahya</option>
+                    <option>Malatya</option>
+                    <option>Manisa</option>
+                    <option>Mardin</option>
+                    <option>Mersin</option>
+                    <option>Muğla</option>
+                    <option>Muş</option>
+                    <option>Nevşehir</option>
+                    <option>Niğde</option>
+                    <option>Ordu</option>
+                    <option>Osmaniye</option>
+                    <option>Rize</option>
+                    <option>Sakarya</option>
+                    <option>Samsun</option>
+                    <option>Siirt</option>
+                    <option>Sinop</option>
+                    <option>Sivas</option>
+                    <option>Şanlıurfa</option>
+                    <option>Şırnak</option>
+                    <option>Tekirdağ</option>
+                    <option>Tokat</option>
+                    <option>Trabzon</option>
+                    <option>Tunceli</option>
+                    <option>Uşak</option>
+                    <option>Van</option>
+                    <option>Yalova</option>
+                    <option>Yozgat</option>
+                    <option>Zonguldak</option>
+                    <option>За пределами Турции</option>
+                  </select>
+                  <div class="invalid-feedback" id="kayitSehirHata">Выберите провинцию из списка.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitTakimyildiz">Что вы видели?</label
+                  ><select
+                    aria-describedby="kayitTakimyildizHata"
+                    class="form-select"
+                    id="kayitTakimyildiz"
+                    name="takimyildiz"
+                    required=""
+                  >
+                    <option value="">Выберите созвездие или объект</option>
+                    <optgroup label="Takımyıldızlar ve Ülker">
+                      <option>Орион</option>
+                      <option>Телец</option>
+                      <option>Близнецы</option>
+                      <option>Большой Пёс</option>
+                      <option>Заяц</option>
+                      <option>Возничий</option>
+                      <option>Плеяды</option>
+                      <option>Лев</option>
+                      <option>Волопас</option>
+                      <option>Дева</option>
+                      <option>Гидра</option>
+                      <option>Лира</option>
+                      <option>Лебедь</option>
+                      <option>Скорпион</option>
+                      <option>Пегас</option>
+                      <option>Андромеда</option>
+                      <option>Персей</option>
+                      <option>Кит</option>
+                      <option>Большая Медведица</option>
+                      <option>Малая Медведица</option>
+                      <option>Кассиопея</option>
+                    </optgroup>
+                    <optgroup label="Diğer">
+                      <option>Луна</option>
+                      <option>Планета</option>
+                      <option>Метеор</option>
+                    </optgroup>
+                  </select>
+                  <div class="invalid-feedback" id="kayitTakimyildizHata">
+                    Выберите из списка, что вы видели.
+                  </div>
+                </div>
+                <fieldset class="col-12">
+                  <legend class="fs-6 mb-2">Каким было небо?</legend>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="kosulAcik"
+                      name="kosul"
+                      required=""
+                      type="radio"
+                      value="açık"
+                    /><label class="form-check-label" for="kosulAcik">Ясно</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="kosulParcali"
+                      name="kosul"
+                      required=""
+                      type="radio"
+                      value="parçalı bulutlu"
+                    /><label class="form-check-label" for="kosulParcali">Переменная облачность</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      aria-describedby="kosulHata"
+                      class="form-check-input"
+                      id="kosulIsikli"
+                      name="kosul"
+                      required=""
+                      type="radio"
+                      value="şehir ışıklı"
+                    /><label class="form-check-label" for="kosulIsikli">Городские огни</label>
+                    <div class="invalid-feedback" id="kosulHata">Выберите вариант.</div>
+                  </div>
+                </fieldset>
+                <div class="col-12">
+                  <label class="form-label" for="kayitNot">Заметка</label
+                  ><textarea
+                    aria-describedby="kayitNotHata"
+                    class="form-control"
+                    id="kayitNot"
+                    maxlength="600"
+                    name="not"
+                    placeholder="Например: три звезды пояса были очень чёткими, Бетельгейзе заметно оранжевая."
+                    required=""
+                    rows="4"
+                  ></textarea>
+                  <div class="invalid-feedback" id="kayitNotHata">
+                    Напишите заметку не короче 10 символов.
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-primary btn-lg" type="submit">Записать</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Путеводитель по небу без телескопа для всех 81 провинции Турции. Бесплатно, без регистрации и
+              рекламы.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Страницы</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="gece.html">Этой ночью</a></li>
+              <li><a href="gokyuzu.html">Небо</a></li>
+              <li><a href="atlas.html">Атлас</a></li>
+              <li><a href="gezegenler.html">Планеты</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Компас</a></li>
+              <li><a href="takvim.html">Календарь</a></li>
+              <li><a href="tutulma.html">Затмение</a></li>
+              <li><a href="galeri.html">Галерея</a></li>
+              <li><a href="kaynaklar.html">Источники</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Источники</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Откуда берутся данные?</a><br />Прогноз погоды:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Мой дневник наблюдений</h2>
+        <button
+          aria-label="Закрыть дневник"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Дневник пуст. Найдите сегодня созвездие и <a href="index.html#kayit">сделайте первую запись</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Запись удалена.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Вернуть</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Выберите язык</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Закрыть окно"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../index.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/index.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/index.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/index.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/index.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Takımyıldız ayrıntı penceresi: içeriği js/takimyildiz.js doldurur -->
+    <div
+      aria-hidden="true"
+      aria-labelledby="takimyildizBaslik"
+      class="modal fade"
+      id="takimyildizModal"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="takimyildizBaslik">
+              <span data-alan="ad">Созвездие</span>
+              <small class="text-body-secondary fw-normal" data-alan="latince" lang="la"></small>
+            </h2>
+            <button
+              aria-label="Закрыть окно"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Орион: карта с именами главных звёзд"
+                    class="gorsel-kirp"
+                    height="750"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <h3 class="h5">Как найти?</h3>
+                <p data-alan="bulma"></p>
+                <h3 class="h5">А вы знали?</h3>
+                <p data-alan="bilgi"></p>
+                <dl class="mb-0">
+                  <dt>Самая яркая звезда</dt>
+                  <dd data-alan="parlak"></dd>
+                  <dt>Когда лучше видно</dt>
+                  <dd class="mb-0" data-alan="zaman"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-bs-dismiss="modal" type="button">Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/yildiz-verisi.js?v=2954b8b5"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/cisimler.js?v=f5dab2f9"></script>
+    <script src="../js/takimyildiz.js?v=8b74fc74"></script>
+    <script src="../js/harita.js?v=719cfdab"></script>
+    <script src="../js/gece-puani.js?v=8b5e315a"></script>
+    <script src="../js/gece-ozet.js?v=ed9ce09e"></script>
+    <script src="../js/takvim-dosyasi.js?v=2f8dc35f"></script>
+    <script src="../js/olaylar.js?v=51097f27"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

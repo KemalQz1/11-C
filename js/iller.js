@@ -92,3 +92,6 @@ const SEHIRLER = {
   yozgat: { ad: "Yozgat", ek: "Yozgat’ın", enlem: 39.82, boylam: 34.804, sapma: 6.3 },
   zonguldak: { ad: "Zonguldak", ek: "Zonguldak’ın", enlem: 41.451, boylam: 31.793, sapma: 6.4 },
 };
+
+// Türkçe dışındaki dillerde "Ankara’nın" gibi ekli biçimler kullanılmaz.
+if (DIL !== "tr") Object.values(SEHIRLER).forEach((sehir) => (sehir.ek = sehir.ad));

@@ -10,7 +10,7 @@ const sonucYazisi = document.getElementById("atlasSonuc");
 const bosMesaj = document.getElementById("atlasBos");
 let etkinSayfa = 1;
 
-const kucult = (metin) => metin.toLocaleLowerCase("tr-TR");
+const kucult = (metin) => metin.toLocaleLowerCase(DIL_KODU);
 
 function eslesenler() {
   const mevsim = document.querySelector('input[name="mevsim"]:checked').value;
@@ -31,7 +31,7 @@ function sayfalamayiCiz(sayfaSayisi) {
     dugme.type = "button";
     dugme.className = "page-link";
     dugme.textContent = no;
-    dugme.setAttribute("aria-label", `Sayfa ${no}`);
+    dugme.setAttribute("aria-label", c`Sayfa ${no}`);
     if (no === etkinSayfa) dugme.setAttribute("aria-current", "page");
     dugme.addEventListener("click", () => {
       etkinSayfa = no;
@@ -51,7 +51,7 @@ function listele() {
   const ilk = (etkinSayfa - 1) * SAYFADAKI_KART;
   const gorunenler = bulunanlar.slice(ilk, ilk + SAYFADAKI_KART);
   kutular.forEach((kutu) => kutu.classList.toggle("d-none", !gorunenler.includes(kutu)));
-  sonucYazisi.textContent = `${bulunanlar.length} sonuç`;
+  sonucYazisi.textContent = c`${bulunanlar.length} sonuç`;
   bosMesaj.classList.toggle("d-none", bulunanlar.length > 0);
   sayfalamayiCiz(Math.ceil(bulunanlar.length / SAYFADAKI_KART));
 }

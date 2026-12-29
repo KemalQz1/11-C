@@ -51,7 +51,7 @@ function goguHesapla() {
   gokVerisi = {
     yildizlar: YILDIZLAR.map(([sag, dik, kadir, renk]) => ({ v: vektor(sag, dik), kadir, renk })),
     cizgiler: CIZGILER.map((cizgi) => cizgi.map(([sag, dik]) => vektor(sag, dik))),
-    adlar: TAKIMYILDIZ_ADLARI.map(([ad, sag, dik]) => ({ ad, v: vektor(sag, dik) })),
+    adlar: TAKIMYILDIZ_ADLARI.map(([ad, sag, dik]) => ({ ad: c(ad), v: vektor(sag, dik) })),
     samanyolu: SAMANYOLU.map(([sag, dik, yogunluk]) => ({ v: vektor(sag, dik), yogunluk })),
     cisimler: tumCisimler(an, sehir)
       .sort((a, b) => a.kadir - b.kadir)
@@ -71,7 +71,7 @@ function hedefListesiniKur() {
   sonListe = liste;
   const secili = gokHedefi.value;
   gokHedefi.replaceChildren(
-    new Option("Bir hedef seç", ""),
+    new Option(c`Bir hedef seç`, ""),
     ...yukarida.map((cisim) => new Option(cisim.ad)),
   );
   if (yukarida.some((cisim) => cisim.ad === secili)) gokHedefi.value = secili;
@@ -202,7 +202,7 @@ function kareyiCiz() {
     daire(...gunesYeri, 20);
     cizer.fillStyle = "#ffd766";
     cizer.fill();
-    yazi("Güneş (bakma!)", gunesYeri[0] + 27, gunesYeri[1], "#ffe9ae", "600 16px Jost, sans-serif");
+    yazi(c`Güneş (bakma!)`, gunesYeri[0] + 27, gunesYeri[1], "#ffe9ae", "600 16px Jost, sans-serif");
   }
   gokVerisi.cisimler.forEach((cisim) => {
     const yer = cisim.yukseklik > 0 && nokta(cisim.v);
@@ -228,10 +228,12 @@ function kareyiCiz() {
   });
 
   // Ufuk çizgisindeki yönler
-  ["Kuzey", "Kuzeydoğu", "Doğu", "Güneydoğu", "Güney", "Güneybatı", "Batı", "Kuzeybatı"].forEach((ad, i) => {
-    const yer = nokta(yonVektoru({ azimut: i * 45, yukseklik: 0 }));
-    if (yer) yazi(ad, yer[0], yer[1] - 14, "#ffffff", "600 16px Jost, sans-serif");
-  });
+  [c`Kuzey`, c`Kuzeydoğu`, c`Doğu`, c`Güneydoğu`, c`Güney`, c`Güneybatı`, c`Batı`, c`Kuzeybatı`].forEach(
+    (ad, i) => {
+      const yer = nokta(yonVektoru({ azimut: i * 45, yukseklik: 0 }));
+      if (yer) yazi(ad, yer[0], yer[1] - 14, "#ffffff", "600 16px Jost, sans-serif");
+    },
+  );
 
   hedefeYonlendir(eksen, genislik, yukseklik);
   ortayiYaz(eksen);
@@ -291,7 +293,7 @@ function hedefeYonlendir(eksen, genislik, yukseklik) {
   }
   const uzaklik = Math.acos(kisit(carp(hedef.v, eksen.ileri))) / DERECE;
   if (uzaklik < 8) {
-    yaziDegistir(hedefYazisi, `${hedef.ad} tam karşında!`);
+    yaziDegistir(hedefYazisi, c`${hedef.ad} tam karşında!`);
     return;
   }
   const aci = Math.atan2(-carp(hedef.v, eksen.ust), carp(hedef.v, eksen.sag));
@@ -310,7 +312,7 @@ function hedefeYonlendir(eksen, genislik, yukseklik) {
   cizer.restore();
   yaziDegistir(
     hedefYazisi,
-    `${hedef.ad} için oku izle, ${Math.max(10, Math.round(uzaklik / 10) * 10)}° kaldı.`,
+    c`${hedef.ad} için oku izle, ${Math.max(10, Math.round(uzaklik / 10) * 10)}° kaldı.`,
   );
 }
 const kisit = (deger) => Math.min(1, Math.max(-1, deger));
@@ -329,16 +331,16 @@ function ortayiYaz(eksen) {
     yaziDegistir(
       kutu,
       egim < 0
-        ? `Yüzün ${yonAdi(yon)} yönünde. Göğü görmek için yukarı bak.`
-        : `Yüzün ${yonAdi(yon)} yönünde, ufuktan ${Math.round(egim / 5) * 5}° yukarı bakıyorsun.`,
+        ? c`Yüzün ${yonAdi(yon)} yönünde. Göğü görmek için yukarı bak.`
+        : c`Yüzün ${yonAdi(yon)} yönünde, ufuktan ${Math.round(egim / 5) * 5}° yukarı bakıyorsun.`,
     );
     return;
   }
   const { cisim } = adaylar[0];
-  const tur = { ay: "Dünya’nın uydusu", gezegen: "gezegen", yildiz: "yıldız" }[cisim.tur];
-  const adi = cisim.ad === "Ülker" ? "yıldız kümesi" : cisim.arac ? `${tur}, ${cisim.arac} gerekir` : tur;
-  const yer = `${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
-  yaziDegistir(kutu, `${cisim.ad} (${adi}) ${yer}.`);
+  const tur = { ay: c`Dünya’nın uydusu`, gezegen: c`gezegen`, yildiz: c`yıldız` }[cisim.tur];
+  const adi = cisim.ad === c`Ülker` ? c`yıldız kümesi` : cisim.arac ? c`${tur}, ${cisim.arac} gerekir` : tur;
+  const yer = c`${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
+  yaziDegistir(kutu, c`${cisim.ad} (${adi}) ${yer}.`);
 }
 
 /** Bakışı bir hedefe çevirir (sensör kapalıyken). */
@@ -431,13 +433,13 @@ async function kamerayiAc() {
 }
 
 async function gogeTut(kamerali) {
-  mesajVer("Sensör bekleniyor. Telefonu birkaç saniye yatay tut.");
+  mesajVer(c`Sensör bekleniyor. Telefonu birkaç saniye yatay tut.`);
   const izin = await yonSensoru.izinIste();
   if (izin !== "tamam") {
     mesajVer(
       izin === "yok"
-        ? "Bu tarayıcı yön sensörüne ulaşamıyor. Göğü parmağınla sürükleyerek gezebilirsin."
-        : "Hareket sensörü izni verilmedi. Sayfayı kapatıp yeniden aç ve “İzin Ver”i seç. Göğü sürükleyerek de gezebilirsin.",
+        ? c`Bu tarayıcı yön sensörüne ulaşamıyor. Göğü parmağınla sürükleyerek gezebilirsin.`
+        : c`Hareket sensörü izni verilmedi. Sayfayı kapatıp yeniden aç ve “İzin Ver”i seç. Göğü sürükleyerek de gezebilirsin.`,
     );
     return;
   }
@@ -446,7 +448,7 @@ async function gogeTut(kamerali) {
   const sonuc = await yonSensoru.dinle(ciz);
   if (sonuc === "sessiz") {
     kamerayiKapat();
-    mesajVer("Yön sensörü yanıt vermiyor. Göğü parmağınla sürükleyerek gezebilirsin.");
+    mesajVer(c`Yön sensörü yanıt vermiyor. Göğü parmağınla sürükleyerek gezebilirsin.`);
     ciz();
     return;
   }
@@ -458,12 +460,12 @@ async function gogeTut(kamerali) {
     const cisim = ayarlanacak();
     document.getElementById("gokAyarCismi").textContent = cisim?.ad ?? "Ay";
     kuzeyAyari.classList.toggle("d-none", !cisim);
-    mesajVer(cisim ? "" : "Bu tarayıcı kuzeyi bilmiyor. Yıldızları parmağınla yana kaydırarak hizala.");
+    mesajVer(cisim ? "" : c`Bu tarayıcı kuzeyi bilmiyor. Yıldızları parmağınla yana kaydırarak hizala.`);
   } else {
     mesajVer(
       kameraAcildi
-        ? "Telefonu göğe kaldır. Adlar kayıksa ekranı parmağınla yana kaydırıp hizala."
-        : "Kamera açılamadı ama gökyüzü telefonunla birlikte dönüyor. Telefonu göğe kaldır.",
+        ? c`Telefonu göğe kaldır. Adlar kayıksa ekranı parmağınla yana kaydırıp hizala.`
+        : c`Kamera açılamadı ama gökyüzü telefonunla birlikte dönüyor. Telefonu göğe kaldır.`,
     );
     setTimeout(() => mesajVer(""), 9000);
   }
@@ -510,11 +512,11 @@ gokHedefi.addEventListener("change", () => {
 });
 goguHesapla();
 {
-  const istenen = new URLSearchParams(location.search).get("hedef");
+  const istenen = c(new URLSearchParams(location.search).get("hedef") ?? "");
   const hedef = gokVerisi.cisimler.find((cisim) => cisim.ad === istenen && cisim.yukseklik > 3);
   if (hedef) gokHedefi.value = hedef.ad;
   if (istenen && !hedef && gokVerisi.cisimler.some((cisim) => cisim.ad === istenen)) {
-    mesajVer(`${istenen} şu an ufkun altında. Doğduğunda burada görünür.`);
+    mesajVer(c`${istenen} şu an ufkun altında. Doğduğunda burada görünür.`);
   }
   hedefeBak(hedef ?? gokVerisi.cisimler.find((cisim) => cisim.yukseklik > 15));
 }

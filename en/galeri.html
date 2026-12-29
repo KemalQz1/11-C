@@ -1,0 +1,757 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Gallery | Yıldız Defteri</title>
+    <meta content="10 pictures of the sky drawn from real star and planet positions." name="description" />
+    <meta content="Gallery | Yıldız Defteri" property="og:title" />
+    <meta
+      content="10 pictures of the sky drawn from real star and planet positions."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="en_GB" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/en.js?v=58e5aa01"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/galeri.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/galeri.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/galeri.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/galeri.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/galeri.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Skip to content</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Main menu" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Open or close the menu"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Tonight</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Sky</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planets</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Compass</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Calendar</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Eclipse</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="galeri.html">Gallery</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Sources</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Theme"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Theme</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Day</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Night</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Red light (for stargazing)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Language"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Language</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../galeri.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="en"
+                      hreflang="en"
+                      data-dil="en"
+                      href="../en/galeri.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/galeri.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Other languages…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; My log"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> My log</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1000"
+          src="../img/manzara-galeri.webp"
+          width="2400"
+        />
+        <div class="container position-relative sayfa-basi">
+          <h1 class="display-4 mb-3">10 pictures drawn from data</h1>
+          <p class="lead metin mb-0">
+            These are not photographs. They were made from calculated positions of the stars, the Moon and the
+            planets; the hills, trees and fairy chimneys are decoration. Tap a picture to enlarge it.
+          </p>
+        </div>
+      </section>
+      <section aria-label="Pictures" class="pb-5">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: Star trails"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="0"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Circular star trails turning around a single point above the hills"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      src="../img/galeri/01-yildiz-izleri.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Star trails</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: Winter horizon"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="1"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Winter sky with Orion, Taurus and Sirius above dark hills"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      src="../img/galeri/02-kis-ufku.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Winter horizon</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: The Milky Way in Cappadocia"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="2"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="The Milky Way and Scorpius rising behind silhouettes of fairy chimneys"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/03-yaz-samanyolu.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">The Milky Way in Cappadocia</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: Perseid night"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="3"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Meteor trails above the sea, spreading from a point near Perseus"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/04-perseid.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Perseid night</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: The 2 August eclipse"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="4"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Seven Suns along an arc; the middle ones are mostly covered by the Moon"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/05-gunes-tutulmasi.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">The 2 August eclipse</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: A month of the Moon"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="5"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Moon phases for the 31 days of January 2027, laid out like a calendar"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/06-ay-evreleri.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">A month of the Moon</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: Jupiter’s four moons"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="6"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Four coloured curves swinging on both sides of a vertical band that stands for Jupiter"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/07-jupiter-uydulari.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Jupiter’s four moons</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: The five-petalled path of Venus"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="7"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="A curve like a five-petalled flower, drawn by Venus around the Earth"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/08-venus-dansi.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">The five-petalled path of Venus</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: Is Mars going backwards?"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="8"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="The loop Mars draws in front of Leo, with five dates marked"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/09-mars-geri-hareket.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Is Mars going backwards?</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Enlarge picture: The whole sky"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="9"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="All constellations and the winding band of the Milky Way on an oval map"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/10-tum-gokyuzu.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">The whole sky</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              A telescope-free guide to the sky for all 81 provinces of Türkiye. Free, no sign-up, no ads.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Pages</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="gece.html">Tonight</a></li>
+              <li><a href="gokyuzu.html">Sky</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planets</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Compass</a></li>
+              <li><a href="takvim.html">Calendar</a></li>
+              <li><a href="tutulma.html">Eclipse</a></li>
+              <li><a href="galeri.html">Gallery</a></li>
+              <li><a href="kaynaklar.html">Sources</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Sources</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Where does the data come from?</a><br />Weather forecast:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">My observing log</h2>
+        <button
+          aria-label="Close the log"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Your log is empty. Find a constellation tonight, then
+          <a href="index.html#kayit">write your first entry</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Entry deleted.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Undo</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Choose a language</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close window"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../galeri.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/galeri.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/galeri.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/galeri.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/galeri.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Büyütülmüş resimler: modal içinde carousel -->
+    <div aria-hidden="true" aria-labelledby="galeriBaslik" class="modal fade" id="galeriModal" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="galeriBaslik">Gallery</h2>
+            <button
+              aria-label="Close the gallery"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="carousel slide" data-bs-interval="false" id="galeriCarousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    alt="Circular star trails turning around a single point above the hills"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/01-yildiz-izleri.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Star trails <small class="text-body-secondary fw-normal">1 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      The paths the stars trace over three hours on the night of 2 August 2027, looking north
+                      from Ankara. The almost motionless point in the middle is Polaris.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Winter sky with Orion, Taurus and Sirius above dark hills"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/02-kis-ufku.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Winter horizon <small class="text-body-secondary fw-normal">2 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      15 January 2027, 22:00, Ankara. Orion is high in the south, with Sirius, the brightest
+                      star of the night, to its lower left.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="The Milky Way and Scorpius rising behind silhouettes of fairy chimneys"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/03-yaz-samanyolu.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      The Milky Way in Cappadocia <small class="text-body-secondary fw-normal">3 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      5 July 2027, 23:00. The brightest part of the Milky Way lies between Scorpius and
+                      Sagittarius, just above the southern horizon.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Meteor trails above the sea, spreading from a point near Perseus"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/04-perseid.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Perseid night <small class="text-body-secondary fw-normal">4 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      13 August 2027, 02:00, Marmaris. Meteors can appear anywhere in the sky, but if you
+                      trace their trails back they meet at one point.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Seven Suns along an arc; the middle ones are mostly covered by the Moon"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/05-gunes-tutulmasi.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      The 2 August eclipse <small class="text-body-secondary fw-normal">5 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      How the Sun changes over Antalya on 2 August 2027. At 12:46 about 71 percent of its
+                      surface will be covered.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Moon phases for the 31 days of January 2027, laid out like a calendar"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/06-ay-evreleri.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      A month of the Moon <small class="text-body-secondary fw-normal">6 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      The lit side of the Moon at 21:00 on every evening of January 2027. New moon is on 7
+                      January, full moon on 22 January.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Four coloured curves swinging on both sides of a vertical band that stands for Jupiter"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/07-jupiter-uydulari.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Jupiter’s four moons <small class="text-body-secondary fw-normal">7 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      The yellow band in the middle is Jupiter, the waves are its moons. Top to bottom: 1–17
+                      February 2027. Io is the fastest, Callisto the slowest.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="A curve like a five-petalled flower, drawn by Venus around the Earth"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/08-venus-dansi.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      The five-petalled path of Venus
+                      <small class="text-body-secondary fw-normal">8 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      The path Venus draws in eight years if we keep the Earth fixed in the middle. After
+                      eight years it returns almost to where it started.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="The loop Mars draws in front of Leo, with five dates marked"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/09-mars-geri-hareket.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Is Mars going backwards? <small class="text-body-secondary fw-normal">9 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      As the Earth overtakes Mars on the inside, Mars seems to move backwards among the stars.
+                      You can watch this in Leo from 10 January to 1 April 2027.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="All constellations and the winding band of the Milky Way on an oval map"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/10-tum-gokyuzu.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      The whole sky <small class="text-body-secondary fw-normal">10 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      The stars of both hemispheres on one map. The bright winding band is the Milky Way, the
+                      galaxy we live in.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-slide="prev"
+              data-bs-target="#galeriCarousel"
+              type="button"
+            >
+              <i aria-hidden="true" class="bi bi-chevron-left"></i> Previous</button
+            ><button
+              class="btn btn-outline-primary"
+              data-bs-slide="next"
+              data-bs-target="#galeriCarousel"
+              type="button"
+            >
+              Next <i aria-hidden="true" class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/galeri.js?v=01836379"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

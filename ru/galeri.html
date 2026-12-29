@@ -1,0 +1,756 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya bağlanılamaz -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Галерея | Yıldız Defteri</title>
+    <meta content="10 картин неба, построенных по реальным положениям звёзд и планет." name="description" />
+    <meta content="Галерея | Yıldız Defteri" property="og:title" />
+    <meta
+      content="10 картин неба, построенных по реальным положениям звёзд и планет."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="ru_RU" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/ru.js?v=8be0b512"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/galeri.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/galeri.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/galeri.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/galeri.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/galeri.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Перейти к содержанию</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Главное меню" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Открыть или закрыть меню"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Этой ночью</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Небо</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Атлас</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Планеты</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Компас</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Календарь</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Затмение</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="galeri.html">Галерея</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Источники</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Тема"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Тема</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">День</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Ночь</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Красный свет (для наблюдений)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Язык"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Язык</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../galeri.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/galeri.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item active"
+                      aria-current="true"
+                      lang="ru"
+                      hreflang="ru"
+                      data-dil="ru"
+                      href="../ru/galeri.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Другие языки…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Дневник"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Дневник</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <section class="position-relative text-body gece-zemin mb-5" data-bs-theme="dark">
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1000"
+          src="../img/manzara-galeri.webp"
+          width="2400"
+        />
+        <div class="container position-relative sayfa-basi">
+          <h1 class="display-4 mb-3">10 картин, построенных по данным</h1>
+          <p class="lead metin mb-0">
+            Это не фотографии. Картины построены по вычисленным положениям звёзд, Луны и планет, а холмы,
+            деревья и скалы добавлены для красоты. Нажмите на картину, чтобы увеличить.
+          </p>
+        </div>
+      </section>
+      <section aria-label="Картины" class="pb-5">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Следы звёзд"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="0"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Круговые следы звёзд вокруг одной точки над холмами"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      src="../img/galeri/01-yildiz-izleri.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Следы звёзд</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Зимний горизонт"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="1"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Зимнее небо с Орионом, Тельцом и Сириусом над тёмными холмами"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      src="../img/galeri/02-kis-ufku.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Зимний горизонт</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Млечный Путь в Каппадокии"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="2"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Млечный Путь и Скорпион поднимаются за силуэтами скал"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/03-yaz-samanyolu.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Млечный Путь в Каппадокии</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Ночь Персеид"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="3"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Следы метеоров над морем, расходящиеся из точки возле Персея"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/04-perseid.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Ночь Персеид</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Затмение 2 августа"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="4"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Семь Солнц по дуге; средние почти закрыты Луной"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/05-gunes-tutulmasi.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Затмение 2 августа</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Луна за месяц"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="5"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Фазы Луны за 31 день января 2027 года, как в календаре"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/06-ay-evreleri.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Луна за месяц</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Четыре спутника Юпитера"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="6"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Четыре цветные кривые по обе стороны вертикальной полосы, обозначающей Юпитер"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/07-jupiter-uydulari.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Четыре спутника Юпитера</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Пять лепестков Венеры"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="7"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Кривая, похожая на цветок с пятью лепестками: путь Венеры вокруг Земли"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/08-venus-dansi.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Пять лепестков Венеры</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Марс движется назад?"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="8"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Петля Марса на фоне созвездия Льва с пятью отмеченными датами"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/09-mars-geri-hareket.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Марс движется назад?</figcaption>
+              </figure>
+            </div>
+            <div class="col-6 col-lg-3">
+              <figure class="mb-0">
+                <button
+                  aria-label="Увеличить: Всё небо"
+                  class="btn p-0 border-0 w-100 galeri-dugme"
+                  data-bs-target="#galeriModal"
+                  data-bs-toggle="modal"
+                  data-sira="9"
+                  type="button"
+                >
+                  <span class="ratio ratio-4x3 d-block"
+                    ><img
+                      alt="Все созвездия и изогнутая полоса Млечного Пути на овальной карте"
+                      class="gorsel-kirp rounded"
+                      height="1200"
+                      loading="lazy"
+                      src="../img/galeri/10-tum-gokyuzu.webp"
+                      width="1600"
+                  /></span>
+                </button>
+                <figcaption class="mt-2">Всё небо</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Путеводитель по небу без телескопа для всех 81 провинции Турции. Бесплатно, без регистрации и
+              рекламы.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Страницы</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="gece.html">Этой ночью</a></li>
+              <li><a href="gokyuzu.html">Небо</a></li>
+              <li><a href="atlas.html">Атлас</a></li>
+              <li><a href="gezegenler.html">Планеты</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Компас</a></li>
+              <li><a href="takvim.html">Календарь</a></li>
+              <li><a href="tutulma.html">Затмение</a></li>
+              <li><a href="galeri.html">Галерея</a></li>
+              <li><a href="kaynaklar.html">Источники</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Источники</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Откуда берутся данные?</a><br />Прогноз погоды:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Мой дневник наблюдений</h2>
+        <button
+          aria-label="Закрыть дневник"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Дневник пуст. Найдите сегодня созвездие и <a href="index.html#kayit">сделайте первую запись</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Запись удалена.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Вернуть</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Выберите язык</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Закрыть окно"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../galeri.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/galeri.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/galeri.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/galeri.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/galeri.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Büyütülmüş resimler: modal içinde carousel -->
+    <div aria-hidden="true" aria-labelledby="galeriBaslik" class="modal fade" id="galeriModal" tabindex="-1">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="galeriBaslik">Галерея</h2>
+            <button
+              aria-label="Закрыть галерею"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body p-0">
+            <div class="carousel slide" data-bs-interval="false" id="galeriCarousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    alt="Круговые следы звёзд вокруг одной точки над холмами"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/01-yildiz-izleri.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Следы звёзд <small class="text-body-secondary fw-normal">1 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Путь звёзд за три часа в ночь на 2 августа 2027 года, если смотреть из Анкары на север.
+                      Почти неподвижная точка в центре — Полярная звезда.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Зимнее небо с Орионом, Тельцом и Сириусом над тёмными холмами"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/02-kis-ufku.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Зимний горизонт <small class="text-body-secondary fw-normal">2 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      15 января 2027 года, 22:00, Анкара. Орион высоко на юге, слева внизу Сириус, самая яркая
+                      звезда ночи.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Млечный Путь и Скорпион поднимаются за силуэтами скал"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/03-yaz-samanyolu.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Млечный Путь в Каппадокии <small class="text-body-secondary fw-normal">3 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      5 июля 2027 года, 23:00. Самая яркая часть Млечного Пути лежит между Скорпионом и
+                      Стрельцом, прямо над южным горизонтом.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Следы метеоров над морем, расходящиеся из точки возле Персея"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/04-perseid.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Ночь Персеид <small class="text-body-secondary fw-normal">4 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      13 августа 2027 года, 02:00, Мармарис. Метеоры могут появиться где угодно, но если
+                      продолжить их следы назад, они сойдутся в одной точке.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Семь Солнц по дуге; средние почти закрыты Луной"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/05-gunes-tutulmasi.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Затмение 2 августа <small class="text-body-secondary fw-normal">5 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Как меняется Солнце над Антальей 2 августа 2027 года. В 12:46 будет закрыто около 71
+                      процента его поверхности.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Фазы Луны за 31 день января 2027 года, как в календаре"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/06-ay-evreleri.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Луна за месяц <small class="text-body-secondary fw-normal">6 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Освещённая сторона Луны в 21:00 каждый вечер января 2027 года. Новолуние 7 января,
+                      полнолуние 22 января.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Четыре цветные кривые по обе стороны вертикальной полосы, обозначающей Юпитер"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/07-jupiter-uydulari.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Четыре спутника Юпитера <small class="text-body-secondary fw-normal">7 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Жёлтая полоса в центре — Юпитер, волны — его спутники. Сверху вниз: 1–17 февраля 2027
+                      года. Быстрее всех Ио, медленнее всех Каллисто.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Кривая, похожая на цветок с пятью лепестками: путь Венеры вокруг Земли"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/08-venus-dansi.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Пять лепестков Венеры <small class="text-body-secondary fw-normal">8 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Путь Венеры за восемь лет, если считать Землю неподвижной. Через восемь лет она
+                      возвращается почти в ту же точку.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Петля Марса на фоне созвездия Льва с пятью отмеченными датами"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/09-mars-geri-hareket.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Марс движется назад? <small class="text-body-secondary fw-normal">9 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Когда Земля обгоняет Марс, кажется, что он движется среди звёзд назад. Это можно увидеть
+                      во Льве с 10 января по 1 апреля 2027 года.
+                    </p>
+                  </div>
+                </div>
+                <div class="carousel-item">
+                  <img
+                    alt="Все созвездия и изогнутая полоса Млечного Пути на овальной карте"
+                    class="d-block w-100 galeri-buyuk"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/10-tum-gokyuzu.webp"
+                    width="1600"
+                  />
+                  <div class="p-3">
+                    <h3 class="h5 mb-1">
+                      Всё небо <small class="text-body-secondary fw-normal">10 / 10</small>
+                    </h3>
+                    <p class="metin mb-0">
+                      Звёзды обоих полушарий на одной карте. Светлая изогнутая полоса — Млечный Путь, наша
+                      галактика.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button
+              class="btn btn-outline-primary"
+              data-bs-slide="prev"
+              data-bs-target="#galeriCarousel"
+              type="button"
+            >
+              <i aria-hidden="true" class="bi bi-chevron-left"></i> Назад</button
+            ><button
+              class="btn btn-outline-primary"
+              data-bs-slide="next"
+              data-bs-target="#galeriCarousel"
+              type="button"
+            >
+              Далее <i aria-hidden="true" class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/galeri.js?v=01836379"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

@@ -29,15 +29,15 @@ function halkayiCiz(gece, hava) {
 
   const satirlar = gece.saatler.map((saat) => {
     const satir = oge("tr");
-    const baslik = oge("th", "rakam", saatYaz(saat.an));
+    const baslik = oge("th", "rakam", saatMetni(saat.an));
     baslik.scope = "row";
-    const ay = saat.ayYuksekligi > 0 ? `${Math.round(saat.ayYuksekligi)}° yukarıda` : "Batık";
+    const ay = saat.ayYuksekligi > 0 ? c`${Math.round(saat.ayYuksekligi)}° yukarıda` : c`Batık`;
     satir.append(
       baslik,
-      oge("td", "rakam", saat.bulut === undefined ? "–" : `%${Math.round(saat.bulut)}`),
+      oge("td", "rakam", saat.bulut === undefined ? "–" : yuzdeMetni(Math.round(saat.bulut))),
       oge("td", "", ay),
       oge("td", "rakam", typeof saat.sicaklik === "number" ? `${Math.round(saat.sicaklik)}°` : "–"),
-      oge("td", "rakam fw-bold", saat.gecti ? "Geçti" : saat.bilinmiyor ? "–" : puanYaz(saat.puan)),
+      oge("td", "rakam fw-bold", saat.gecti ? c`Geçti` : saat.bilinmiyor ? "–" : puanYaz(saat.puan)),
     );
     return satir;
   });
@@ -45,12 +45,12 @@ function halkayiCiz(gece, hava) {
 }
 
 function sicaklikOnerisi(sicaklik) {
-  if (typeof sicaklik !== "number") return "Hava durumuna göre giyin, gece gündüzden serin olur.";
+  if (typeof sicaklik !== "number") return c`Hava durumuna göre giyin, gece gündüzden serin olur.`;
   const derece = `${Math.round(sicaklik)}°`;
   if (sicaklik < 5)
-    return `O saatte ${derece} bekleniyor. Mont, bere ve eldiven al; yıldıza bakarken hareketsiz kalırsın.`;
-  if (sicaklik < 15) return `O saatte ${derece} bekleniyor. Kalın bir ceket al.`;
-  return `O saatte ${derece} bekleniyor. İnce bir üst yeter.`;
+    return c`O saatte ${derece} bekleniyor. Mont, bere ve eldiven al; yıldıza bakarken hareketsiz kalırsın.`;
+  if (sicaklik < 15) return c`O saatte ${derece} bekleniyor. Kalın bir ceket al.`;
+  return c`O saatte ${derece} bekleniyor. İnce bir üst yeter.`;
 }
 
 /** En iyi saatte yukarıda olan üç hedef: önce Ay ve gezegenler, sonra parlak yıldızlar. */
@@ -66,15 +66,15 @@ function planiYaz(gece, sehir) {
   goster("planBolumu", cikilir);
   if (!cikilir) return;
   const { an, sicaklik } = gece.enIyi;
-  metinYaz("planSaat", saatYaz(an));
-  metinYaz("planCikis", saatYaz(new Date(an.getTime() - 20 * DAKIKA)));
+  metinYaz("planSaat", saatMetni(an));
+  metinYaz("planCikis", saatMetni(new Date(an.getTime() - 20 * DAKIKA)));
   metinYaz("planGiysi", sicaklikOnerisi(sicaklik));
   const satirlar = hedefleriSec(sehir, an).map((cisim) => {
     const satir = oge("li", "mb-3");
     const baglanti = oge("a", "fw-bold fs-5", cisim.ad);
     baglanti.href = `gokyuzu.html?hedef=${encodeURIComponent(cisim.ad)}`;
-    const yer = `${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
-    satir.append(baglanti, oge("span", "d-block", yer[0].toLocaleUpperCase("tr-TR") + yer.slice(1)));
+    const yer = c`${yonAdi(cisim.azimut)} yönünde, ufuktan ${Math.round(cisim.yukseklik)}° yukarıda`;
+    satir.append(baglanti, oge("span", "d-block", yer[0].toLocaleUpperCase(DIL_KODU) + yer.slice(1)));
     return satir;
   });
   document.getElementById("planHedefler").replaceChildren(...satirlar);
@@ -91,7 +91,7 @@ function haftayiYaz(sehir, hava) {
   const enYuksek = Math.max(...geceler.map((gece) => gece.puan));
   const satirlar = geceler.map((gece) => {
     const satir = oge("li", "hafta-gecesi border-bottom py-3");
-    const gun = gece.basi.toLocaleDateString("tr-TR", {
+    const gun = gece.basi.toLocaleDateString(DIL_KODU, {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -102,9 +102,9 @@ function haftayiYaz(sehir, hava) {
     const yazi = oge("div", "flex-grow-1");
     const baslik = oge("strong", "d-block", gun);
     if (gece.puan === enYuksek && enYuksek >= 3) {
-      baslik.append(oge("span", "badge text-bg-warning ms-2", "Haftanın gecesi"));
+      baslik.append(oge("span", "badge text-bg-warning ms-2", c`Haftanın gecesi`));
     }
-    const saat = gece.puan >= 3 ? ` En iyi saat ${saatYaz(gece.enIyi.an)}.` : "";
+    const saat = gece.puan >= 3 ? " " + c`En iyi saat ${saatMetni(gece.enIyi.an)}.` : "";
     yazi.append(baslik, oge("span", "text-body-secondary", neden(gece) + saat));
     satir.append(puan, yazi);
     return satir;
@@ -117,8 +117,8 @@ async function geceyiGoster() {
   const kod = geceSehri.value;
   const sehir = SEHIRLER[kod];
   metinYaz("geceIli", sehir.ad);
-  metinYaz("geceKarar", "Bulutlara bakılıyor");
-  metinYaz("geceNeden", "Tahmin birkaç saniye içinde gelir.");
+  metinYaz("geceKarar", c`Bulutlara bakılıyor`);
+  metinYaz("geceNeden", c`Tahmin birkaç saniye içinde gelir.`);
   let hava = null;
   try {
     hava = await ilinHavasi(sehir, kod);
@@ -128,13 +128,16 @@ async function geceyiGoster() {
   if (istek !== geceIstegi) return; // bu arada başka bir il seçildi
 
   const gece = geceyiPuanla(sehir, geceBaslangici(), hava);
-  metinYaz("geceKarar", hava ? karar(gece.puan) : "Bulut tahmini alınamadı");
+  metinYaz("geceKarar", hava ? karar(gece.puan) : c`Bulut tahmini alınamadı`);
   metinYaz("geceNeden", neden(gece));
   goster("havaHatasi", !hava);
   const gec = gece.gecSaat;
   goster("gecNotu", Boolean(hava && gec));
   if (gec)
-    metinYaz("gecNotu", `Uykusuz kalabilirsen saat ${saatYaz(gec.an)} daha iyi: ${puanYaz(gec.puan)} puan.`);
+    metinYaz(
+      "gecNotu",
+      c`Uykusuz kalabilirsen saat ${saatMetni(gec.an)} daha iyi: ${puanYaz(gec.puan)} puan.`,
+    );
   halkayiCiz(gece, hava);
   planiYaz(gece, sehir);
   haftayiYaz(sehir, hava);
@@ -149,7 +152,7 @@ function haritadaIsaretle() {
 
 async function haritayiDoldur() {
   const kodlar = Object.keys(SEHIRLER);
-  metinYaz("haritaDurum", "81 ilin bulut tahmini alınıyor.");
+  metinYaz("haritaDurum", c`81 ilin bulut tahmini alınıyor.`);
   try {
     const veri = await havaGetir("turkiye", {
       latitude: kodlar.map((kod) => SEHIRLER[kod].enlem).join(),
@@ -158,10 +161,10 @@ async function haritayiDoldur() {
       forecast_days: 2,
       timeformat: "unixtime",
     });
-    if (!Array.isArray(veri) || veri.length !== kodlar.length) throw new Error("Eksik yanıt");
+    if (!Array.isArray(veri) || veri.length !== kodlar.length) throw new Error("Eksik yanit");
     const puanlar = kodlar.map((kod, i) => {
       const hava = havaTablosu(veri[i]);
-      if (hava.size === 0) throw new Error("Eksik yanıt");
+      if (hava.size === 0) throw new Error("Eksik yanit");
       return { kod, ...geceyiPuanla(SEHIRLER[kod], geceBaslangici(), hava) };
     });
     puanlar.forEach(({ kod, puan }) => {
@@ -173,19 +176,19 @@ async function haritayiDoldur() {
     const cikilir = sirali.filter((il) => il.puan >= 5.5).length;
     metinYaz(
       "haritaDurum",
-      cikilir ? `Bu gece ${cikilir} ilde çıkmaya değer.` : "Bu gece hiçbir ilde puan yüksek değil.",
+      cikilir ? c`Bu gece ${cikilir} ilde çıkmaya değer.` : c`Bu gece hiçbir ilde puan yüksek değil.`,
     );
     const satirlar = sirali.slice(0, 5).map(({ kod, puan, enIyi }) => {
       const satir = oge("li", "d-flex align-items-center gap-3 mb-2");
       const kutu = oge("span", "puan-kutusu rakam", puanYaz(puan));
       kutu.dataset.basamak = puanBasamagi(puan);
-      satir.append(kutu, oge("span", "", `${SEHIRLER[kod].ad}, saat ${enIyi ? saatYaz(enIyi.an) : "–"}`));
+      satir.append(kutu, oge("span", "", c`${SEHIRLER[kod].ad}, saat ${enIyi ? saatMetni(enIyi.an) : "–"}`));
       return satir;
     });
     document.getElementById("enIyiIller").replaceChildren(...satirlar);
     goster("enIyiBolumu", true);
   } catch {
-    metinYaz("haritaDurum", "Türkiye haritası için tahmin alınamadı. Birkaç dakika sonra yeniden dene.");
+    metinYaz("haritaDurum", c`Türkiye haritası için tahmin alınamadı. Birkaç dakika sonra yeniden dene.`);
   }
 }
 
@@ -199,7 +202,7 @@ haritaCizimi.addEventListener("click", (olay) => {
   if (uzaklik(yakin) > 40) return;
   geceSehri.value = yakin.dataset.il;
   geceSehri.dispatchEvent(new Event("change"));
-  metinYaz("haritaSecim", `${SEHIRLER[yakin.dataset.il].ad} seçildi. Ayrıntılar sayfanın başında.`);
+  metinYaz("haritaSecim", c`${SEHIRLER[yakin.dataset.il].ad} seçildi. Ayrıntılar sayfanın başında.`);
 });
 
 geceSehri.value = kayitliSehir();

@@ -56,7 +56,7 @@ function geceBaslangici(simdi = new Date()) {
 
 function yonAdi(azimut) {
   const yonler = ["kuzey", "kuzeydoğu", "doğu", "güneydoğu", "güney", "güneybatı", "batı", "kuzeybatı"];
-  return yonler[Math.round(azimut / 45) % 8];
+  return c(yonler[Math.round(azimut / 45) % 8]);
 }
 
 /* Seçilen şehir sayfalar arasında hatırlanır. */

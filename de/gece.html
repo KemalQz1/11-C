@@ -1,0 +1,677 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya yalnızca hava tahmini için bağlanılır -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.open-meteo.com; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Lohnt es sich heute Nacht? | Yıldız Defteri</title>
+    <meta
+      content="Wir prüfen Wolken, Mond und Dunkelheit in deiner Provinz und bewerten die Nacht mit bis zu 10 Punkten."
+      name="description"
+    />
+    <meta content="Lohnt es sich heute Nacht? | Yıldız Defteri" property="og:title" />
+    <meta
+      content="Wir prüfen Wolken, Mond und Dunkelheit in deiner Provinz und bewerten die Nacht mit bis zu 10 Punkten."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="de_DE" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/de.js?v=9132a30e"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/gece.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/gece.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/gece.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/gece.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/gece.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Zum Inhalt springen</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Hauptmenü" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Menü öffnen oder schließen"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Start</a></li>
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="gece.html">Heute Nacht</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Himmel</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planeten</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Kompass</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Kalender</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Finsternis</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galerie</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Quellen</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Design"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Design</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Tag</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Nacht</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Rotlicht (zum Beobachten)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Sprache"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Sprache</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../gece.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/gece.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/gece.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Weitere Sprachen…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Logbuch"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Logbuch</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <!-- Gece puanı -->
+      <section
+        aria-labelledby="geceBaslik"
+        class="position-relative text-body gece-zemin"
+        data-bs-theme="dark"
+      >
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan manzara-sakin"
+          height="1000"
+          src="../img/manzara-takvim.webp"
+          width="2400"
+        />
+        <div class="container position-relative pt-4 pt-lg-5 manzara-pay">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4 mb-3" id="geceBaslik">Lohnt es sich heute Nacht?</h1>
+              <label class="form-label" for="geceSehir">Provinz</label
+              ><select class="form-select form-select-lg mb-4 dar-secim" id="geceSehir">
+                <option value="adana">Adana</option>
+                <option value="adiyaman">Adıyaman</option>
+                <option value="afyonkarahisar">Afyonkarahisar</option>
+                <option value="agri">Ağrı</option>
+                <option value="aksaray">Aksaray</option>
+                <option value="amasya">Amasya</option>
+                <option selected="" value="ankara">Ankara</option>
+                <option value="antalya">Antalya</option>
+                <option value="ardahan">Ardahan</option>
+                <option value="artvin">Artvin</option>
+                <option value="aydin">Aydın</option>
+                <option value="balikesir">Balıkesir</option>
+                <option value="bartin">Bartın</option>
+                <option value="batman">Batman</option>
+                <option value="bayburt">Bayburt</option>
+                <option value="bilecik">Bilecik</option>
+                <option value="bingol">Bingöl</option>
+                <option value="bitlis">Bitlis</option>
+                <option value="bolu">Bolu</option>
+                <option value="burdur">Burdur</option>
+                <option value="bursa">Bursa</option>
+                <option value="canakkale">Çanakkale</option>
+                <option value="cankiri">Çankırı</option>
+                <option value="corum">Çorum</option>
+                <option value="denizli">Denizli</option>
+                <option value="diyarbakir">Diyarbakır</option>
+                <option value="duzce">Düzce</option>
+                <option value="edirne">Edirne</option>
+                <option value="elazig">Elazığ</option>
+                <option value="erzincan">Erzincan</option>
+                <option value="erzurum">Erzurum</option>
+                <option value="eskisehir">Eskişehir</option>
+                <option value="gaziantep">Gaziantep</option>
+                <option value="giresun">Giresun</option>
+                <option value="gumushane">Gümüşhane</option>
+                <option value="hakkari">Hakkâri</option>
+                <option value="hatay">Hatay</option>
+                <option value="igdir">Iğdır</option>
+                <option value="isparta">Isparta</option>
+                <option value="istanbul">İstanbul</option>
+                <option value="izmir">İzmir</option>
+                <option value="kahramanmaras">Kahramanmaraş</option>
+                <option value="karabuk">Karabük</option>
+                <option value="karaman">Karaman</option>
+                <option value="kars">Kars</option>
+                <option value="kastamonu">Kastamonu</option>
+                <option value="kayseri">Kayseri</option>
+                <option value="kilis">Kilis</option>
+                <option value="kirikkale">Kırıkkale</option>
+                <option value="kirklareli">Kırklareli</option>
+                <option value="kirsehir">Kırşehir</option>
+                <option value="kocaeli">Kocaeli</option>
+                <option value="konya">Konya</option>
+                <option value="kutahya">Kütahya</option>
+                <option value="malatya">Malatya</option>
+                <option value="manisa">Manisa</option>
+                <option value="mardin">Mardin</option>
+                <option value="mersin">Mersin</option>
+                <option value="mugla">Muğla</option>
+                <option value="mus">Muş</option>
+                <option value="nevsehir">Nevşehir</option>
+                <option value="nigde">Niğde</option>
+                <option value="ordu">Ordu</option>
+                <option value="osmaniye">Osmaniye</option>
+                <option value="rize">Rize</option>
+                <option value="sakarya">Sakarya</option>
+                <option value="samsun">Samsun</option>
+                <option value="siirt">Siirt</option>
+                <option value="sinop">Sinop</option>
+                <option value="sivas">Sivas</option>
+                <option value="sanliurfa">Şanlıurfa</option>
+                <option value="sirnak">Şırnak</option>
+                <option value="tekirdag">Tekirdağ</option>
+                <option value="tokat">Tokat</option>
+                <option value="trabzon">Trabzon</option>
+                <option value="tunceli">Tunceli</option>
+                <option value="usak">Uşak</option>
+                <option value="van">Van</option>
+                <option value="yalova">Yalova</option>
+                <option value="yozgat">Yozgat</option>
+                <option value="zonguldak">Zonguldak</option>
+              </select>
+              <div aria-live="polite">
+                <p class="h2 mb-2" id="geceKarar">Wolken werden geprüft</p>
+                <p class="lead metin mb-0" id="geceNeden">Die Vorhersage kommt in wenigen Sekunden.</p>
+              </div>
+              <p class="metin mt-3 mb-0 d-none" id="gecNotu"></p>
+              <div class="alert alert-warning mt-3 mb-0 d-none" id="havaHatasi">
+                Der Wetterdienst ist nicht erreichbar. Die Stunden unten berücksichtigen nur Mond und
+                Dunkelheit.
+                <button class="btn btn-sm btn-primary ms-1" id="havaYenile" type="button">
+                  Erneut versuchen
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <svg
+                aria-label="Bewertung der Stunden von 18:00 bis 06:00 Uhr. Die Zahlen stehen in der Stundentabelle unten."
+                class="saat-halkasi d-block mx-auto"
+                id="saatHalkasi"
+                role="img"
+                viewbox="-126 -122 252 142"
+              >
+                <path
+                  d="M-99.99 -1.22A100 100 0 0 1 -96.90 -24.70L-67.83 -17.29A70 70 0 0 0 -69.99 -0.86Z"
+                  data-basamak="0"
+                  data-saat="18"
+                ></path>
+                <path
+                  d="M-96.27 -27.06A100 100 0 0 1 -87.21 -48.94L-61.04 -34.26A70 70 0 0 0 -67.39 -18.94Z"
+                  data-basamak="0"
+                  data-saat="19"
+                ></path>
+                <path
+                  d="M-85.99 -51.05A100 100 0 0 1 -71.57 -69.84L-50.10 -48.89A70 70 0 0 0 -60.19 -35.74Z"
+                  data-basamak="0"
+                  data-saat="20"
+                ></path>
+                <path
+                  d="M-69.84 -71.57A100 100 0 0 1 -51.05 -85.99L-35.74 -60.19A70 70 0 0 0 -48.89 -50.10Z"
+                  data-basamak="0"
+                  data-saat="21"
+                ></path>
+                <path
+                  d="M-48.94 -87.21A100 100 0 0 1 -27.06 -96.27L-18.94 -67.39A70 70 0 0 0 -34.26 -61.04Z"
+                  data-basamak="0"
+                  data-saat="22"
+                ></path>
+                <path
+                  d="M-24.70 -96.90A100 100 0 0 1 -1.22 -99.99L-0.86 -69.99A70 70 0 0 0 -17.29 -67.83Z"
+                  data-basamak="0"
+                  data-saat="23"
+                ></path>
+                <path
+                  d="M1.22 -99.99A100 100 0 0 1 24.70 -96.90L17.29 -67.83A70 70 0 0 0 0.86 -69.99Z"
+                  data-basamak="0"
+                  data-saat="0"
+                ></path>
+                <path
+                  d="M27.06 -96.27A100 100 0 0 1 48.94 -87.21L34.26 -61.04A70 70 0 0 0 18.94 -67.39Z"
+                  data-basamak="0"
+                  data-saat="1"
+                ></path>
+                <path
+                  d="M51.05 -85.99A100 100 0 0 1 69.84 -71.57L48.89 -50.10A70 70 0 0 0 35.74 -60.19Z"
+                  data-basamak="0"
+                  data-saat="2"
+                ></path>
+                <path
+                  d="M71.57 -69.84A100 100 0 0 1 85.99 -51.05L60.19 -35.74A70 70 0 0 0 50.10 -48.89Z"
+                  data-basamak="0"
+                  data-saat="3"
+                ></path>
+                <path
+                  d="M87.21 -48.94A100 100 0 0 1 96.27 -27.06L67.39 -18.94A70 70 0 0 0 61.04 -34.26Z"
+                  data-basamak="0"
+                  data-saat="4"
+                ></path>
+                <path
+                  d="M96.90 -24.70A100 100 0 0 1 99.99 -1.22L69.99 -0.86A70 70 0 0 0 67.83 -17.29Z"
+                  data-basamak="0"
+                  data-saat="5"
+                ></path>
+                <g class="halka-saat">
+                  <text x="-112.0" y="12.0">18</text>
+                  <text x="-79.2" y="-76.2">21</text>
+                  <text x="0.0" y="-109.0">00</text>
+                  <text x="79.2" y="-76.2">03</text>
+                  <text x="112.0" y="12.0">06</text>
+                </g>
+                <text class="halka-puan" id="halkaPuan" y="-12">–</text>
+                <text class="halka-alt" id="halkaAlt" y="8">von 10</text>
+              </svg>
+              <p class="text-center mb-0">
+                <span id="geceIli">Ankara</span>, 18:00 – 06:00 Uhr. Je gelber das Feld, desto besser die
+                Stunde.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="planBaslik" class="py-5 d-none" id="planBolumu">
+        <div class="container">
+          <h2 class="mb-4" id="planBaslik">
+            Der Plan für heute Nacht: <span class="rakam" id="planSaat"></span>
+          </h2>
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-6">
+              <h3 class="h5">Das zuerst suchen</h3>
+              <ol class="ps-3 mb-0" id="planHedefler"></ol>
+            </div>
+            <div class="col-lg-6">
+              <h3 class="h5">Bevor du rausgehst</h3>
+              <ul class="ps-3 metin mb-0">
+                <li class="mb-2">
+                  Sei gegen <strong class="rakam" id="planCikis"></strong> draußen. Deine Augen brauchen etwa
+                  20 Minuten für die Dunkelheit.
+                </li>
+                <li class="mb-2" id="planGiysi"></li>
+                <li>Wähle im Menü Design <strong>Rotlicht</strong> und stelle den Bildschirm dunkler.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="bulutBaslik" class="py-5 bg-body-tertiary border-top border-bottom">
+        <div class="container">
+          <h2 id="bulutBaslik">Die Türkei heute Nacht</h2>
+          <p class="metin" id="haritaDurum" role="status">
+            Die Wolkenvorhersage für 81 Provinzen wird geladen, sobald die Karte sichtbar ist.
+          </p>
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-9">
+              <svg
+                aria-label="Karte der Türkei mit der Bewertung der Nacht für 81 Provinzen in Farbe"
+                class="turkiye-haritasi w-100"
+                id="bulutHaritasi"
+                role="img"
+                viewbox="-6 -6 1012 448"
+              >
+                <path
+                  class="turkiye-yolu"
+                  d="M920.0 78.7L921.1 84.3L930.1 90.2L934.4 101.4L933.7 111.4L930.9 116.8L926.1 120.3L929.6 124.1L927.9 129.0L932.2 134.2L934.4 140.5L930.9 142.6L931.6 144.6L950.5 151.2L954.1 149.3L965.4 149.5L975.6 156.1L979.4 162.9L984.2 165.4L990.1 175.5L977.8 167.2L972.2 171.6L968.5 190.4L963.9 192.6L957.8 190.6L949.5 193.0L952.3 198.8L952.7 204.5L958.8 209.9L955.8 218.2L958.6 225.0L962.8 228.1L961.2 240.3L963.9 242.7L963.6 258.5L967.4 259.7L969.7 258.5L972.2 261.4L967.8 267.2L967.3 274.0L960.8 284.2L959.1 290.5L960.1 292.0L967.6 293.0L970.9 296.5L971.1 299.1L974.6 298.3L979.3 302.4L976.5 308.0L978.9 311.2L978.1 321.3L981.5 322.5L982.6 325.0L984.4 324.6L989.8 330.4L987.4 335.5L987.9 340.3L986.3 338.7L978.3 338.8L972.1 344.7L966.3 346.9L963.9 351.7L960.8 350.8L958.0 344.0L958.4 341.2L961.5 338.5L960.8 334.1L953.2 329.2L948.2 329.1L943.3 334.9L939.0 336.5L935.7 334.5L922.0 333.6L914.6 328.6L911.3 329.4L903.4 325.3L894.1 328.6L885.7 325.0L882.9 326.3L874.2 340.4L864.4 342.4L863.9 333.9L861.1 331.0L857.6 330.7L857.0 328.3L846.7 338.1L819.6 344.8L805.2 345.5L789.7 341.7L779.9 343.1L764.7 349.5L742.6 362.5L731.5 366.7L704.5 372.1L694.0 369.4L678.1 370.0L665.6 359.3L652.5 355.8L631.8 365.5L623.3 367.4L612.6 373.9L601.0 372.3L595.1 372.8L592.5 374.8L590.4 373.3L590.6 369.1L587.9 366.0L571.2 361.1L565.7 384.1L569.0 391.6L568.1 393.7L571.8 395.5L572.9 400.1L563.1 400.8L561.6 402.5L557.0 401.3L556.8 416.1L553.7 415.7L552.2 418.4L548.5 418.9L545.6 427.6L538.6 424.3L537.5 420.6L534.0 421.1L537.3 414.5L527.5 395.6L534.3 386.1L548.2 375.9L549.3 373.3L548.2 362.8L543.4 356.5L539.5 354.6L528.4 364.6L520.5 366.0L518.6 368.2L518.3 366.9L517.0 370.5L519.7 369.5L520.5 367.3L521.2 368.7L523.6 368.2L518.3 372.3L522.9 369.1L519.2 376.0L515.7 377.0L513.1 375.0L511.8 376.2L514.4 377.3L510.0 376.3L505.0 380.0L486.3 368.2L482.1 368.2L479.7 364.2L475.4 361.8L471.4 362.1L464.4 365.1L450.1 377.0L444.6 384.9L439.8 388.4L439.8 394.0L435.9 395.7L433.7 401.6L432.4 396.6L429.3 394.9L419.9 406.6L417.8 403.1L412.8 407.3L408.0 405.3L394.9 407.6L392.7 406.6L389.0 410.3L381.6 408.9L374.6 414.0L367.8 412.6L352.1 404.0L334.4 379.7L323.9 376.8L319.8 373.3L301.5 365.1L299.5 362.4L279.0 359.2L270.5 359.6L265.9 356.9L261.6 360.4L260.0 364.2L260.0 380.9L255.2 389.2L257.4 393.1L252.6 400.8L251.1 402.2L250.4 397.6L243.7 395.4L238.9 396.0L236.4 399.8L233.2 398.6L230.3 401.4L222.7 403.1L219.6 406.5L215.7 405.3L214.0 407.6L212.0 403.1L209.4 403.5L211.4 402.6L201.1 400.5L200.5 398.0L197.4 400.4L184.5 389.9L186.1 388.6L184.5 384.5L185.4 379.2L180.2 379.6L181.7 374.5L184.5 373.2L185.2 374.4L184.5 371.9L176.4 366.2L171.7 371.9L172.8 374.1L173.6 371.4L174.5 372.3L172.8 375.7L170.6 376.0L171.4 373.6L166.6 369.6L159.7 369.2L159.6 361.8L158.8 363.3L156.2 361.4L155.3 363.6L153.1 362.8L151.4 357.4L147.6 359.4L150.0 361.1L148.5 363.6L144.4 361.8L144.4 363.3L142.4 363.2L144.4 361.1L141.5 359.8L140.9 365.1L143.3 368.2L140.2 368.2L130.0 378.4L127.1 378.4L126.1 376.0L130.0 376.0L132.8 373.2L130.8 373.6L130.2 370.2L129.6 371.5L126.5 370.3L134.3 368.3L132.4 366.4L133.9 364.6L134.8 366.0L134.3 362.8L123.9 366.9L113.8 365.8L111.4 372.3L105.3 370.5L101.2 372.8L95.9 371.0L95.1 368.7L98.3 369.0L99.9 366.0L108.2 365.2L110.1 362.5L116.0 364.2L123.0 362.2L129.6 364.2L131.1 362.4L128.5 361.1L128.5 359.2L131.1 358.3L129.6 354.6L134.4 353.8L136.7 355.6L136.3 353.3L137.8 353.8L139.1 349.7L140.7 350.5L145.2 347.7L143.9 346.3L137.2 347.5L133.7 347.6L133.9 348.8L122.4 348.0L109.5 351.0L106.0 349.9L105.8 351.5L99.4 347.9L97.3 347.9L96.6 350.1L96.2 347.9L93.8 348.8L92.7 352.4L90.5 352.1L88.7 345.7L92.0 342.4L90.0 341.6L93.5 341.6L93.5 339.2L94.6 341.1L96.6 339.7L100.5 343.8L105.8 341.4L104.0 337.0L107.5 337.4L108.6 331.6L105.3 331.8L103.2 334.6L103.1 332.1L100.7 333.1L102.1 328.2L101.2 327.1L99.7 329.5L97.3 328.4L97.3 325.6L99.4 324.0L97.9 322.5L93.5 325.3L93.8 326.5L89.6 327.5L86.6 326.2L88.5 322.9L88.3 318.3L86.1 318.9L87.6 310.4L77.6 305.8L78.0 304.5L87.9 302.7L89.8 300.7L89.0 294.0L91.1 288.4L89.2 284.5L82.9 284.2L79.8 280.7L75.7 279.5L70.4 281.4L64.7 269.5L58.2 270.4L56.2 276.9L54.7 274.1L54.1 275.7L52.5 274.0L52.3 271.9L47.1 269.2L47.1 270.6L45.6 266.5L43.8 268.7L37.7 265.7L41.4 262.4L40.7 259.3L42.1 258.9L42.0 261.8L45.5 262.8L45.3 261.1L50.1 259.5L48.8 255.6L50.8 257.0L51.9 255.2L48.2 252.5L45.5 253.8L46.4 251.5L43.4 242.7L44.0 240.0L46.4 239.0L51.6 240.7L58.0 249.5L58.6 252.9L55.8 253.3L55.8 256.1L60.2 263.4L61.5 262.2L60.2 257.2L61.7 255.3L66.5 260.1L77.6 256.5L81.5 257.2L85.3 253.9L78.1 253.2L73.5 255.1L71.7 251.1L67.4 248.0L71.3 250.2L68.5 247.5L69.1 244.3L66.3 244.3L62.4 240.7L64.3 239.8L62.4 236.1L67.6 233.9L72.0 235.3L73.5 232.4L71.7 229.9L73.7 229.0L75.0 230.6L74.8 228.0L80.2 225.2L79.1 221.7L76.1 223.1L73.0 221.7L70.0 223.4L67.1 221.0L66.3 216.3L70.9 213.1L70.6 211.7L64.1 205.6L62.4 200.4L56.9 199.6L58.8 196.8L58.2 198.2L60.0 199.2L67.4 191.4L66.7 189.1L73.3 185.6L73.7 179.9L49.2 183.3L38.4 187.0L29.4 186.5L33.6 174.9L33.3 156.1L35.9 151.2L38.4 152.1L43.8 148.3L46.6 139.0L51.4 137.8L63.4 125.2L76.5 126.2L81.8 121.9L91.6 120.8L93.8 124.5L92.0 124.9L100.1 130.5L116.0 131.0L122.3 126.3L117.5 125.8L115.4 121.6L111.9 119.0L116.0 116.4L116.9 117.8L126.7 118.6L130.0 120.5L123.4 125.4L125.4 127.6L146.1 125.1L160.8 127.6L167.9 125.2L181.2 127.7L184.1 123.6L187.2 123.2L185.2 121.0L180.0 119.9L178.0 121.4L167.9 117.3L178.0 109.6L193.9 107.8L199.2 105.1L200.9 106.4L205.2 103.7L207.6 106.2L218.1 104.0L226.9 104.4L227.1 101.8L219.2 102.3L213.6 100.1L198.9 101.9L195.7 97.3L192.6 98.3L194.1 95.5L181.0 87.0L179.9 83.7L182.6 80.7L184.1 76.5L183.0 75.7L188.2 70.3L224.9 75.9L237.8 76.3L245.2 71.6L273.5 80.5L294.0 79.7L302.3 73.4L302.8 64.9L340.3 46.3L346.8 38.3L353.8 36.8L364.7 30.3L380.9 27.6L401.2 18.5L452.9 23.2L460.7 21.4L474.1 23.1L481.5 19.3L484.5 13.3L488.4 13.7L491.3 17.9L495.9 16.9L498.3 18.2L493.2 19.3L492.2 25.6L498.0 32.2L498.7 35.5L512.2 43.3L519.0 44.1L536.2 37.3L534.5 43.2L537.3 37.6L540.8 39.5L545.4 46.3L545.4 55.3L558.7 68.9L561.6 69.9L565.0 68.5L570.3 61.0L577.3 61.7L589.0 66.3L591.7 73.8L596.7 76.1L605.0 76.5L616.7 83.4L620.9 82.5L625.2 76.5L626.5 78.3L630.0 77.7L630.0 81.8L635.7 87.0L637.7 86.1L651.4 89.6L654.7 89.1L658.0 91.2L668.7 90.6L673.7 87.4L677.8 88.7L687.6 83.3L700.9 80.5L706.4 82.5L714.3 78.4L717.7 79.2L724.7 85.3L729.7 84.6L738.3 88.7L743.5 87.0L750.0 91.1L767.5 82.5L772.1 82.9L778.8 79.7L786.0 72.7L790.9 73.2L814.9 60.8L821.6 51.9L827.7 54.2L830.8 53.5L836.5 58.0L843.6 52.4L847.1 53.7L854.3 52.7L870.0 57.3L873.7 53.2L875.1 48.4L880.1 46.9L888.2 48.1L885.5 52.5L888.8 54.6L890.6 52.7L897.5 60.5L906.9 66.0L902.6 69.3L906.3 69.8L909.3 74.4L915.6 73.0L918.5 74.2ZM129.1 21.7L130.6 27.0L127.1 27.2L126.7 31.6L132.8 41.2L133.2 44.4L140.2 51.5L147.9 56.3L174.9 68.2L184.3 69.6L184.7 71.9L181.5 74.9L183.2 77.1L181.2 82.3L178.6 85.7L170.4 88.3L158.8 87.3L157.5 81.4L155.3 80.2L157.2 84.1L156.0 86.5L150.5 82.9L140.4 80.2L128.9 83.1L125.2 87.7L116.7 85.1L103.8 86.5L98.6 96.9L91.6 105.3L86.1 110.0L79.4 111.4L76.5 114.6L60.6 121.7L56.5 129.0L43.4 138.5L44.9 141.7L34.8 148.5L33.8 147.3L39.6 136.5L37.0 129.8L54.5 118.8L60.8 117.8L63.2 114.6L67.4 113.5L66.1 108.2L56.9 109.6L51.6 112.2L48.4 110.9L30.3 111.8L28.5 108.2L27.4 103.2L31.4 102.4L36.6 95.9L37.2 92.4L41.2 91.7L40.7 90.6L44.0 88.1L42.7 86.4L44.9 83.7L42.3 80.9L42.1 69.6L46.8 68.2L53.4 62.5L56.0 64.1L58.0 62.2L56.2 45.4L55.2 46.8L49.5 42.9L50.1 41.2L42.7 38.7L42.7 33.7L44.9 31.9L52.7 31.3L53.4 25.0L56.7 22.0L63.4 22.5L65.6 20.9L67.6 22.1L73.7 20.1L79.2 14.3L85.9 16.1L88.1 13.5L90.9 13.7L104.9 26.3L105.1 24.8L112.1 21.9L118.8 23.3L118.6 20.1ZM28.7 162.5L30.0 162.6L29.4 166.0L24.8 163.5L25.0 162.2ZM26.3 140.8L25.2 142.8L18.3 144.7L12.6 145.3L8.4 143.4L13.3 138.1L21.3 135.9L24.2 137.2L23.7 141.4ZM110.6 108.7L114.3 109.3L113.6 111.2L107.9 113.7L104.4 112.0L104.9 108.2ZM110.1 121.4L106.8 120.4L108.0 118.4Z"
+                ></path>
+                <circle cx="503.8" cy="350.7" data-il="adana" r="11"><title>Adana</title></circle>
+                <circle cx="655.2" cy="299.3" data-il="adiyaman" r="11"><title>Adıyaman</title></circle>
+                <circle cx="258.6" cy="233.8" data-il="afyonkarahisar" r="11">
+                  <title>Afyonkarahisar</title>
+                </circle>
+                <circle cx="900.1" cy="170.3" data-il="agri" r="11"><title>Ağrı</title></circle>
+                <circle cx="437.2" cy="259.1" data-il="aksaray" r="11"><title>Aksaray</title></circle>
+                <circle cx="529.9" cy="108.7" data-il="amasya" r="11"><title>Amasya</title></circle>
+                <circle cx="377.1" cy="157.1" data-il="ankara" r="11"><title>Ankara</title></circle>
+                <circle cx="266.5" cy="355.8" data-il="antalya" r="11"><title>Antalya</title></circle>
+                <circle cx="882.2" cy="78.6" data-il="ardahan" r="11"><title>Ardahan</title></circle>
+                <circle cx="837" cy="73.8" data-il="artvin" r="11"><title>Artvin</title></circle>
+                <circle cx="120" cy="294" data-il="aydin" r="11"><title>Aydın</title></circle>
+                <circle cx="122.4" cy="174.9" data-il="balikesir" r="11"><title>Balıkesir</title></circle>
+                <circle cx="350.6" cy="43.8" data-il="bartin" r="11"><title>Bartın</title></circle>
+                <circle cx="801.6" cy="291.2" data-il="batman" r="11"><title>Batman</title></circle>
+                <circle cx="755" cy="134.9" data-il="bayburt" r="11"><title>Bayburt</title></circle>
+                <circle cx="229.7" cy="142.4" data-il="bilecik" r="11"><title>Bilecik</title></circle>
+                <circle cx="768.9" cy="225.3" data-il="bingol" r="11"><title>Bingöl</title></circle>
+                <circle cx="851.7" cy="257.3" data-il="bitlis" r="11"><title>Bitlis</title></circle>
+                <circle cx="313.1" cy="103.2" data-il="bolu" r="11"><title>Bolu</title></circle>
+                <circle cx="245.7" cy="302.2" data-il="burdur" r="11"><title>Burdur</title></circle>
+                <circle cx="182.6" cy="138.8" data-il="bursa" r="11"><title>Bursa</title></circle>
+                <circle cx="46.8" cy="141.5" data-il="canakkale" r="11"><title>Çanakkale</title></circle>
+                <circle cx="416.1" cy="112.1" data-il="cankiri" r="11"><title>Çankırı</title></circle>
+                <circle cx="484.8" cy="115.5" data-il="corum" r="11"><title>Çorum</title></circle>
+                <circle cx="183.9" cy="298.7" data-il="denizli" r="11"><title>Denizli</title></circle>
+                <circle cx="754.7" cy="289.4" data-il="diyarbakir" r="11"><title>Diyarbakır</title></circle>
+                <circle cx="290.5" cy="96.4" data-il="duzce" r="11"><title>Düzce</title></circle>
+                <circle cx="54.2" cy="41.1" data-il="edirne" r="11"><title>Edirne</title></circle>
+                <circle cx="703.7" cy="239.3" data-il="elazig" r="11"><title>Elazığ</title></circle>
+                <circle cx="717.4" cy="169" data-il="erzincan" r="11"><title>Erzincan</title></circle>
+                <circle cx="809.1" cy="157.8" data-il="erzurum" r="11"><title>Erzurum</title></circle>
+                <circle cx="257.5" cy="166.5" data-il="eskisehir" r="11"><title>Eskişehir</title></circle>
+                <circle cx="609.4" cy="345.8" data-il="gaziantep" r="11"><title>Gaziantep</title></circle>
+                <circle cx="660.9" cy="91.3" data-il="giresun" r="11"><title>Giresun</title></circle>
+                <circle cx="716.5" cy="121.4" data-il="gumushane" r="11"><title>Gümüşhane</title></circle>
+                <circle cx="935.4" cy="311.9" data-il="hakkari" r="11"><title>Hakkâri</title></circle>
+                <circle cx="546.5" cy="402.1" data-il="hatay" r="11"><title>Hatay</title></circle>
+                <circle cx="951" cy="156.8" data-il="igdir" r="11"><title>Iğdır</title></circle>
+                <circle cx="259.1" cy="299.3" data-il="isparta" r="11"><title>Isparta</title></circle>
+                <circle cx="176.9" cy="84.9" data-il="istanbul" r="11"><title>İstanbul</title></circle>
+                <circle cx="84" cy="256.5" data-il="izmir" r="11"><title>İzmir</title></circle>
+                <circle cx="585.9" cy="311.1" data-il="kahramanmaras" r="11">
+                  <title>Kahramanmaraş</title>
+                </circle>
+                <circle cx="365.5" cy="72.3" data-il="karabuk" r="11"><title>Karabük</title></circle>
+                <circle cx="395.6" cy="337.8" data-il="karaman" r="11"><title>Karaman</title></circle>
+                <circle cx="901.8" cy="112.3" data-il="kars" r="11"><title>Kars</title></circle>
+                <circle cx="424.4" cy="60.8" data-il="kastamonu" r="11"><title>Kastamonu</title></circle>
+                <circle cx="512.1" cy="235.4" data-il="kayseri" r="11"><title>Kayseri</title></circle>
+                <circle cx="595.6" cy="368.5" data-il="kilis" r="11"><title>Kilis</title></circle>
+                <circle cx="410.6" cy="162" data-il="kirikkale" r="11"><title>Kırıkkale</title></circle>
+                <circle cx="88.5" cy="37.3" data-il="kirklareli" r="11"><title>Kırklareli</title></circle>
+                <circle cx="444.3" cy="208.1" data-il="kirsehir" r="11"><title>Kırşehir</title></circle>
+                <circle cx="227.1" cy="101.3" data-il="kocaeli" r="11"><title>Kocaeli</title></circle>
+                <circle cx="358.2" cy="292.3" data-il="konya" r="11"><title>Konya</title></circle>
+                <circle cx="229.9" cy="189.8" data-il="kutahya" r="11"><title>Kütahya</title></circle>
+                <circle cx="657.3" cy="260.7" data-il="malatya" r="11"><title>Malatya</title></circle>
+                <circle cx="98.8" cy="243.4" data-il="manisa" r="11"><title>Manisa</title></circle>
+                <circle cx="781.7" cy="329.1" data-il="mardin" r="11"><title>Mardin</title></circle>
+                <circle cx="468.7" cy="362.1" data-il="mersin" r="11"><title>Mersin</title></circle>
+                <circle cx="147" cy="335.3" data-il="mugla" r="11"><title>Muğla</title></circle>
+                <circle cx="819.7" cy="235.4" data-il="mus" r="11"><title>Muş</title></circle>
+                <circle cx="472.4" cy="242.5" data-il="nevsehir" r="11"><title>Nevşehir</title></circle>
+                <circle cx="470.7" cy="286" data-il="nigde" r="11"><title>Niğde</title></circle>
+                <circle cx="635.4" cy="87.2" data-il="ordu" r="11"><title>Ordu</title></circle>
+                <circle cx="551.2" cy="344.9" data-il="osmaniye" r="11"><title>Osmaniye</title></circle>
+                <circle cx="770.4" cy="84.4" data-il="rize" r="11"><title>Rize</title></circle>
+                <circle cx="251.4" cy="100.2" data-il="sakarya" r="11"><title>Sakarya</title></circle>
+                <circle cx="555.7" cy="67.3" data-il="samsun" r="11"><title>Samsun</title></circle>
+                <circle cx="843.1" cy="288.4" data-il="siirt" r="11"><title>Siirt</title></circle>
+                <circle cx="495.5" cy="18" data-il="sinop" r="11"><title>Sinop</title></circle>
+                <circle cx="590.6" cy="168.4" data-il="sivas" r="11"><title>Sivas</title></circle>
+                <circle cx="681.7" cy="338.7" data-il="sanliurfa" r="11"><title>Şanlıurfa</title></circle>
+                <circle cx="869.4" cy="315.8" data-il="sirnak" r="11"><title>Şırnak</title></circle>
+                <circle cx="103.1" cy="87.2" data-il="tekirdag" r="11"><title>Tekirdağ</title></circle>
+                <circle cx="566.9" cy="131.1" data-il="tokat" r="11"><title>Tokat</title></circle>
+                <circle cx="729.6" cy="85.5" data-il="trabzon" r="11"><title>Trabzon</title></circle>
+                <circle cx="720.2" cy="211.2" data-il="tunceli" r="11"><title>Tunceli</title></circle>
+                <circle cx="200.3" cy="239.3" data-il="usak" r="11"><title>Uşak</title></circle>
+                <circle cx="917.1" cy="251.1" data-il="van" r="11"><title>Van</title></circle>
+                <circle cx="193.7" cy="108.5" data-il="yalova" r="11"><title>Yalova</title></circle>
+                <circle cx="477.1" cy="163.6" data-il="yozgat" r="11"><title>Yozgat</title></circle>
+                <circle cx="322.7" cy="56" data-il="zonguldak" r="11"><title>Zonguldak</title></circle>
+              </svg>
+              <div aria-hidden="true" class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                <span>Bedeckt</span><span class="olcek-kutusu" data-basamak="0"></span
+                ><span class="olcek-kutusu" data-basamak="1"></span
+                ><span class="olcek-kutusu" data-basamak="2"></span
+                ><span class="olcek-kutusu" data-basamak="3"></span
+                ><span class="olcek-kutusu" data-basamak="4"></span><span>Sehr gut</span>
+              </div>
+              <p class="small text-body-secondary mt-2 mb-0" id="haritaSecim" role="status">
+                Tippe auf eine Provinz, dann zeigt die Seite ihre Werte.
+              </p>
+            </div>
+            <div class="col-lg-3 d-none" id="enIyiBolumu">
+              <h3 class="h5 mb-3">Die 5 besten Provinzen</h3>
+              <ol class="list-unstyled mb-0" id="enIyiIller"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section aria-label="Sieben Nächte und Details" class="py-5">
+        <div class="container">
+          <div class="row gx-4 gx-lg-5 gy-5">
+            <div class="col-lg-7 d-none" id="haftaBolumu">
+              <h2>Die nächsten sieben Nächte</h2>
+              <p class="metin">
+                Vorhersagen für spätere Tage ändern sich oft. Schau am Tag selbst noch einmal nach.
+              </p>
+              <ul class="list-unstyled mb-0" id="haftaListesi"></ul>
+            </div>
+            <div class="col-lg-5">
+              <h2>Wie entsteht die Bewertung?</h2>
+              <p class="metin">
+                Für jede Stunde werden drei Dinge multipliziert: wie dunkel es ist, wie klar der Himmel ist
+                und wie stark das Mondlicht stört. Ein heller, hoher Mond senkt die Bewertung um höchstens 35
+                Prozent. Liegt die Regenwahrscheinlichkeit über 50 Prozent, wird sie halbiert.
+              </p>
+              <p class="metin">
+                Stadtlicht ist nicht eingerechnet. In der Innenstadt siehst du bei gleicher Bewertung weniger
+                Sterne.
+              </p>
+              <h3 class="h5 mt-4">Heute Nacht, Stunde für Stunde</h3>
+              <div
+                aria-label="Heute Nacht, Stunde für Stunde"
+                class="table-responsive"
+                role="region"
+                tabindex="0"
+              >
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Zeit</th>
+                      <th scope="col">Wolken</th>
+                      <th scope="col">Mond</th>
+                      <th scope="col">Temp.</th>
+                      <th scope="col">Punkte</th>
+                    </tr>
+                  </thead>
+                  <tbody id="saatTablosu"></tbody>
+                </table>
+              </div>
+              <p class="small text-body-secondary">
+                Wolken, Temperatur und Regen:
+                <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Himmelsführer ohne Teleskop für alle 81 Provinzen der Türkei. Kostenlos, ohne Anmeldung, ohne
+              Werbung.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Seiten</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Start</a></li>
+              <li><a href="gece.html">Heute Nacht</a></li>
+              <li><a href="gokyuzu.html">Himmel</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planeten</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Kompass</a></li>
+              <li><a href="takvim.html">Kalender</a></li>
+              <li><a href="tutulma.html">Finsternis</a></li>
+              <li><a href="galeri.html">Galerie</a></li>
+              <li><a href="kaynaklar.html">Quellen</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Quellen</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">Woher kommen die Daten?</a><br />Wettervorhersage:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Mein Beobachtungsbuch</h2>
+        <button
+          aria-label="Logbuch schließen"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Dein Logbuch ist leer. Finde heute Nacht ein Sternbild und
+          <a href="index.html#kayit">schreibe deinen ersten Eintrag</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Eintrag gelöscht.<button class="btn btn-sm btn-primary" id="geriAl" type="button">
+            Rückgängig
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Sprache wählen</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fenster schließen"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row"><a lang="tr" hreflang="tr" data-dil="tr" href="../gece.html">Türkçe</a></th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/gece.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/gece.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/gece.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/gece.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/cisimler.js?v=f5dab2f9"></script>
+    <script src="../js/gece-puani.js?v=8b5e315a"></script>
+    <script src="../js/gece.js?v=2e514751"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

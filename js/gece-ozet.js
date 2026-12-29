@@ -18,8 +18,8 @@ async function ozetiYaz() {
   const gece = geceyiPuanla(sehir, geceBaslangici(), hava);
   ozetPuani.textContent = hava ? puanYaz(gece.puan) : "–";
   ozetPuani.dataset.basamak = hava ? puanBasamagi(gece.puan) : 0;
-  document.getElementById("ozetKarar").textContent = hava ? karar(gece.puan) : "Bulut tahmini alınamadı";
-  const saat = gece.enIyi && gece.puan >= 3 ? ` En iyi saat ${saatYaz(gece.enIyi.an)}.` : "";
+  document.getElementById("ozetKarar").textContent = hava ? karar(gece.puan) : c`Bulut tahmini alınamadı`;
+  const saat = gece.enIyi && gece.puan >= 3 ? " " + c`En iyi saat ${saatMetni(gece.enIyi.an)}.` : "";
   document.getElementById("ozetNeden").textContent = neden(gece) + saat;
 }
 

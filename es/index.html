@@ -1,0 +1,1463 @@
+<!doctype html>
+
+<html data-bs-theme="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Güvenlik: yalnızca bu sitenin kendi dosyaları çalışır, dışarıya yalnızca hava tahmini için bağlanılır -->
+    <meta
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.open-meteo.com; form-action 'none'; base-uri 'none'; object-src 'none'"
+      http-equiv="Content-Security-Policy"
+    />
+    <meta content="no-referrer" name="referrer" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Yıldız Defteri: ¿qué hay esta noche en el cielo?</title>
+    <meta
+      content="Guía del cielo de Turquía sin telescopio: mapa de estrellas en vivo, constelaciones y diario de observación."
+      name="description"
+    />
+    <meta content="Yıldız Defteri: ¿qué hay esta noche en el cielo?" property="og:title" />
+    <meta
+      content="Guía del cielo de Turquía sin telescopio: mapa de estrellas en vivo, constelaciones y diario de observación."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="es_ES" property="og:locale" />
+    <meta content="https://kemalqz1.github.io/11-C/img/paylas.jpg" property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="../img/simge.svg" rel="icon" type="image/svg+xml" />
+    <link href="../css/bootstrap.min.css?v=06395d93" rel="stylesheet" />
+    <link href="../css/bootstrap-icons.min.css?v=af946c71" rel="stylesheet" />
+    <link href="../css/stil.css?v=e7b5ca4d" rel="stylesheet" />
+    <script src="../js/dil/es.js?v=f8ea12b9"></script>
+    <script src="../js/tema.js?v=db91c67a"></script>
+    <link rel="alternate" hreflang="tr" href="https://kemalqz1.github.io/11-C/index.html" />
+    <link rel="alternate" hreflang="en" href="https://kemalqz1.github.io/11-C/en/index.html" />
+    <link rel="alternate" hreflang="ru" href="https://kemalqz1.github.io/11-C/ru/index.html" />
+    <link rel="alternate" hreflang="de" href="https://kemalqz1.github.io/11-C/de/index.html" />
+    <link rel="alternate" hreflang="es" href="https://kemalqz1.github.io/11-C/es/index.html" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable btn btn-primary position-absolute m-2 z-3" href="#icerik"
+      >Ir al contenido</a
+    >
+    <!-- Üst menü -->
+    <header class="sticky-top">
+      <nav aria-label="Menú principal" class="navbar navbar-expand-xl bg-body border-bottom">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"
+            ><img alt="" height="32" src="../img/simge.svg" width="32" />Yıldız Defteri</a
+          >
+          <button
+            aria-controls="anaMenu"
+            aria-expanded="false"
+            aria-label="Abrir o cerrar el menú"
+            class="navbar-toggler"
+            data-bs-target="#anaMenu"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="anaMenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a aria-current="page" class="nav-link active" href="index.html">Inicio</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="gece.html">Esta noche</a></li>
+              <li class="nav-item"><a class="nav-link" href="gokyuzu.html">Cielo</a></li>
+              <li class="nav-item"><a class="nav-link" href="atlas.html">Atlas</a></li>
+              <li class="nav-item"><a class="nav-link" href="gezegenler.html">Planetas</a></li>
+              <li class="nav-item yalniz-mobil"><a class="nav-link" href="pusula.html">Brújula</a></li>
+              <li class="nav-item"><a class="nav-link" href="takvim.html">Calendario</a></li>
+              <li class="nav-item"><a class="nav-link" href="tutulma.html">Eclipse</a></li>
+              <li class="nav-item"><a class="nav-link" href="galeri.html">Galería</a></li>
+              <li class="nav-item"><a class="nav-link" href="kaynaklar.html">Fuentes</a></li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 py-2 py-xl-0">
+              <div class="dropdown">
+                <button
+                  aria-expanded="false"
+                  aria-label="Tema"
+                  class="btn btn-outline-primary dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  type="button"
+                >
+                  <i aria-hidden="true" class="bi bi-circle-half"></i> <span class="dar-ekranda">Tema</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li><button class="dropdown-item" data-tema-sec="gunduz" type="button">Día</button></li>
+                  <li><button class="dropdown-item" data-tema-sec="gece" type="button">Noche</button></li>
+                  <li>
+                    <button class="dropdown-item" data-tema-sec="kirmizi" type="button">
+                      Luz roja (para observar)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-outline-primary dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Idioma"
+                >
+                  <i class="bi bi-globe2" aria-hidden="true"></i> <span class="dar-ekranda">Idioma</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-xl-end">
+                  <li>
+                    <a class="dropdown-item" lang="tr" hreflang="tr" data-dil="tr" href="../index.html"
+                      >Türkçe</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="en" hreflang="en" data-dil="en" href="../en/index.html"
+                      >English</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" lang="ru" hreflang="ru" data-dil="ru" href="../ru/index.html"
+                      >Русский</a
+                    >
+                  </li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li>
+                    <button
+                      class="dropdown-item"
+                      type="button"
+                      data-bs-toggle="modal"
+                      data-bs-target="#dilModal"
+                    >
+                      Otros idiomas…
+                    </button>
+                  </li>
+                </ul>
+              </div>
+              <button
+                aria-controls="defterMenu"
+                aria-label="&lt;i1&gt;&lt;/i&gt; Mi diario"
+                class="btn btn-primary"
+                data-bs-target="#defterMenu"
+                data-bs-toggle="offcanvas"
+                type="button"
+              >
+                <i aria-hidden="true" class="bi bi-journal-text"></i>
+                <span class="dar-ekranda"><i1> Mi diario</i1></span>
+                <span class="badge text-bg-light rakam" id="defterSayisi">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="icerik">
+      <!-- Giriş: bu gecenin gökyüzü -->
+      <section
+        aria-labelledby="girisBaslik"
+        class="position-relative text-body gece-zemin"
+        data-bs-theme="dark"
+      >
+        <img
+          alt=""
+          class="position-absolute top-0 start-0 w-100 h-100 gorsel-kirp alttan"
+          height="1800"
+          src="../img/manzara-ana.webp"
+          width="2000"
+        />
+        <!-- Duyuru -->
+        <div class="container position-relative pt-3">
+          <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
+            <strong>El 2 de agosto de 2027 hay un eclipse de Sol.</strong> En Turquía será parcial.
+            <a class="alert-link" href="tutulma.html">Cuenta atrás y hora en tu provincia</a
+            ><button
+              aria-label="Duyuruyu kapat"
+              class="btn-close"
+              data-bs-dismiss="alert"
+              type="button"
+            ></button>
+          </div>
+        </div>
+        <div class="container position-relative pt-4 pt-lg-5 manzara-pay">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-5">
+              <h1 class="display-4 mb-3 acilis-baslik" id="girisBaslik">
+                ¿Qué hay esta noche sobre <span id="sehirEki">Ankara</span>?
+              </h1>
+              <p class="lead metin">
+                Puntuamos la noche según las nubes, la Luna y la oscuridad. Puedes cambiar de provincia debajo
+                del mapa.
+              </p>
+              <a
+                class="gece-ozet d-flex align-items-center gap-3 text-reset text-decoration-none border-top border-bottom py-3 mb-3"
+                href="gece.html"
+                ><span class="puan-kutusu puan-buyuk rakam" data-basamak="0" id="ozetPuan">–</span
+                ><span
+                  ><span class="visually-hidden">Puntuación de la noche sobre 10.</span
+                  ><strong class="d-block fs-5" id="ozetKarar">Mirando las nubes</strong
+                  ><span id="ozetNeden">El pronóstico llega en unos segundos.</span></span
+                ></a
+              >
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <a class="btn btn-primary btn-lg" href="gece.html">Ver el plan de esta noche</a
+                ><a class="btn btn-outline-primary btn-lg yalniz-mobil" href="gokyuzu.html"
+                  >Mirar con la cámara</a
+                ><a class="btn btn-outline-primary btn-lg yalniz-masaustu" href="gokyuzu.html"
+                  >Explorar el cielo</a
+                >
+              </div>
+              <h2 class="h5 mb-1">Lo más brillante a las <span id="listeSaat">21:00</span></h2>
+              <ul class="list-group list-group-flush" id="parlakListe"></ul>
+            </div>
+            <div class="col-lg-7">
+              <canvas
+                aria-label="Mapa del cielo"
+                class="gok-haritasi mx-auto"
+                id="gokHaritasi"
+                role="img"
+              ></canvas>
+              <noscript
+                ><p class="alert alert-info">
+                  Activa JavaScript en el navegador para ver el mapa en vivo.
+                </p></noscript
+              >
+              <div class="row g-3 align-items-end justify-content-center mt-1">
+                <div class="col-sm-4">
+                  <label class="form-label" for="haritaSehir">Provincia</label
+                  ><select class="form-select" id="haritaSehir">
+                    <option value="adana">Adana</option>
+                    <option value="adiyaman">Adıyaman</option>
+                    <option value="afyonkarahisar">Afyonkarahisar</option>
+                    <option value="agri">Ağrı</option>
+                    <option value="aksaray">Aksaray</option>
+                    <option value="amasya">Amasya</option>
+                    <option selected="" value="ankara">Ankara</option>
+                    <option value="antalya">Antalya</option>
+                    <option value="ardahan">Ardahan</option>
+                    <option value="artvin">Artvin</option>
+                    <option value="aydin">Aydın</option>
+                    <option value="balikesir">Balıkesir</option>
+                    <option value="bartin">Bartın</option>
+                    <option value="batman">Batman</option>
+                    <option value="bayburt">Bayburt</option>
+                    <option value="bilecik">Bilecik</option>
+                    <option value="bingol">Bingöl</option>
+                    <option value="bitlis">Bitlis</option>
+                    <option value="bolu">Bolu</option>
+                    <option value="burdur">Burdur</option>
+                    <option value="bursa">Bursa</option>
+                    <option value="canakkale">Çanakkale</option>
+                    <option value="cankiri">Çankırı</option>
+                    <option value="corum">Çorum</option>
+                    <option value="denizli">Denizli</option>
+                    <option value="diyarbakir">Diyarbakır</option>
+                    <option value="duzce">Düzce</option>
+                    <option value="edirne">Edirne</option>
+                    <option value="elazig">Elazığ</option>
+                    <option value="erzincan">Erzincan</option>
+                    <option value="erzurum">Erzurum</option>
+                    <option value="eskisehir">Eskişehir</option>
+                    <option value="gaziantep">Gaziantep</option>
+                    <option value="giresun">Giresun</option>
+                    <option value="gumushane">Gümüşhane</option>
+                    <option value="hakkari">Hakkâri</option>
+                    <option value="hatay">Hatay</option>
+                    <option value="igdir">Iğdır</option>
+                    <option value="isparta">Isparta</option>
+                    <option value="istanbul">İstanbul</option>
+                    <option value="izmir">İzmir</option>
+                    <option value="kahramanmaras">Kahramanmaraş</option>
+                    <option value="karabuk">Karabük</option>
+                    <option value="karaman">Karaman</option>
+                    <option value="kars">Kars</option>
+                    <option value="kastamonu">Kastamonu</option>
+                    <option value="kayseri">Kayseri</option>
+                    <option value="kilis">Kilis</option>
+                    <option value="kirikkale">Kırıkkale</option>
+                    <option value="kirklareli">Kırklareli</option>
+                    <option value="kirsehir">Kırşehir</option>
+                    <option value="kocaeli">Kocaeli</option>
+                    <option value="konya">Konya</option>
+                    <option value="kutahya">Kütahya</option>
+                    <option value="malatya">Malatya</option>
+                    <option value="manisa">Manisa</option>
+                    <option value="mardin">Mardin</option>
+                    <option value="mersin">Mersin</option>
+                    <option value="mugla">Muğla</option>
+                    <option value="mus">Muş</option>
+                    <option value="nevsehir">Nevşehir</option>
+                    <option value="nigde">Niğde</option>
+                    <option value="ordu">Ordu</option>
+                    <option value="osmaniye">Osmaniye</option>
+                    <option value="rize">Rize</option>
+                    <option value="sakarya">Sakarya</option>
+                    <option value="samsun">Samsun</option>
+                    <option value="siirt">Siirt</option>
+                    <option value="sinop">Sinop</option>
+                    <option value="sivas">Sivas</option>
+                    <option value="sanliurfa">Şanlıurfa</option>
+                    <option value="sirnak">Şırnak</option>
+                    <option value="tekirdag">Tekirdağ</option>
+                    <option value="tokat">Tokat</option>
+                    <option value="trabzon">Trabzon</option>
+                    <option value="tunceli">Tunceli</option>
+                    <option value="usak">Uşak</option>
+                    <option value="van">Van</option>
+                    <option value="yalova">Yalova</option>
+                    <option value="yozgat">Yozgat</option>
+                    <option value="zonguldak">Zonguldak</option>
+                  </select>
+                </div>
+                <div class="col-sm-8">
+                  <label class="form-label" for="haritaSaat"
+                    >Hora: <strong class="rakam" id="haritaZaman"></strong></label
+                  ><input
+                    class="form-range"
+                    id="haritaSaat"
+                    max="48"
+                    min="0"
+                    step="1"
+                    type="range"
+                    value="12"
+                  />
+                </div>
+                <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                  <button aria-pressed="false" class="btn btn-outline-primary" id="geceOynat" type="button">
+                    <i aria-hidden="true" class="bi bi-play-fill"></i> <span>Reproducir la noche</span>
+                  </button>
+                  <div class="form-check form-switch">
+                    <input
+                      checked=""
+                      class="form-check-input"
+                      id="haritaCizgi"
+                      role="switch"
+                      type="checkbox"
+                    /><label class="form-check-label" for="haritaCizgi">Líneas de las constelaciones</label>
+                  </div>
+                  <p class="mb-0 d-none" id="aydinlikNotu">
+                    A esta hora aún no está del todo oscuro; las estrellas débiles no se ven.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Seçilen şehir için bu gecenin saatleri -->
+          <hr class="mt-4" />
+          <dl class="row row-cols-2 row-cols-lg-4 g-3 mb-0" id="geceBilgisi">
+            <div class="col">
+              <dt class="fw-normal">Puesta de sol</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="batim">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal">Oscuridad total</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="karanlik">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal">Salida del sol</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam" data-gece="dogum">–</dd>
+            </div>
+            <div class="col">
+              <dt class="fw-normal" data-gece="ayAdi">Luna</dt>
+              <dd class="fs-4 fw-bold mb-0 rakam d-flex align-items-center gap-2">
+                <svg aria-hidden="true" height="32" viewbox="-17 -17 34 34" width="32">
+                  <circle class="ay-golge" r="16"></circle>
+                  <path class="ay-isik" id="aySekli"></path></svg
+                ><span data-gece="ay">–</span>
+              </dd>
+            </div>
+          </dl>
+          <p class="mt-3 mb-0" id="ilBilgisi"></p>
+        </div>
+      </section>
+      <!-- Yaklaşan gök olayları -->
+      <section aria-labelledby="olayBaslik" class="py-5 d-none" id="olaylarBolumu">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="olayBaslik">Próximamente en el cielo</h2>
+              <p class="metin mb-0">
+                Quizá quieras volver estos días. Añádelos a tu calendario y el móvil te avisará esa tarde.
+              </p>
+            </div>
+            <a class="btn btn-outline-primary" href="takvim.html">Todo lo que pasa en el año</a>
+          </div>
+          <ul class="row g-4 list-unstyled mb-0">
+            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Cuadrántidas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 3 al 4 de enero</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 80. <span>Luz de la Luna</span>:
+                  <span class="rakam">12 %</span>. <span>Condiciones</span>: <span>Excelentes</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-01-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Venus</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>3 de enero</span></p>
+                <p class="mb-3" data-aciklama="">
+                  En su mayor distancia aparente al Sol en el cielo de la mañana. Muy brillante en el sureste
+                  antes del amanecer.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-03">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Mercurio</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>3 de febrero</span></p>
+                <p class="mb-3" data-aciklama="">
+                  Uno de sus mejores días en el cielo de la tarde. Mira al horizonte oeste tras la puesta de
+                  sol.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-11">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Júpiter</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>11 de febrero</span></p>
+                <p class="mb-3" data-aciklama="">
+                  En oposición: toda la noche en el cielo y con su mayor brillo del año. En Leo.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-02-19">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Marte</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>19 de febrero</span></p>
+                <p class="mb-3" data-aciklama="">
+                  En oposición y, como Júpiter, en Leo. Su color naranja se nota sin telescopio.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-04-22">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Líridas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 22 al 23 de abril</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 18. <span>Luz de la Luna</span>:
+                  <span class="rakam">95 %</span>. <span>Condiciones</span>: <span>Malas</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-05-06">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Eta Acuáridas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>6 de mayo, antes del alba</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 50. <span>Luz de la Luna</span>:
+                  <span class="rakam">0 %</span>. <span>Condiciones</span>: <span>Excelentes</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-05-28">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Mercurio</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>28 de mayo</span></p>
+                <p class="mb-3" data-aciklama="">
+                  De nuevo en su mayor distancia aparente al Sol en el cielo de la tarde.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-07-30">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Delta Acuáridas del Sur</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 30 al 31 de julio</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 25. <span>Luz de la Luna</span>:
+                  <span class="rakam">9 %</span>. <span>Condiciones</span>: <span>Excelentes</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-08-02">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">2 de agosto: eclipse de Sol</h3>
+                <p class="mb-2 text-body-secondary"><span>Eclipse</span>, <span>2 de agosto</span></p>
+                <p class="mb-3" data-aciklama="">
+                  Se verá como eclipse parcial en las 81 provincias. Hacen falta gafas de eclipse.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-08-12">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Perseidas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 12 al 13 de agosto</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 110. <span>Luz de la Luna</span>:
+                  <span class="rakam">84 %</span>. <span>Condiciones</span>: <span>Regulares</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-09-28">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Neptuno</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>28 de septiembre</span></p>
+                <p class="mb-3" data-aciklama="">
+                  En oposición, en Piscis. No se ve a simple vista; hace falta un telescopio.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-10-18">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Saturno</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>18 de octubre</span></p>
+                <p class="mb-3" data-aciklama="">
+                  En oposición, en Piscis. Para los anillos basta un telescopio pequeño.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-10-21">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Oriónidas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 21 al 22 de octubre</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 20. <span>Luz de la Luna</span>:
+                  <span class="rakam">59 %</span>. <span>Condiciones</span>: <span>Regulares</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-11-17">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Leónidas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 17 al 18 de noviembre</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 15. <span>Luz de la Luna</span>:
+                  <span class="rakam">82 %</span>. <span>Condiciones</span>: <span>Malas</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-11-30">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Urano</h3>
+                <p class="mb-2 text-body-secondary"><span>Planeta</span>, <span>30 de noviembre</span></p>
+                <p class="mb-3" data-aciklama="">
+                  En oposición, en Tauro. Con prismáticos es un punto débil y verdoso.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-12-14">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Gemínidas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 14 al 15 de diciembre</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 150. <span>Luz de la Luna</span>:
+                  <span class="rakam">98 %</span>. <span>Condiciones</span>: <span>Malas</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+            <li class="col-lg-4 d-none" data-olay="2027-12-22">
+              <div class="border-top border-3 border-warning pt-3 h-100 d-flex flex-column">
+                <p class="fs-4 fw-bold rakam mb-1" data-kalan=""></p>
+                <h3 class="h4 mb-1">Úrsidas</h3>
+                <p class="mb-2 text-body-secondary">
+                  <span>Lluvia de meteoros</span>, <span>noche del 22 al 23 de diciembre</span>
+                </p>
+                <p class="mb-3" data-aciklama="">
+                  <span>Máximo por hora</span>: 10. <span>Luz de la Luna</span>:
+                  <span class="rakam">23 %</span>. <span>Condiciones</span>: <span>Buenas</span>.
+                </p>
+                <button class="btn btn-outline-primary mt-auto align-self-start" type="button">
+                  <i aria-hidden="true" class="bi bi-calendar-plus"></i> Añadir a mi calendario
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- Öne çıkan kartlar -->
+      <section aria-labelledby="kartBaslik" class="py-5">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="kartBaslik">Tres primeras paradas del cielo de invierno</h2>
+              <p class="metin mb-0">Encuentra Orión y sus estrellas te llevarán a las otras dos.</p>
+            </div>
+            <a href="atlas.html">Las 20 constelaciones del atlas</a>
+          </div>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col">
+              <article
+                class="card h-100"
+                data-ad="Orión"
+                data-bilgi="La mancha borrosa bajo el cinturón es la nebulosa de Orión. Allí nacen estrellas y desde un lugar oscuro se ve sin telescopio."
+                data-bulma="En el sur, busca tres estrellas en fila y a igual distancia: el Cinturón de Orión. La naranja de arriba es Betelgeuse y la blanca azulada de abajo, Rigel."
+                data-dik="3"
+                data-latince="Orion"
+                data-parlak="Rigel"
+                data-sag="84"
+                data-takimyildiz="orion"
+                data-yildizlar="Rigel, Betelgeuse, Bellatrix"
+                data-zaman="Por la noche, de diciembre a marzo"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Mapa estelar: Orión"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Invierno</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible esta noche</span>
+                  </div>
+                  <h3 class="card-title h4 mb-1">
+                    Orión <small class="text-body-secondary fw-normal" lang="la">Orion</small>
+                  </h3>
+                  <p class="card-text mb-2">
+                    Con su cinturón de tres estrellas seguidas, es la figura más fácil de reconocer.
+                  </p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Rigel, Betelgeuse, Bellatrix
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Ver detalles<span class="visually-hidden">: Orión</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article
+                class="card h-100"
+                data-ad="Tauro"
+                data-bilgi="La mayoría cuenta seis estrellas en las Pléyades. Las que tú veas dicen algo de tus ojos y de lo oscuro que es tu cielo."
+                data-bulma="Prolonga el Cinturón de Orión hacia arriba a la derecha. La primera estrella naranja brillante es Aldebarán; un poco más allá, el pequeño cúmulo de las Pléyades."
+                data-dik="17"
+                data-latince="Taurus"
+                data-parlak="Aldebaran"
+                data-sag="67"
+                data-takimyildiz="boga"
+                data-yildizlar="Aldebaran, Elnath"
+                data-zaman="Por la noche, de noviembre a marzo"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Mapa estelar: Tauro"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/boga-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Invierno</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible esta noche</span>
+                  </div>
+                  <h3 class="card-title h4 mb-1">
+                    Tauro <small class="text-body-secondary fw-normal" lang="la">Taurus</small>
+                  </h3>
+                  <p class="card-text mb-2">Su ojo naranja es Aldebarán y en el lomo lleva las Pléyades.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Aldebaran, Elnath
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Ver detalles<span class="visually-hidden">: Tauro</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article
+                class="card h-100"
+                data-ad="Géminis"
+                data-bilgi="Las Gemínidas de mediados de diciembre parecen salir de un punto cercano a Cástor."
+                data-bulma="Prolonga la línea de Rigel a Betelgeuse más o menos el doble. Las dos estrellas brillantes juntas son las cabezas de los gemelos."
+                data-dik="24"
+                data-latince="Gemini"
+                data-parlak="Pollux"
+                data-sag="109"
+                data-takimyildiz="ikizler"
+                data-yildizlar="Pollux, Castor"
+                data-zaman="Por la noche, de enero a abril"
+              >
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Mapa estelar: Géminis"
+                    class="card-img-top gorsel-kirp"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler.webp"
+                    width="1000"
+                  /><img
+                    alt=""
+                    class="card-img-top gorsel-kirp isimli"
+                    height="750"
+                    loading="lazy"
+                    src="../img/ikizler-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge text-bg-primary">Invierno</span
+                    ><span class="badge text-bg-warning d-none" data-aksam="">Visible esta noche</span>
+                  </div>
+                  <h3 class="card-title h4 mb-1">
+                    Géminis <small class="text-body-secondary fw-normal" lang="la">Gemini</small>
+                  </h3>
+                  <p class="card-text mb-2">Dos estrellas de brillo casi igual: Cástor y Pólux.</p>
+                  <p class="small text-body-secondary">
+                    <i aria-hidden="true" class="bi bi-star-fill"></i> Pollux, Castor
+                  </p>
+                  <button
+                    class="btn btn-outline-primary mt-auto align-self-start"
+                    data-bs-target="#takimyildizModal"
+                    data-bs-toggle="modal"
+                    type="button"
+                  >
+                    Ver detalles<span class="visually-hidden">: Géminis</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Galeriden seçmeler -->
+      <section aria-labelledby="seckiBaslik" class="py-5 bg-body-tertiary border-top border-bottom">
+        <div class="container">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+              <h2 id="seckiBaslik">Un cielo dibujado con datos</h2>
+              <p class="metin mb-0">
+                Cada una de las 10 imágenes se hizo con posiciones reales de estrellas y planetas.
+              </p>
+            </div>
+            <a href="galeri.html">Abrir la galería</a>
+          </div>
+          <div class="row g-3">
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Trazos circulares de estrellas alrededor de un punto sobre las colinas"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/01-yildiz-izleri.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="La Vía Láctea y Escorpio tras las siluetas de las chimeneas de hadas"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/03-yaz-samanyolu.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Siete soles en un arco; los del centro están casi cubiertos por la Luna"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/05-gunes-tutulmasi.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+            <div class="col-6 col-lg-3">
+              <a class="d-block galeri-dugme" href="galeri.html"
+                ><span class="ratio ratio-4x3 d-block"
+                  ><img
+                    alt="Curva parecida a una flor de cinco pétalos: el camino de Venus alrededor de la Tierra"
+                    class="gorsel-kirp rounded"
+                    height="1200"
+                    loading="lazy"
+                    src="../img/galeri/08-venus-dansi.webp"
+                    width="1600" /></span
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Etkileşimli bölüm: SSS -->
+      <section aria-labelledby="sssBaslik" class="py-5" id="sss">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <h2 id="sssBaslik">Antes de tu primera observación</h2>
+              <p class="metin">
+                Las seis preguntas más frecuentes al empezar. Abrígate, aléjate de las luces y no tengas
+                prisa.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <div class="accordion" id="sssListe">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru1"
+                      aria-expanded="true"
+                      class="accordion-button"
+                      data-bs-target="#soru1"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      ¿Tengo que comprar un telescopio?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse show" data-bs-parent="#sssListe" id="soru1">
+                    <div class="accordion-body">
+                      No. Todas las constelaciones de este sitio se ven sin él. Si quieres comprar algo,
+                      prueba primero con unos prismáticos: resaltan los cráteres de la Luna, las Pléyades y la
+                      galaxia de Andrómeda.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru2"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru2"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      ¿Cómo distingo una estrella de un planeta?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru2">
+                    <div class="accordion-body">
+                      Las estrellas titilan y los planetas suelen brillar con luz fija. Además, los planetas
+                      están siempre en la misma franja, cerca del camino del Sol y la Luna. Si dudas, mira el
+                      mapa del principio: allí aparecen sus nombres.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru3"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru3"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      ¿Por qué el este está a la izquierda?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru3">
+                    <div class="accordion-body">
+                      Un mapa del suelo se mira desde arriba y uno del cielo, desde abajo. Levanta el mapa
+                      sobre tu cabeza con la N hacia el norte y el este y el oeste quedarán en su sitio.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru4"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru4"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      ¿Cuánto tardan los ojos en adaptarse a la oscuridad?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru4">
+                    <div class="accordion-body">
+                      Entre 20 y 30 minutos. La luz blanca del móvil puede hacerte empezar de cero. Fuera,
+                      elige Luz roja en el menú Tema y baja el brillo.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru5"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru5"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      ¿Qué puedo ver desde el centro de una ciudad?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru5">
+                    <div class="accordion-body">
+                      La Luna, los planetas brillantes y las estrellas más luminosas. Orión, la Osa Mayor y el
+                      Triángulo de Verano se distinguen también en la ciudad. Para la Vía Láctea necesitas un
+                      lugar oscuro.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      aria-controls="soru6"
+                      aria-expanded="false"
+                      class="accordion-button collapsed"
+                      data-bs-target="#soru6"
+                      data-bs-toggle="collapse"
+                      type="button"
+                    >
+                      ¿Adónde va lo que escribo?
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" data-bs-parent="#sssListe" id="soru6">
+                    <div class="accordion-body">
+                      A ninguna parte. El sitio solo pide el pronóstico del tiempo y lo único que envía son
+                      las coordenadas de la provincia elegida. Las entradas se guardan solo en tu navegador.
+                      En un ordenador compartido puedes borrarlas desde Mi diario.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Gözlem kayıt formu -->
+      <section aria-labelledby="kayitBaslik" class="py-5 border-top" id="kayit">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <h2 id="kayitBaslik">Escribe tu observación</h2>
+              <p class="metin">
+                Anota lo que viste. Dentro de unos meses, tus propias notas te mostrarán cómo ha girado el
+                cielo.
+              </p>
+              <p class="small text-body-secondary metin">
+                Tu entrada no se envía a ningún servidor; se queda en este navegador.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <div aria-live="polite" id="formMesaji"></div>
+              <form class="row g-3" id="kayitFormu" novalidate="">
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitAd">Tu nombre</label
+                  ><input
+                    aria-describedby="kayitAdHata"
+                    autocomplete="name"
+                    class="form-control"
+                    id="kayitAd"
+                    maxlength="60"
+                    name="ad"
+                    required=""
+                    type="text"
+                  />
+                  <div class="invalid-feedback" id="kayitAdHata">
+                    Escribe tu nombre con al menos dos letras.
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitTarih">Fecha de observación</label
+                  ><input
+                    aria-describedby="kayitTarihHata"
+                    class="form-control"
+                    id="kayitTarih"
+                    name="tarih"
+                    required=""
+                    type="date"
+                  />
+                  <div class="invalid-feedback" id="kayitTarihHata">Elige hoy o un día pasado.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitSehir">¿Desde dónde miraste?</label
+                  ><select
+                    aria-describedby="kayitSehirHata"
+                    class="form-select"
+                    id="kayitSehir"
+                    name="sehir"
+                    required=""
+                  >
+                    <option value="">Elige una provincia</option>
+                    <option>Adana</option>
+                    <option>Adıyaman</option>
+                    <option>Afyonkarahisar</option>
+                    <option>Ağrı</option>
+                    <option>Aksaray</option>
+                    <option>Amasya</option>
+                    <option>Ankara</option>
+                    <option>Antalya</option>
+                    <option>Ardahan</option>
+                    <option>Artvin</option>
+                    <option>Aydın</option>
+                    <option>Balıkesir</option>
+                    <option>Bartın</option>
+                    <option>Batman</option>
+                    <option>Bayburt</option>
+                    <option>Bilecik</option>
+                    <option>Bingöl</option>
+                    <option>Bitlis</option>
+                    <option>Bolu</option>
+                    <option>Burdur</option>
+                    <option>Bursa</option>
+                    <option>Çanakkale</option>
+                    <option>Çankırı</option>
+                    <option>Çorum</option>
+                    <option>Denizli</option>
+                    <option>Diyarbakır</option>
+                    <option>Düzce</option>
+                    <option>Edirne</option>
+                    <option>Elazığ</option>
+                    <option>Erzincan</option>
+                    <option>Erzurum</option>
+                    <option>Eskişehir</option>
+                    <option>Gaziantep</option>
+                    <option>Giresun</option>
+                    <option>Gümüşhane</option>
+                    <option>Hakkâri</option>
+                    <option>Hatay</option>
+                    <option>Iğdır</option>
+                    <option>Isparta</option>
+                    <option>İstanbul</option>
+                    <option>İzmir</option>
+                    <option>Kahramanmaraş</option>
+                    <option>Karabük</option>
+                    <option>Karaman</option>
+                    <option>Kars</option>
+                    <option>Kastamonu</option>
+                    <option>Kayseri</option>
+                    <option>Kilis</option>
+                    <option>Kırıkkale</option>
+                    <option>Kırklareli</option>
+                    <option>Kırşehir</option>
+                    <option>Kocaeli</option>
+                    <option>Konya</option>
+                    <option>Kütahya</option>
+                    <option>Malatya</option>
+                    <option>Manisa</option>
+                    <option>Mardin</option>
+                    <option>Mersin</option>
+                    <option>Muğla</option>
+                    <option>Muş</option>
+                    <option>Nevşehir</option>
+                    <option>Niğde</option>
+                    <option>Ordu</option>
+                    <option>Osmaniye</option>
+                    <option>Rize</option>
+                    <option>Sakarya</option>
+                    <option>Samsun</option>
+                    <option>Siirt</option>
+                    <option>Sinop</option>
+                    <option>Sivas</option>
+                    <option>Şanlıurfa</option>
+                    <option>Şırnak</option>
+                    <option>Tekirdağ</option>
+                    <option>Tokat</option>
+                    <option>Trabzon</option>
+                    <option>Tunceli</option>
+                    <option>Uşak</option>
+                    <option>Van</option>
+                    <option>Yalova</option>
+                    <option>Yozgat</option>
+                    <option>Zonguldak</option>
+                    <option>Fuera de Turquía</option>
+                  </select>
+                  <div class="invalid-feedback" id="kayitSehirHata">Elige una provincia de la lista.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="kayitTakimyildiz">¿Qué viste?</label
+                  ><select
+                    aria-describedby="kayitTakimyildizHata"
+                    class="form-select"
+                    id="kayitTakimyildiz"
+                    name="takimyildiz"
+                    required=""
+                  >
+                    <option value="">Elige una constelación u objeto</option>
+                    <optgroup label="Takımyıldızlar ve Ülker">
+                      <option>Orión</option>
+                      <option>Tauro</option>
+                      <option>Géminis</option>
+                      <option>Can Mayor</option>
+                      <option>Liebre</option>
+                      <option>Auriga</option>
+                      <option>Pléyades</option>
+                      <option>Leo</option>
+                      <option>Boyero</option>
+                      <option>Virgo</option>
+                      <option>Hidra</option>
+                      <option>Lira</option>
+                      <option>Cisne</option>
+                      <option>Escorpio</option>
+                      <option>Pegaso</option>
+                      <option>Andrómeda</option>
+                      <option>Perseo</option>
+                      <option>Ballena</option>
+                      <option>Osa Mayor</option>
+                      <option>Osa Menor</option>
+                      <option>Casiopea</option>
+                    </optgroup>
+                    <optgroup label="Diğer">
+                      <option>Luna</option>
+                      <option>Planeta</option>
+                      <option>Meteoro</option>
+                    </optgroup>
+                  </select>
+                  <div class="invalid-feedback" id="kayitTakimyildizHata">
+                    Elige en la lista lo que viste.
+                  </div>
+                </div>
+                <fieldset class="col-12">
+                  <legend class="fs-6 mb-2">¿Cómo estaba el cielo?</legend>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="kosulAcik"
+                      name="kosul"
+                      required=""
+                      type="radio"
+                      value="açık"
+                    /><label class="form-check-label" for="kosulAcik">Despejado</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="kosulParcali"
+                      name="kosul"
+                      required=""
+                      type="radio"
+                      value="parçalı bulutlu"
+                    /><label class="form-check-label" for="kosulParcali">Parcialmente nublado</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      aria-describedby="kosulHata"
+                      class="form-check-input"
+                      id="kosulIsikli"
+                      name="kosul"
+                      required=""
+                      type="radio"
+                      value="şehir ışıklı"
+                    /><label class="form-check-label" for="kosulIsikli">Luces de ciudad</label>
+                    <div class="invalid-feedback" id="kosulHata">Elige una opción.</div>
+                  </div>
+                </fieldset>
+                <div class="col-12">
+                  <label class="form-label" for="kayitNot">Tu nota</label
+                  ><textarea
+                    aria-describedby="kayitNotHata"
+                    class="form-control"
+                    id="kayitNot"
+                    maxlength="600"
+                    name="not"
+                    placeholder="Ejemplo: Las tres estrellas del cinturón se veían muy nítidas y Betelgeuse claramente naranja."
+                    required=""
+                    rows="4"
+                  ></textarea>
+                  <div class="invalid-feedback" id="kayitNotHata">
+                    Escribe una nota de al menos 10 caracteres.
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-primary btn-lg" type="submit">Guardar en el diario</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Alt bilgi -->
+    <img alt="" class="d-block w-100 sirt" height="120" src="../img/sirt.svg" width="1600" />
+    <footer class="gece-zemin text-body pt-4 pb-5" data-bs-theme="dark">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <p class="navbar-brand fs-5 mb-2">Yıldız Defteri</p>
+            <p class="mb-0">
+              Guía del cielo sin telescopio para las 81 provincias de Turquía. Gratis, sin registro y sin
+              publicidad.
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <h2 class="h6">Páginas</h2>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="gece.html">Esta noche</a></li>
+              <li><a href="gokyuzu.html">Cielo</a></li>
+              <li><a href="atlas.html">Atlas</a></li>
+              <li><a href="gezegenler.html">Planetas</a></li>
+              <li class="yalniz-mobil"><a href="pusula.html">Brújula</a></li>
+              <li><a href="takvim.html">Calendario</a></li>
+              <li><a href="tutulma.html">Eclipse</a></li>
+              <li><a href="galeri.html">Galería</a></li>
+              <li><a href="kaynaklar.html">Fuentes</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h2 class="h6">Fuentes</h2>
+            <p class="mb-0">
+              <a href="kaynaklar.html">¿De dónde salen los datos?</a><br />Pronóstico del tiempo:
+              <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo.com</a>
+            </p>
+          </div>
+        </div>
+        <p class="small text-body-secondary border-top pt-3 mt-4 mb-0">© 2026 Yıldız Defteri</p>
+      </div>
+    </footer>
+    <!-- Gözlem defteri (offcanvas) -->
+    <div aria-labelledby="defterBaslik" class="offcanvas offcanvas-end" id="defterMenu" tabindex="-1">
+      <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5" id="defterBaslik">Mi diario de observación</h2>
+        <button
+          aria-label="Cerrar el diario"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          type="button"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p id="defterBos">
+          Tu diario está vacío. Busca una constelación esta noche y
+          <a href="index.html#kayit">escribe tu primera entrada</a>.
+        </p>
+        <ul class="list-group list-group-flush" id="defterListesi"></ul>
+      </div>
+    </div>
+    <!-- Silme bildirimi (toast) -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3">
+      <div aria-atomic="true" aria-live="polite" class="toast" id="silindiToast" role="status">
+        <div class="toast-body d-flex justify-content-between align-items-center">
+          Entrada borrada.<button class="btn btn-sm btn-primary" id="geriAl" type="button">Deshacer</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="dilModal" tabindex="-1" aria-labelledby="dilBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="dilBaslik">Elige un idioma</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar ventana"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-hover fs-5 mb-0">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <a lang="tr" hreflang="tr" data-dil="tr" href="../index.html">Türkçe</a>
+                  </th>
+                  <td lang="en">Turkish</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="en" hreflang="en" data-dil="en" href="../en/index.html">English</a>
+                  </th>
+                  <td lang="en">English</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="ru" hreflang="ru" data-dil="ru" href="../ru/index.html">Русский</a>
+                  </th>
+                  <td lang="en">Russian</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <a lang="de" hreflang="de" data-dil="de" href="../de/index.html">Deutsch</a>
+                  </th>
+                  <td lang="en">German</td>
+                </tr>
+                <tr class="table-active">
+                  <th scope="row">
+                    <a lang="es" hreflang="es" data-dil="es" href="../es/index.html">Español</a>
+                  </th>
+                  <td lang="en">Spanish</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Takımyıldız ayrıntı penceresi: içeriği js/takimyildiz.js doldurur -->
+    <div
+      aria-hidden="true"
+      aria-labelledby="takimyildizBaslik"
+      class="modal fade"
+      id="takimyildizModal"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h4" id="takimyildizBaslik">
+              <span data-alan="ad">Constelación</span>
+              <small class="text-body-secondary fw-normal" data-alan="latince" lang="la"></small>
+            </h2>
+            <button
+              aria-label="Cerrar ventana"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="ratio ratio-4x3">
+                  <img
+                    alt="Orión: mapa con el nombre de sus estrellas principales"
+                    class="gorsel-kirp"
+                    height="750"
+                    src="../img/orion-isimli.webp"
+                    width="1000"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <h3 class="h5">¿Cómo la encuentro?</h3>
+                <p data-alan="bulma"></p>
+                <h3 class="h5">¿Lo sabías?</h3>
+                <p data-alan="bilgi"></p>
+                <dl class="mb-0">
+                  <dt>Estrella más brillante</dt>
+                  <dd data-alan="parlak"></dd>
+                  <dt>Cuándo se ve mejor</dt>
+                  <dd class="mb-0" data-alan="zaman"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-bs-dismiss="modal" type="button">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../js/bootstrap.bundle.min.js?v=ba6170d4"></script>
+    <script src="../js/astronomy.browser.min.js?v=f41139a8"></script>
+    <script src="../js/yildiz-verisi.js?v=2954b8b5"></script>
+    <script src="../js/iller.js?v=1aacfa49"></script>
+    <script src="../js/gok-hesap.js?v=52e8e3e0"></script>
+    <script src="../js/cisimler.js?v=f5dab2f9"></script>
+    <script src="../js/takimyildiz.js?v=8b74fc74"></script>
+    <script src="../js/harita.js?v=719cfdab"></script>
+    <script src="../js/gece-puani.js?v=8b5e315a"></script>
+    <script src="../js/gece-ozet.js?v=ed9ce09e"></script>
+    <script src="../js/takvim-dosyasi.js?v=2f8dc35f"></script>
+    <script src="../js/olaylar.js?v=51097f27"></script>
+    <script src="../js/konum.js?v=a3cda2f2"></script>
+    <script src="../js/defter.js?v=a3e34fec"></script>
+  </body>
+</html>

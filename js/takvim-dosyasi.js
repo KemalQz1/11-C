@@ -1,0 +1,33 @@
+/*
+ * Telefon ve bilgisayar takvimlerinin açabildiği .ics dosyası üretip indirir.
+ * basla ve bitis Date ise saatli, "20270104" gibi bir metinse bütün gün süren olay yazılır.
+ */
+function takvimDosyasiIndir({ kimlik, basla, bitis, baslik, aciklama, uyariZamani, uyari }) {
+  const kacis = (metin) => metin.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+  const damga = (tarih) => tarih.toISOString().replace(/[-:]|\.\d+/g, "");
+  const zaman = (deger) => (typeof deger === "string" ? `;VALUE=DATE:${deger}` : `:${damga(deger)}`);
+  const satirlar = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Yildiz Defteri//Gok olaylari//TR",
+    "BEGIN:VEVENT",
+    `UID:${kimlik}@yildiz-defteri`,
+    `DTSTAMP:${damga(new Date())}`,
+    `DTSTART${zaman(basla)}`,
+    ...(bitis ? [`DTEND${zaman(bitis)}`] : []),
+    `SUMMARY:${kacis(baslik)}`,
+    `DESCRIPTION:${kacis(aciklama)}`,
+    "BEGIN:VALARM",
+    `TRIGGER:${uyariZamani}`,
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${kacis(uyari)}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ];
+  const baglanti = document.createElement("a");
+  baglanti.href = URL.createObjectURL(new Blob([satirlar.join("\r\n")], { type: "text/calendar" }));
+  baglanti.download = `${kimlik}.ics`;
+  baglanti.click();
+  setTimeout(() => URL.revokeObjectURL(baglanti.href), 10000);
+}

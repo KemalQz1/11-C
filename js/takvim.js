@@ -14,11 +14,11 @@ document.querySelectorAll("table[data-takvim]").forEach((tablo) => {
     const rozet = document.createElement("span");
     if (gunSonu < new Date()) {
       rozet.className = "badge text-bg-secondary ms-2";
-      rozet.textContent = "Geçti";
+      rozet.textContent = c`Geçti`;
     } else if (!siradakiBulundu) {
       siradakiBulundu = true;
       rozet.className = "badge text-bg-warning ms-2";
-      rozet.textContent = "Sıradaki";
+      rozet.textContent = c`Sıradaki`;
     } else {
       return;
     }
